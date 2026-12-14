@@ -26,6 +26,7 @@ input[type=checkbox]{width:auto;margin-right:6px}
 <button id="cv" type="button">Copy voice text (ElevenLabs)</button><p id="cvm"></p>
 <button id="yt" type="button">Copy title</button><button id="yd" type="button">Copy description</button><button id="yh" type="button">Copy hashtags</button><p id="ym"></p>
 <p id="m1">Check facts before you post.</p></section>
+<section><h2>Visual prompts (Gemini Flow)</h2><button id="vp" type="button">Scene prompts dikhao</button><p id="vpm">Pehle script box me JSON paste karo.</p><div id="scenes"></div></section>
 <section><h2>2. Photos / video clips</h2><input type="file" id="photos" accept="image/*,video/*" multiple><div id="list"></div><p>Photos aur Gemini Flow clips dono chalenge. ↑ ↓ se order badlo, ✕ se hatao. JSON script ho to 1st clip 1st line par chalegi.</p><p>Apna watermark (PNG, optional). Na chuno to channel wala logo lagega.</p><input type="file" id="mark" accept="image/*"></section>
 <section><h2>3. Voice</h2><p>Leave empty to use your phone's free Hindi voice, or choose your own recording.</p><input type="file" id="voice" accept="audio/*">
 <p>Background music (optional, use only music you have rights to)</p><input type="file" id="music" accept="audio/*"></section>
@@ -88,6 +89,12 @@ $('mark').onchange=async()=>{const f=$('mark').files[0];if(!f)return;
 function loadMedia(f){if(!(f.type.startsWith('video/')||/\.(mp4|webm|mov|m4v)$/i.test(f.name)))return createImageBitmap(f);
  return new Promise((res,rej)=>{const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.preload='auto';v.onloadeddata=()=>res(v);v.onerror=()=>rej(new Error('clip'));v.src=URL.createObjectURL(f)})}
 let items=[],live=null;
+$('vp').onclick=()=>{const d=info(),beats=(d&&d.beats||[]).filter(b=>b.scene);$('scenes').textContent='';
+ $('vpm').textContent=beats.length?'Ek scene copy karo, Flow me paste karo, clip ka naam scene number rakho.':'JSON me scene nahi mila. ChatGPT prompt se JSON banao.';
+ beats.forEach((beat,i)=>{const prompt=beat.scene+'. Vertical 9:16 video, cinematic, realistic lighting, slow camera movement. No text, captions or logos.';
+  const line=document.createElement('p');line.textContent=(i+1)+'. '+beat.scene;
+  const btn=document.createElement('button');btn.type='button';btn.textContent='Copy scene '+(i+1);btn.onclick=()=>{btn.textContent=App.copy(prompt)?'Copied scene '+(i+1):'Copy nahi hua'};
+  $('scenes').append(line,btn)})};
 const isClip=f=>f.type.startsWith('video/')||/\.(mp4|webm|mov|m4v)$/i.test(f.name);
 function info(){const s=$('script').value,a=s.indexOf('{'),z=s.lastIndexOf('}');if(a<0||z<a)return null;try{return JSON.parse(s.slice(a,z+1))}catch(e){return null}}
 function copyField(key,label){const d=info(),v=d&&d[key],t=Array.isArray(v)?v.join(' '):v;$('ym').textContent=!t?label+' JSON me nahi mila.':App.copy(String(t))?label+' copy ho gaya.':'Copy nahi hua.'}
