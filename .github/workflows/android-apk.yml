@@ -1,0 +1,21 @@
+name: Android APK
+on:
+  workflow_dispatch:
+  push:
+    paths: ['android/**', '.github/workflows/android-apk.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Android tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends aapt apksigner zipalign dalvik-exchange android-sdk-platform-23 zip
+      - run: sh android/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: YNK-Studio-apk
+          path: android/build/YNK-Studio.apk

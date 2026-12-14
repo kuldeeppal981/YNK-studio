@@ -27,3 +27,4 @@ models/
 # local tooling
 .playwright-mcp/
 .claude/
+android/build/
