@@ -108,14 +108,22 @@ $('vp').onclick=()=>{const d=info(),beats=(d&&d.beats||[]).filter(b=>b.scene);$(
  beats.forEach((beat,i)=>{const prompt=beat.scene+'. '+(isLong()?'Horizontal 16:9':'Vertical 9:16')+' video, cinematic, realistic lighting, slow camera movement. No text, captions or logos.';
   const line=document.createElement('p');line.textContent=(i+1)+'. '+beat.scene;
   const btn=document.createElement('button');btn.type='button';btn.textContent='Copy scene '+(i+1);btn.onclick=()=>{btn.textContent=App.copy(prompt)?'Copied scene '+(i+1):'Copy failed'};
-  $('scenes').append(line,btn)})};
+  const up=document.createElement('label'),inp=document.createElement('input'),st=document.createElement('p');inp.type='file';inp.accept='image/*,video/*';
+  const show=()=>{const it=items.find(x=>x.scene===i);st.textContent=it?'✓ Added: '+it.file.name:'No clip added yet.'};
+  inp.onchange=()=>{const f=inp.files[0];if(!f||busy)return;const at=items.findIndex(x=>x.scene===i);if(at>=0)URL.revokeObjectURL(items.splice(at,1)[0].url);
+   items.push({file:f,url:URL.createObjectURL(f),clip:isClip(f),start:0,scene:i});items.sort((x,y)=>(x.scene??999)-(y.scene??999));inp.value='';show();list()};
+  up.append('Upload clip or photo for scene '+(i+1),inp);show();
+  $('scenes').append(line,btn,up,st)})};
+function byScene(media,beats){if(!beats||!items.some(x=>x.scene!=null))return media;
+ const spare=media.filter((m,i)=>items[i].scene==null);let last=media[0];
+ return beats.map((b,i)=>{const at=items.findIndex(x=>x.scene===i);return last=at>=0?media[at]:spare.shift()||last})}
 const isClip=f=>f.type.startsWith('video/')||/\.(mp4|webm|mov|m4v)$/i.test(f.name);
 function info(){const s=$('script').value,a=s.indexOf('{'),z=s.lastIndexOf('}');if(a<0||z<a)return null;try{return JSON.parse(s.slice(a,z+1))}catch(e){return null}}
 function copyField(key,label){const d=info(),v=d&&d[key];let t=Array.isArray(v)?v.join(' '):v;if(t&&key==='yt_description'&&used.size)t+='\nStock videos: Pixabay (https://pixabay.com)';$('ym').textContent=!t?label+' not found in the JSON.':App.copy(String(t))?label+' copied.':'Copy failed.'}
 $('yt').onclick=()=>copyField('yt_title','Title');$('yd').onclick=()=>copyField('yt_description','Description');$('yh').onclick=()=>copyField('hashtags','Hashtags');
 function list(){$('list').textContent='';items.forEach((it,i)=>{const row=document.createElement('div');row.className='row';
  const th=document.createElement(it.clip?'video':'img');th.src=it.url+(it.clip?'#t=0.1':'');if(it.clip){th.muted=true;th.preload='metadata';th.onclick=()=>{th.muted=true;th.paused?th.play():th.pause()}}
- const name=document.createElement('span');name.textContent=(i+1)+'. '+it.file.name;row.append(th,name);
+ const name=document.createElement('span');name.textContent=(it.scene!=null?'Scene '+(it.scene+1):(i+1))+'. '+it.file.name;row.append(th,name);
  if(it.clip){const n=document.createElement('input');n.type='number';n.min=0;n.step=.5;n.value=it.start||'';n.placeholder='start s';n.oninput=()=>it.start=Math.max(0,+n.value||0);row.append(n)}
  for(const [label,act] of [['↑',()=>i&&items.splice(i-1,0,items.splice(i,1)[0])],['↓',()=>items.splice(i+1,0,items.splice(i,1)[0])],['✕',()=>URL.revokeObjectURL(items.splice(i,1)[0].url)]]){
   const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>{if(busy)return;act();list()};row.append(b)}
@@ -172,7 +180,7 @@ async function make(){
   if($('outro').checked){const b64=App.asset('outro.mp4');if(b64){const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
     outro=await openVideo(URL.createObjectURL(new Blob([u],{type:'video/mp4'})),0);wire(ac.createMediaElementSource(outro),1)}}
   try{await document.fonts.load('800 52px "Noto Sans Devanagari"','क')}catch(e){}
-  const dur=v.duration;total=dur+(outro?outro.duration:0);const scenes=plan(media,beats,dur),groups=captions(beats||[text],dur);
+  const dur=v.duration;total=dur+(outro?outro.duration:0);const scenes=plan(byScene(media,beats),beats,dur),groups=captions(beats||[text],dur);
   const src=(buf,vol,loop)=>{const s=ac.createBufferSource();s.buffer=buf;s.loop=loop;wire(s,vol);return s};
   const a=src(v,1,false),b=mu&&src(mu,.12,true);
   c.hidden=false;draw(scenes,groups,0);
