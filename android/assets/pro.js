@@ -127,8 +127,9 @@ window.onPicked=async(list,asked)=>{const input=lastInput;if(!input)return;const
  for(let i=0;i<list.length;i++){const x=list[i];pickNote('Reading file '+(i+1)+' of '+list.length+'…');
   try{const r=await fetch(x.url);if(!r.ok)throw 0;const b=await r.blob();if(!b.size)throw 0;data.items.add(new File([b],x.name,{type:x.type,lastModified:x.time||Date.now()+i}))}catch(e){bad++}}
  const note=bad?bad+' file(s) could not be read from the phone.':'';
+ pickNote('');
  if(data.files.length){input.files=data.files;input.dispatchEvent(new Event('change'))}
- if(note)pickNote(note);else if(!data.files.length)pickNote('')};
+ if(note)pickNote(note)};
 
 // ---- project auto-save
 const database=new Promise((res,rej)=>{const r=indexedDB.open('ynk',1);r.onupgradeneeded=()=>r.result.createObjectStore('p');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
@@ -140,7 +141,7 @@ async function writeProject(){const list_=[];for(const it of items)list_.push({.
  const project={items:list_,voice:picked.voice?await keep(picked.voice):null,music:picked.music?await keep(picked.music):null};
  await idb('readwrite',s=>s.put(project,'project'));
  const used_=new Set(['project',...list_.map(x=>x.key),project.voice&&project.voice.key,project.music&&project.music.key]);
- for(const k of await idb('readonly',s=>s.getAllKeys()))if(!used_.has(k))await idb('readwrite',s=>s.delete(k))}
+ for(const k of await idb('readonly',s=>s.getAllKeys()))if(!used_.has(k)&&!String(k).startsWith('demo_'))await idb('readwrite',s=>s.delete(k))}
 function saveProject(){if(!restored)return;clearTimeout(later);later=setTimeout(()=>{saving=saving.then(writeProject).catch(e=>{console.log('save: '+(e&&e.message));$('bm').textContent='Could not auto-save the files. Check free space.'})},400)}
 function showPicked(){$('vn').textContent=picked.voice?'Recording: '+picked.voice.name:'';$('mn').textContent=picked.music?'Music: '+picked.music.name:'';$('vx').hidden=!picked.voice;$('mx').hidden=!picked.music}
 for(const [input,kind,remove] of [['voice','voice','vx'],['music','music','mx']]){
@@ -157,6 +158,24 @@ $('newp').onclick=()=>{if(busy||!confirm('Clear the current script, photos, clip
  for(const it of items)URL.revokeObjectURL(it.url);items=[];picked.voice=picked.music=null;for(const id of ['voice','music','atopic','topic','hook','tt','script'])$(id).value='';
  $('script').oninput();$('pre').textContent=$('qc').textContent='';seenProblems='';saveUi();showPicked();list();renderScenes()};
 
+// ---- style demo images
+let demoUrl='';
+const demoKey=()=>'demo_'+$('vstyle').value;
+async function showDemo(){const key=demoKey();$('sdesc').textContent='Look: '+styleText();$('dm').textContent='';let b=null;
+ try{b=await idb('readonly',s=>s.get(key))}catch(e){}
+ if(key!==demoKey())return;
+ if(demoUrl)URL.revokeObjectURL(demoUrl);demoUrl=b?URL.createObjectURL(b):'';
+ $('demo').src=demoUrl||'demo/'+$('vstyle').value+'.jpg';$('demo').hidden=false;$('dx').hidden=!b}
+function showStory(){const id=$('story').value;if(id)$('sdemo').src='demo/f_'+id+'.jpg';else $('sdemo').removeAttribute('src');$('sdemo').hidden=!id}
+$('df').onchange=async()=>{const f=$('df').files[0];if(!f)return;const key=demoKey();
+ try{const im=await createImageBitmap(f),k=Math.min(1,480/Math.max(im.width,im.height)),o=document.createElement('canvas');o.width=Math.round(im.width*k);o.height=Math.round(im.height*k);o.getContext('2d').drawImage(im,0,0,o.width,o.height);
+  const b=await new Promise(r=>o.toBlob(r,'image/jpeg',.85));await idb('readwrite',s=>s.put(b,key));await showDemo()}
+ catch(e){$('dm').textContent='Could not save this image ('+((e&&(e.name||e.message))||'unknown error')+').'}
+ $('df').value=''};
+$('dx').onclick=async()=>{try{await idb('readwrite',s=>s.delete(demoKey()))}catch(e){}showDemo()};
+$('sp').onclick=()=>{$('dm').textContent=App.copy('Art style: '+styleText()+'. One sample picture: an old village house at night and a person holding a lantern. '+(isLong()?'Horizontal 16:9':'Vertical 9:16')+'.'+noText())?'Sample prompt copied.':'Copy failed.'};
+$('vstyle').addEventListener('change',showDemo);$('story').addEventListener('change',showStory);
+
 // ---- remember the settings
 const UI=['story','vstyle','atopic','topic','rate','pitch','pause','trim','hook','q','size','color','trans','look','hookon','moves','depth','sfx','duck','snd','loop','outro','hl','cont','listen','balance','mvol','font','offset'];
 const showOffset=()=>$('ov').textContent=(+$('offset').value>0?'+':'')+(+$('offset').value).toFixed(2)+' s';
@@ -164,5 +183,5 @@ function saveUi(){try{localStorage.setItem('ui',JSON.stringify(Object.fromEntrie
 try{for(const [id,v] of Object.entries(JSON.parse(localStorage.getItem('ui'))||{}))if(UI.includes(id)){if(isBox(id))$(id).checked=v;else $(id).value=v}}catch(e){}
 for(const id of UI){$(id).addEventListener('input',saveUi);$(id).addEventListener('change',saveUi)}
 $('preset').addEventListener('change',saveUi);
-$('offset').addEventListener('input',showOffset);showOffset();layout();
+$('offset').addEventListener('input',showOffset);showOffset();layout();showDemo();showStory();
 restore();
