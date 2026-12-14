@@ -59,7 +59,9 @@ function align(words,heard){const n=words.length,m=heard.length;if(!n||m<Math.ma
  if(hits>=n*.3){for(let i=0;i<n;){if(times[i]){i++;continue}let k=i;while(k<n&&!times[k])k++;
    const a=i?times[i-1].e:Math.min(heard[0].start,k<n?times[k].s:heard[0].start),b=Math.max(a+.05*(k-i),k<n?times[k].s:heard[m-1].end);
    weighted(words.slice(i,k),a,b).forEach((x,x2)=>times[i+x2]=x);i=k}}
- else{ // the script is in another alphabet (Hinglish): follow the rhythm of the speech instead
+ else{ // Too few words matched. For a script in another alphabet (Hinglish) follow the rhythm of the speech,
+  // but only if nearly every word was heard. Otherwise the plain estimate is safer.
+  if(/[\u0900-\u097f]/.test(words.join(''))||m<n*.7)return null;
   const size=heard.map(h=>h.word.length+1),total=size.reduce((a,b)=>a+b,0);
   const at=(f,end)=>{let x=f*total,j=0;while(j<m-1&&(end?x>size[j]:x>=size[j]))x-=size[j++];return heard[j].start+(heard[j].end-heard[j].start)*Math.min(1,x/size[j])};
   const len=words.map(w=>w.length+1),sum=len.reduce((a,b)=>a+b,0);let done=0;times=len.map(l=>{const s=at(done/sum);done+=l;return{s,e:at(done/sum,true)}})}
