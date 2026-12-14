@@ -113,6 +113,12 @@ public class Main extends Activity {
   }
 
   class Bridge {
+    @JavascriptInterface public boolean openFlow() {
+      try {
+        startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://labs.google/fx/tools/flow")));
+        return true;
+      } catch (ActivityNotFoundException e) { return false; }
+    }
     @JavascriptInterface public void http(final int id, final String url, final String key, final String body) {
       new Thread() { public void run() {
         try {
