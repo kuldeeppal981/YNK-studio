@@ -19,7 +19,7 @@ label{display:block;margin:6px 0}select{width:100%;font:inherit;padding:8px;bord
 input[type=checkbox]{width:auto;margin-right:6px}
 .row{display:flex;gap:6px;align-items:center;border-top:1px solid var(--line);padding:6px 0}.row img,.row video{width:44px;height:78px;margin:0;object-fit:cover;border-radius:6px}
 .row span{flex:1;min-width:0;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row button{width:40px;margin:0;padding:8px}.row input{width:70px}
-.card{border-top:2px solid var(--line);margin-top:14px;padding-top:10px}.tools{display:flex;gap:6px}
+.card{border-top:2px solid var(--line);margin-top:14px;padding-top:10px}.tools{display:flex;gap:6px}#tc{aspect-ratio:auto}#cimg{max-width:120px;border-radius:10px;display:block}#cimg[hidden]{display:none}
 </style></head><body><main>
 <header><button id="back" type="button" hidden>←</button><h1>YNK Studio</h1></header>
 <nav id="home">
@@ -28,7 +28,8 @@ input[type=checkbox]{width:auto;margin-right:6px}
 <button type="button" data-go="visuals"><b>🎬 Visuals</b><span>Scenes, clips, photos</span></button>
 <button type="button" data-go="audio"><b>🎙️ Voice & Style</b><span>Voice, music, captions</span></button>
 <button type="button" data-go="make"><b>▶️ Make Video</b><span>Create and save</span></button>
-<button type="button" class="big" data-go="history"><b>📁 My Videos</b><span>Watch, share, delete</span></button>
+<button type="button" data-go="thumb"><b>🖼️ Thumbnail</b><span>Image with big text</span></button>
+<button type="button" data-go="history"><b>📁 My Videos</b><span>Watch, share, delete</span></button>
 </nav>
 <section data-page="quick script" hidden><h2>Video type</h2><select id="fmt"><option value="short">Short (9:16, 720×1280)</option><option value="long">Long (16:9, 1280×720)</option></select>
 <label>Duration<select id="len"></select></label><p>Approximate. The final length follows the voice, plus a 6 second outro.</p></section>
@@ -48,7 +49,13 @@ input[type=checkbox]{width:auto;margin-right:6px}
 <div id="titles"></div><button id="yt" type="button">Copy title</button><button id="yd" type="button">Copy description</button><button id="yh" type="button">Copy hashtags</button><button id="ytg" type="button">Copy tags</button><button id="ytb" type="button">Copy thumbnail text</button><p id="ym"></p>
 <p id="m1">Check facts before you post.</p></section>
 <section data-page="visuals" hidden><h2>Scenes</h2><button id="vp" type="button">Show scene cards</button><p id="vpm">First paste the JSON in the script box.</p><label>Add all clips or photos at once<input type="file" id="bulk" accept="image/*,video/*" multiple></label><p id="bm">Number the files 1, 2, 3… or they are placed in download order. Check the list and fix with ↑ ↓.</p>
-<button id="va" type="button">Copy all scene prompts</button><label>Main character look (added to every scene prompt)<textarea id="char" rows="2" placeholder="e.g. Indian man, 25, short black hair, blue shirt"></textarea></label><div id="scenes"></div><button id="flow" type="button">Open Google Flow (Chrome)</button></section>
+<button id="va" type="button">Copy all scene prompts</button><details><summary>Character library</summary><select id="cl"></select>
+<input id="cn" placeholder="Character name"><label>Reference photo (optional)<input type="file" id="cf" accept="image/*"></label><img id="cimg" hidden alt="Character reference">
+<button id="cs" type="button">Save character</button><button id="cu" type="button">Use in this video</button><button id="cd" type="button">Delete</button>
+<p id="cm">Write the look below, then save it. Attach the same photo in Flow to keep the face similar.</p></details>
+<label><input type="checkbox" id="cont" checked> Scene continuity (mention the previous shot in each prompt)</label>
+<button id="fill" type="button">Fill empty scenes with stock clips</button><button id="qa" type="button">Check visuals (quality and duplicates)</button><p id="qc" style="white-space:pre-line"></p>
+<label>Main character look (added to every scene prompt)<textarea id="char" rows="2" placeholder="e.g. Indian man, 25, short black hair, blue shirt"></textarea></label><div id="scenes"></div><button id="flow" type="button">Open Google Flow (Chrome)</button></section>
 <section data-page="visuals" hidden><h2>Photos / video clips</h2><input type="file" id="photos" accept="image/*,video/*" multiple><div id="list"></div><p>Add photos or Gemini Flow clips. Use ↑ ↓ to reorder and ✕ to remove. With a JSON script, the 1st clip plays on the 1st line.</p><p>Your watermark (PNG, optional). If empty, the channel logo is used.</p><input type="file" id="mark" accept="image/*"></section>
 <section data-page="audio" hidden><h2>Voice</h2><p>Leave empty to use your phone's free Hindi voice, or choose your own recording.</p><input type="file" id="voice" accept="audio/*">
 <p>Background music (optional, use only music you have rights to)</p><input type="file" id="music" accept="audio/*"></section>
@@ -61,6 +68,7 @@ input[type=checkbox]{width:auto;margin-right:6px}
 <label>Hook title (first 2.5 seconds)<input id="hook" placeholder="Empty = title from JSON"></label>
 <label><input type="checkbox" id="hookon" checked> Show hook title</label>
 <label><input type="checkbox" id="moves" checked> Camera moves on photos</label>
+<label><input type="checkbox" id="depth"> 2.5D floating photo (photo moves over a blurred background)</label>
 <label><input type="checkbox" id="sfx" checked> Sound effects</label>
 <label><input type="checkbox" id="duck" checked> Lower music while the voice speaks</label>
 <label>Captions size<select id="size"><option value="44">Small</option><option value="54" selected>Medium</option><option value="66">Large</option></select></label>
@@ -73,6 +81,9 @@ input[type=checkbox]{width:auto;margin-right:6px}
 <button id="make">Make video</button><p class="msg" id="status" role="status"></p>
 <canvas id="c" width="720" height="1280" hidden></canvas><video id="out" controls playsinline hidden></video>
 <button id="save" hidden>Save to gallery</button></section>
+<section data-page="thumb" hidden><h2>Thumbnail</h2><button id="tp" type="button">Copy AI background prompt</button>
+<label>Background photo (empty = first visual)<input type="file" id="tf" accept="image/*"></label><label>Text<input id="tt" placeholder="Empty = thumbnail text from JSON"></label>
+<button id="tg" type="button">Create thumbnail</button><p class="msg" id="tm" role="status"></p><canvas id="tc" hidden></canvas><button id="ts" type="button" hidden>Save to gallery</button></section>
 <section data-page="history" hidden><h2>My videos</h2><p id="hm">No saved videos yet.</p><div id="hist"></div></section>
 <button id="next" type="button" hidden></button>
 </main><script>
@@ -139,7 +150,8 @@ let items=[],live=null;
 $('flow').onclick=()=>{if(!App.openFlow())$('vpm').textContent='Could not open the browser. Open labs.google/fx/tools/flow yourself.'};
 const beatsNow=()=>{const d=info();return d&&Array.isArray(d.beats)?d:null};
 function store(d){$('script').value=JSON.stringify(d,null,1);$('script').oninput()}
-function scenePrompt(d,beat){return beat.scene+(d.character_look?'. Same main character in every scene: '+d.character_look:'')+'. '+(isLong()?'Horizontal 16:9':'Vertical 9:16')+' video, cinematic, realistic lighting, slow camera movement. No text, captions or logos.'}
+function scenePrompt(d,beat,i){const prev=$('cont').checked&&i>0&&d.beats[i-1].scene;
+ return (prev?'For continuity only, do not repeat it: the previous shot was "'+prev+'". Keep the same style, lighting and color mood. Now show: ':'')+beat.scene+(d.character_look?'. Same main character in every scene: '+d.character_look:'')+'. '+(isLong()?'Horizontal 16:9':'Vertical 9:16')+' video, cinematic, realistic lighting, slow camera movement. No text, captions or logos.'}
 function dropItem(i){const at=items.findIndex(x=>x.scene===i);if(at>=0)URL.revokeObjectURL(items.splice(at,1)[0].url)}
 function setItem(i,f){dropItem(i);items.push({file:f,url:URL.createObjectURL(f),clip:isClip(f),start:0,scene:i});items.sort((x,y)=>(x.scene??999)-(y.scene??999));list()}
 function button(label,act){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>{if(!busy)act(b)};return b}
@@ -159,7 +171,8 @@ function renderScenes(){const d=beatsNow(),box=$('scenes');box.textContent='';$(
    button('Duplicate',()=>{d.beats.splice(i+1,0,{...beat});for(const x of items)if(x.scene>i)x.scene++;store(d);list();renderScenes()}),
    button('Delete',()=>{if(d.beats.length<2||!confirm('Delete scene '+(i+1)+'?'))return;d.beats.splice(i,1);dropItem(i);for(const x of items)if(x.scene>i)x.scene--;store(d);list();renderScenes()}));
   card.append(h,field('Narration','text'),field('Visual prompt','scene'),
-   button('Copy scene '+(i+1),b=>{b.textContent=App.copy(scenePrompt(d,beat))?'Copied scene '+(i+1):'Copy failed'}),
+   button('Copy scene '+(i+1),b=>{b.textContent=App.copy(scenePrompt(d,beat,i))?'Copied scene '+(i+1):'Copy failed'}),
+   button('Copy image-to-video prompt',b=>{b.textContent=App.copy('Animate the attached image. Scene: '+beat.scene+'. Slow cinematic push-in with subtle natural movement. Keep the face, clothes and background unchanged. '+(isLong()?'16:9':'9:16')+', no text or logos.')?'Copied':'Copy failed'}),
    button('Find stock clip',async b=>{if(!$('pkey').value.trim()){st.textContent='Add a Pixabay key in Quick Video first.';return}
     b.disabled=true;st.textContent='Searching…';
     try{const q=beat.search||String(beat.scene).split(' ').slice(0,5).join(' '),f=await stockClip(q)||await stockClip(q.split(' ')[0]);if(f&&!busy){setItem(i,f);renderScenes()}else st.textContent='No clip found.'}
@@ -229,9 +242,10 @@ function duck(gain,buf,at){const d=buf.getChannelData(0),step=Math.round(buf.sam
 function draw(scenes,groups,t){
  let i=scenes.findIndex(x=>t<x.e);if(i<0)i=scenes.length-1;const sc=scenes[i],m=sc.m,clip=m.tagName==='VIDEO',p=Math.min(1,(t-sc.s)/(sc.e-sc.s));
  if(live!==sc){const old=live&&live.m;if(old&&old!==m&&old.pause)old.pause();if(clip&&old!==m)play(m);live=sc}
- const k=(t-sc.s)/.35,kind=$('trans').value,mv=clip||!$('moves').checked?-1:i%4,base=mv<0?(clip?1:1+.1*p):mv===0?1+.14*p:mv===1?1.14-.14*p:1.14,dx=mv===2?W*.06*(2*p-1):mv===3?W*.06*(1-2*p):0;
+ const k=(t-sc.s)/.35,kind=$('trans').value,deep=!clip&&$('depth').checked,mv=clip||deep||!$('moves').checked?-1:i%4,base=deep?1.02+.03*p:mv<0?(clip?1:1+.1*p):mv===0?1+.14*p:mv===1?1.14-.14*p:1.14,dx=mv===2?W*.06*(2*p-1):mv===3?W*.06*(1-2*p):0;
  if(i&&k<1&&kind!=='none'){const prev=scenes[i-1].m;cover(prev,prev.tagName==='VIDEO'?1:1.1,1);cover(m,kind==='zoom'?base*(1.25-.25*k):base,Math.max(0,k),dx)}
  else cover(m,base,1,dx);
+ if(deep){const a=i&&kind!=='none'?Math.min(1,Math.max(0,k)):1,shift=W*.025*(2*p-1);cover(back(m),1.12,a,-shift);cover(m,.86+.05*p,a,shift)}
  grade();
  mark();
  if(t<2.5&&hookText)title(hookText);
@@ -372,7 +386,66 @@ function showHistory(){let all=[];try{all=JSON.parse(App.history())}catch(e){}
    const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=act;row.append(b)}
   $('hist').append(row)}}
 showHistory();
-const STYLE=['look','color','size','trans','hl','hookon','moves','sfx','duck','snd','loop','outro'];
+function chars(){try{return JSON.parse(localStorage.getItem('chars'))||[]}catch(e){return []}}
+let refImg='';
+function showRef(){$('cimg').hidden=!refImg;if(refImg)$('cimg').src=refImg}
+function listChars(sel){const s=$('cl');s.textContent='';s.append(new Option('New character',''));for(const x of chars())s.append(new Option(x.name,x.name));s.value=sel||''}
+$('cl').onchange=()=>{const x=chars().find(y=>y.name===$('cl').value);$('cn').value=x?x.name:'';refImg=x?x.img:'';showRef();if(x)$('char').value=x.look};
+$('cf').onchange=async()=>{const f=$('cf').files[0];if(!f)return;try{const im=await createImageBitmap(f),k=Math.min(1,400/Math.max(im.width,im.height)),o=document.createElement('canvas');o.width=Math.round(im.width*k);o.height=Math.round(im.height*k);o.getContext('2d').drawImage(im,0,0,o.width,o.height);refImg=o.toDataURL('image/jpeg',.85);showRef()}catch(e){$('cm').textContent='Could not open the photo.'}};
+$('cs').onclick=()=>{const name=$('cn').value.trim(),look=$('char').value.trim();if(!name||!look){$('cm').textContent='Enter a name and the character look.';return}
+ try{localStorage.setItem('chars',JSON.stringify([...chars().filter(x=>x.name!==name),{name,look,img:refImg}]));listChars(name);$('cm').textContent='Saved '+name+'.'}catch(e){$('cm').textContent='Could not save. Try without a photo.'}};
+$('cu').onclick=()=>{const d=beatsNow(),x=chars().find(y=>y.name===$('cl').value);if(!d||!x){$('cm').textContent='Make a script first and pick a saved character.';return}d.character_look=x.look;store(d);renderScenes();$('cm').textContent=x.name+' added to every scene prompt.'};
+$('cd').onclick=()=>{const name=$('cl').value;if(!name||!confirm('Delete '+name+'?'))return;try{localStorage.setItem('chars',JSON.stringify(chars().filter(x=>x.name!==name)))}catch(e){}refImg='';showRef();$('cn').value='';listChars();$('cm').textContent='Deleted.'};
+listChars();
+$('fill').onclick=async()=>{const d=beatsNow();if(busy)return;if(!d){$('qc').textContent='Make a script first.';return}
+ if(!$('pkey').value.trim()){$('qc').textContent='Add a Pixabay key in Quick Video first.';return}
+ $('fill').disabled=true;used.clear();let added=0,missed=0;
+ try{for(let i=0;i<d.beats.length;i++){if(items.some(x=>x.scene===i))continue;$('qc').textContent='Finding a clip for scene '+(i+1)+'…';
+   const beat=d.beats[i],q=beat.search||String(beat.scene).split(' ').slice(0,5).join(' '),f=await stockClip(q)||await stockClip(q.split(' ')[0]);if(f){setItem(i,f);added++}else missed++}
+  renderScenes();$('qc').textContent=added+' clips added.'+(missed?' '+missed+' scenes have no match.':'')+' Watch them to confirm they fit.'}
+ catch(e){$('qc').textContent=e.message}$('fill').disabled=false};
+async function look(it){const m=it.clip?await openVideo(it.url,Math.max(.5,it.start)):await createImageBitmap(it.file),mw=it.clip?m.videoWidth:m.width,mh=it.clip?m.videoHeight:m.height;
+ const o=document.createElement('canvas');o.width=o.height=128;const x=o.getContext('2d',{willReadFrequently:true});x.drawImage(m,0,0,128,128);const px=x.getImageData(0,0,128,128).data,gray=new Float32Array(16384),rgb=[0,0,0];
+ for(let i=0;i<16384;i++){gray[i]=.3*px[i*4]+.59*px[i*4+1]+.11*px[i*4+2];for(let k=0;k<3;k++)rgb[k]+=px[i*4+k]/16384}
+ let sum=0,sq=0,n=0;for(let y=1;y<127;y++)for(let i=y*128+1;i<y*128+127;i++){const v=4*gray[i]-gray[i-1]-gray[i+1]-gray[i-128]-gray[i+128];sum+=v;sq+=v*v;n++}
+ const cell=(cx,cy)=>{let t=0;for(let y=0;y<14;y++)for(let z=0;z<14;z++)t+=gray[(cy*16+y)*128+cx*14+z];return t};
+ const hash=[];for(let cy=0;cy<8;cy++)for(let cx=0;cx<8;cx++)hash.push(cell(cx,cy)>cell(cx+1,cy)+200);
+ return {mw,mh,rgb,hash,light:(rgb[0]+rgb[1]+rgb[2])/3,sharp:sq/n-(sum/n)**2}}
+$('qa').onclick=async()=>{if(busy)return;if(!items.length){$('qc').textContent='Add photos or clips first.';return}
+ $('qa').disabled=true;$('qc').textContent='Checking…';const out=[],seen=[];
+ for(let i=0;i<items.length;i++){const it=items[i],name=it.scene!=null?'Scene '+(it.scene+1):'File '+(i+1);
+  try{const r=await look(it);
+   if(Math.min(r.mw,r.mh)<700)out.push(name+': low resolution ('+r.mw+'×'+r.mh+')');
+   if((r.mw>r.mh)!==isLong())out.push(name+': wrong shape, a lot will be cropped');
+   if(r.light<40)out.push(name+': very dark');
+   if(r.sharp<25)out.push(name+': may be blurry or plain');
+   const same=seen.find(s=>s.r.hash.filter((v,k)=>v!==r.hash[k]).length<=5&&s.r.rgb.every((v,k)=>Math.abs(v-r.rgb[k])<18));
+   if(same)out.push(name+': looks the same as '+same.name);seen.push({name,r})}
+  catch(e){out.push(name+': could not be opened')}}
+ const d=beatsNow();if(d&&items.some(x=>x.scene!=null))d.beats.forEach((b,i)=>{if(!items.some(x=>x.scene===i))out.push('Scene '+(i+1)+': no visual')});
+ $('qc').textContent=out.length?out.join('\n'):'No problems found by these basic checks.';$('qa').disabled=false};
+const backs=new WeakMap();
+function back(m){let o=backs.get(m);if(o)return o;const tiny=document.createElement('canvas');tiny.width=36;tiny.height=Math.max(1,Math.round(36*m.height/m.width));tiny.getContext('2d').drawImage(m,0,0,tiny.width,tiny.height);
+ o=document.createElement('canvas');o.width=360;o.height=Math.round(360*m.height/m.width);const x=o.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(tiny,0,0,o.width,o.height);x.fillStyle='rgba(0,0,0,.35)';x.fillRect(0,0,o.width,o.height);backs.set(m,o);return o}
+// thumbnail
+let thumb=null;
+$('tp').onclick=()=>{const d=info(),topic=$('atopic').value.trim()||(d&&d.title)||'';if(!topic){$('tm').textContent='Make a script or enter a topic first.';return}
+ $('tm').textContent=App.copy('YouTube thumbnail background for: '+topic+'. '+(isLong()?'Horizontal 16:9':'Vertical 9:16')+', one clear subject, dramatic lighting, strong contrast, empty space at the top for text. No text or logos.')?'Prompt copied. Make the image in Flow, then choose it here.':'Copy failed'};
+$('tg').onclick=async()=>{const f=$('tf').files[0],d=info(),it=items[0];if(!f&&!it){$('tm').textContent='Choose a background photo, or add a visual first.';return}
+ try{const m=f?await createImageBitmap(f):it.clip?await openVideo(it.url,Math.max(.5,it.start)):await createImageBitmap(it.file),o=$('tc'),x=o.getContext('2d');o.width=isLong()?1280:720;o.height=isLong()?720:1280;o.hidden=false;
+  const mw=m.videoWidth||m.width,mh=m.videoHeight||m.height,s=Math.max(o.width/mw,o.height/mh);x.drawImage(m,(o.width-mw*s)/2,(o.height-mh*s)/2,mw*s,mh*s);
+  const shade=x.createLinearGradient(0,o.height*.45,0,o.height);shade.addColorStop(0,'rgba(0,0,0,0)');shade.addColorStop(1,'rgba(0,0,0,.85)');x.fillStyle=shade;x.fillRect(0,0,o.width,o.height);
+  const text=$('tt').value.trim()||(d&&d.thumbnail_text)||(d&&d.yt_title)||'';await document.fonts.load('800 96px "Noto Sans Devanagari"','क').catch(()=>{});
+  const size=isLong()?104:96;x.font='800 '+size+'px "Noto Sans Devanagari",sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';x.lineWidth=size/5;x.strokeStyle='#000';
+  const lines=[''];for(const word of String(text).split(/\s+/)){const n=lines.length-1,next=(lines[n]+' '+word).trim();if(x.measureText(next).width>o.width-80&&lines[n])lines.push(word);else lines[n]=next}
+  lines.slice(0,3).forEach((l,i,a)=>{const y=o.height*.86-(a.length-1-i)*size*1.3;x.fillStyle=i===a.length-1?'#ffe600':'#fff';x.strokeText(l,o.width/2,y,o.width-60);x.fillText(l,o.width/2,y,o.width-60)});
+  if(wm.complete&&wm.width)x.drawImage(wm,36,36,210,210*wm.height/wm.width);
+  o.toBlob(b=>{thumb=b;$('ts').hidden=false;$('tm').textContent='Thumbnail ready.'},'image/jpeg',.92)}
+ catch(e){$('tm').textContent='Could not make the thumbnail. Try a JPG photo.'}};
+$('ts').onclick=async()=>{$('ts').disabled=true;let ok=App.begin('ynk_thumb_'+Date.now()+'.jpg','image/jpeg');
+ if(ok){const url=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(thumb)});ok=App.chunk(url.slice(url.indexOf(',')+1))}
+ ok=App.end(ok)&&ok;$('tm').textContent=ok?'Saved in Gallery, Pictures/YNK.':'Could not save.';$('ts').disabled=false};
+const STYLE=['look','color','size','trans','hl','hookon','moves','depth','sfx','duck','snd','loop','outro'];
 const PRESETS={Horror:{look:'mystery',color:'#ff5a6e',size:'66',trans:'fade',sfx:true,moves:true,loop:true},Psychology:{look:'cool',color:'#00e5ff',size:'54',trans:'zoom',sfx:false,moves:true,loop:true},Mystery:{look:'mystery',color:'#ffe600',size:'54',trans:'fade',sfx:true,moves:true,loop:false}};
 const isBox=id=>$(id).type==='checkbox';
 function applyPreset(name){$('preset').value=PRESETS[name]?name:'';try{localStorage.setItem('preset',$('preset').value)}catch(e){}if(!PRESETS[name])return;

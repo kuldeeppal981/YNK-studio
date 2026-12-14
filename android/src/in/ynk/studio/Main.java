@@ -220,8 +220,9 @@ public class Main extends Activity {
     @JavascriptInterface public boolean begin(String name, String mime) {
       try {
         ContentValues v = new ContentValues();
-        v.put("_display_name", name); v.put("mime_type", mime); v.put("relative_path", "Movies/YNK");
-        saved = getContentResolver().insert(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, v);
+        boolean image = mime.startsWith("image/");
+        v.put("_display_name", name); v.put("mime_type", mime); v.put("relative_path", image ? "Pictures/YNK" : "Movies/YNK");
+        saved = getContentResolver().insert(image ? MediaStore.Images.Media.EXTERNAL_CONTENT_URI : MediaStore.Video.Media.EXTERNAL_CONTENT_URI, v);
         out = getContentResolver().openOutputStream(saved);
         return out != null;
       } catch (Exception e) { return false; }
