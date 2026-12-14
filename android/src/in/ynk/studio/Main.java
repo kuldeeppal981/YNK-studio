@@ -38,7 +38,8 @@ public class Main extends Activity {
         Intent i = new Intent(Intent.ACTION_GET_CONTENT);
         i.addCategory(Intent.CATEGORY_OPENABLE);
         String[] t = p.getAcceptTypes();
-        i.setType(t.length > 0 && t[0].length() > 0 ? t[0] : "*/*");
+        if (t.length > 1) { i.setType("*/*"); i.putExtra(Intent.EXTRA_MIME_TYPES, t); }
+        else i.setType(t.length > 0 && t[0].length() > 0 ? t[0] : "*/*");
         i.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, p.getMode() == FileChooserParams.MODE_OPEN_MULTIPLE);
         try { startActivityForResult(i, 1); } catch (ActivityNotFoundException e) { picker = null; return false; }
         return true;
