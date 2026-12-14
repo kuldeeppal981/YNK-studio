@@ -33,7 +33,8 @@ input[type=checkbox]{width:auto;margin-right:6px}
 <button type="button" class="big" id="newp"><b>🗑️ New project</b><span>Your work is saved automatically. This clears it.</span></button>
 </nav>
 <section data-page="quick script visuals" hidden><h2>Video type</h2><select id="fmt"><option value="short">Short (9:16, 720×1280)</option><option value="long">Long (16:9, 1280×720)</option></select>
-<label>Visual style<select id="vstyle"><option value="real">Real (cinematic)</option><option value="toon2d">2D cartoon</option><option value="toon3d">3D animation</option><option value="doodle">Doodle art</option><option value="anime">Anime</option><option value="comic">Comic book</option><option value="water">Watercolor</option><option value="horror">Dark horror art</option><option value="clay">Clay animation</option></select></label><p>Used in every visual prompt. Make new images after changing it. Stock clips stay real footage.</p>
+<label>Visual style<select id="vstyle"></select></label><p>Used in every visual prompt. Make new images after changing it. Stock clips stay real footage.</p>
+<label>Story format<select id="story"></select></label><p>Changes how the script is written. Generate the script again after changing it.</p>
 <label>Duration<select id="len"></select></label><p>Approximate. The final length follows the voice, plus a 6 second outro.</p></section>
 <section data-page="quick" hidden><h2>Quick video</h2><p>Topic → script, scene prompts and SEO in one go → add visuals → make video.</p>
 <input id="atopic" placeholder="Topic, e.g. Kuldhara village">
@@ -109,16 +110,60 @@ const wm=new Image();wm.src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAA
 try{$('script').value=localStorage.getItem('script')||''}catch(e){}
 $('script').oninput=()=>{try{localStorage.setItem('script',$('script').value)}catch(e){}};
 const isLong=()=>$('fmt').value==='long';
-const STYLES={real:'photorealistic, cinematic, realistic lighting',
- toon2d:'flat 2D cartoon with clean outlines and bright flat colors, not photorealistic',
- toon3d:'3D animated film look with soft lighting and rounded stylized characters, not photorealistic',
- doodle:'hand-drawn doodle art, black ink lines on white paper, simple sketchy shapes with a few accent colors, not photorealistic',
- anime:'anime illustration with cel shading and painted backgrounds, not photorealistic',
- comic:'comic book art with bold ink outlines, halftone shading and strong colors, not photorealistic',
- water:'soft watercolor painting with paper texture and gentle colors, not photorealistic',
- horror:'dark horror illustration with deep shadows, muted colors and an eerie mood, not photorealistic',
- clay:'claymation stop-motion look with handmade clay characters and sets, not photorealistic'};
-const styleText=()=>STYLES[$('vstyle').value]||STYLES.real;
+// id, name, prompt text
+const STYLE_GROUPS=[
+ ['Realistic',[['real','Real / Cinematic','photorealistic, cinematic, realistic lighting']]],
+ ['Cartoon & illustration',[
+  ['toon2d','2D Cartoon','flat 2D cartoon with expressive characters, clean outlines and bright flat colors'],
+  ['doodle','Doodle Art','hand-drawn doodle art, black ink lines on white paper, simple sketchy shapes with a few accent colors'],
+  ['stickman','Stickman Animation','simple black stick figures on a plain white background, very few details'],
+  ['anime','Anime / Manga','anime and manga illustration with cel shading and sharp linework'],
+  ['vector','Flat Vector Art','flat vector illustration with clean shapes, smooth solid colors and no outlines'],
+  ['storybook','Storybook Illustration','painted children\'s storybook illustration, warm and soft']]],
+ ['3D & animation',[
+  ['toon3d','3D Cartoon','3D animated cartoon with rounded stylized characters and soft lighting'],
+  ['cine3d','3D Cinematic','cinematic 3D animation render with dramatic lighting and depth'],
+  ['clay','Claymation','claymation stop-motion look with handmade clay characters and sets'],
+  ['paper','Paper Cutout','layered paper cutout craft with soft shadows between the layers'],
+  ['diorama','Miniature Diorama','detailed handmade miniature diorama, tilt-shift photography'],
+  ['lowpoly','Low Poly 3D','low poly 3D art with flat faceted shapes and bright colors']]],
+ ['Horror & mystery',[
+  ['darkcomic','Dark Comic Art','dark black and white horror comic art with heavy ink shadows'],
+  ['gothic','Gothic Horror','gothic horror painting, old mansion atmosphere, moonlight and fog'],
+  ['thriller','Psychological Thriller','desaturated psychological thriller look, one hard light source, uneasy composition'],
+  ['noir','Noir Detective','film noir graphic art, high contrast black and white, hard shadows'],
+  ['surreal','Surreal Dark Fantasy','surreal dark fantasy painting with dreamlike giant shapes and deep colors'],
+  ['retro','Retro Horror','vintage 1950s horror poster art with bold flat colors and print grain']]],
+ ['Motion graphics',[
+  ['kinetic','Kinetic Typography','bold kinetic typography poster, huge colorful words as the main subject'],
+  ['infographic','Infographic Animation','clean infographic with icons, simple charts and arrows'],
+  ['lineart','Minimalist Line Art','minimalist continuous line art with lots of empty space'],
+  ['isometric','Isometric Illustration','isometric illustration with precise geometry and soft colors'],
+  ['map','Animated Map Story','illustrated old map with routes, markers and small landmarks'],
+  ['collage','Digital Collage','digital collage of cut-out photos, old paper and newsprint textures']]],
+ ['Artistic',[
+  ['water','Watercolor Art','soft watercolor painting with paper texture and gentle colors'],
+  ['pixel','Pixel Art','16-bit pixel art with a limited color palette'],
+  ['vintage','Vintage Illustration','mid-century vintage print illustration with faded inks'],
+  ['silhouette','Silhouette Animation','black silhouettes against a warm glowing background, shadow puppet look'],
+  ['popart','Comic Pop Art','comic pop art with halftone dots, thick outlines and loud colors'],
+  ['cyber','Cyberpunk','cyberpunk art with neon lights, rain and a futuristic city']]]];
+// id, name, rule for the script, rule for the pictures
+const STORIES=[
+ ['','Normal','',''],
+ ['film','AI Cinematic Short Film','Tell it as a short film: a main character, a goal, rising tension and a turning point.','Compose each shot like a film still.'],
+ ['pov','First-Person POV','Speak to the viewer as "you", as if they are living the story.','First-person point of view; the viewer\'s own hands may be visible.'],
+ ['silent','Silent Emotional Story','Keep the narration very short and sparse so the pictures carry the emotion.','Show the emotion through faces and body language.'],
+ ['chat','Text Message Story','Tell the story as a chat between two people; each beat is one message read aloud, starting with who sent it.','Show a phone with blank message bubbles, or the person reading it.'],
+ ['docu','Documentary Storytelling','Use a calm documentary voice, and say clearly when something is unproven.','Frame it like a documentary, with close details of places and objects.'],
+ ['split','Split-Screen Story','Each beat contrasts two sides of the story.','Split-screen composition: two halves showing the two sides.'],
+ ['series','Character-Based Mini Series','Write one episode of a series with a recurring main character, fill "character_look", and end with a hook for the next episode.','Keep the recurring character instantly recognizable.'],
+ ['beforeafter','Before vs After Story','The first half shows life before the change and the second half after it.','Make the difference between before and after obvious.']];
+for(const [group,list] of STYLE_GROUPS){const box=document.createElement('optgroup');box.label=group;for(const [id,name] of list)box.append(new Option(name,id));$('vstyle').append(box)}
+for(const [id,name] of STORIES)$('story').append(new Option(name,id));
+const styleText=()=>(STYLE_GROUPS.flatMap(x=>x[1]).find(x=>x[0]===$('vstyle').value)||STYLE_GROUPS[0][1][0])[2];
+const story=()=>STORIES.find(x=>x[0]===$('story').value)||STORIES[0];
+const noText=()=>['kinetic','infographic'].includes($('vstyle').value)?'':' No text, captions or logos.';
 function prompt(topic){const lang={hi:'Hindi (Devanagari)',hg:'Hinglish (Hindi in Roman letters)',en:'English'}[$('lang').value],niche=$('niche').value;const long=isLong(),secs=+$('len').value,m=secs/60;
  return `Write a script for ${long?'a '+m+'-minute YouTube video':'a '+secs+'-second YouTube Short'}.
 Topic: ${topic}
@@ -150,7 +195,7 @@ Rules:
 - First beat is a hook, then suspense, then a twist. The last beat asks a question and says subscribe.
 - "text" holds only the spoken lines: no labels or emoji.
 - Keep "characters" empty.
-- Visual style: ${styleText()}. Write every "scene" to suit this style.
+- Visual style: ${styleText()}. Write every "scene" to suit this style.${story()[2]?'\n- Story format: '+story()[2]+(story()[3]?' In every "scene": '+story()[3]:''):''}
 - If it is a made-up story, say clearly that it is a story.${$('loop').checked&&!long?'\n- Loop: end the last line mid-thought so it leads straight back into the first line. No goodbye.':''}
 - Do not present false claims or guesses as facts.`}
 $('cp').onclick=()=>{const t=$('topic').value.trim();if(!t){$('cpm').textContent='Enter a topic first.';return}
@@ -176,7 +221,7 @@ $('flow').onclick=()=>{if(!App.openFlow())$('vpm').textContent='Could not open t
 const beatsNow=()=>{const d=info();return d&&Array.isArray(d.beats)?d:null};
 function store(d){$('script').value=JSON.stringify(d,null,1);$('script').oninput()}
 function scenePrompt(d,beat,i){const prev=$('cont').checked&&i>0&&d.beats[i-1].scene;
- return 'Art style: '+styleText()+'. '+(prev?'For continuity only, do not repeat it: the previous shot was "'+prev+'". Keep the same style, lighting and color mood. Now show: ':'')+beat.scene+(d.character_look?'. Same main character in every scene: '+d.character_look:'')+'. '+(isLong()?'Horizontal 16:9':'Vertical 9:16')+', slow camera movement. No text, captions or logos.'}
+ return 'Art style: '+styleText()+'. '+(story()[3]?story()[3]+' ':'')+(prev?'For continuity only, do not repeat it: the previous shot was "'+prev+'". Keep the same style, lighting and color mood. Now show: ':'')+beat.scene+(d.character_look?'. Same main character in every scene: '+d.character_look:'')+'. '+(isLong()?'Horizontal 16:9':'Vertical 9:16')+', slow camera movement.'+noText()}
 function dropItem(i){const at=items.findIndex(x=>x.scene===i);if(at>=0)URL.revokeObjectURL(items.splice(at,1)[0].url)}
 function setItem(i,f){dropItem(i);items.push({file:f,url:URL.createObjectURL(f),clip:isClip(f),start:0,scene:i});items.sort((x,y)=>(x.scene??999)-(y.scene??999));list()}
 function button(label,act){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>{if(!busy)act(b)};return b}
@@ -199,7 +244,7 @@ function renderScenes(){const d=beatsNow(),box=$('scenes');box.textContent='';$(
    button('Delete',()=>{if(d.beats.length<2||!confirm('Delete scene '+(i+1)+'?'))return;d.beats.splice(i,1);dropItem(i);for(const x of items)if(x.scene>i)x.scene--;store(d);list();renderScenes()}));
   card.append(h,field('Narration','text'),field('Visual prompt','scene'),
    button('Copy scene '+(i+1),b=>{b.textContent=App.copy(scenePrompt(d,beat,i))?'Copied scene '+(i+1):'Copy failed'}),
-   button('Copy image-to-video prompt',b=>{b.textContent=App.copy('Animate the attached image. Scene: '+beat.scene+'. Slow cinematic push-in with subtle natural movement. Keep the face, clothes, background and art style ('+styleText()+') unchanged. '+(isLong()?'16:9':'9:16')+', no text or logos.')?'Copied':'Copy failed'}),
+   button('Copy image-to-video prompt',b=>{b.textContent=App.copy('Animate the attached image. Scene: '+beat.scene+'. Slow cinematic push-in with subtle natural movement. Keep the face, clothes, background and art style ('+styleText()+') unchanged. '+(isLong()?'16:9':'9:16')+'.'+noText())?'Copied':'Copy failed'}),
    button('Find stock clip',async b=>{if(!$('pkey').value.trim()){st.textContent='Add a Pixabay key in Quick Video first.';return}
     b.disabled=true;st.textContent='Searching…';
     try{const q=beat.search||String(beat.scene).split(' ').slice(0,5).join(' '),f=await stockClip(q)||await stockClip(q.split(' ')[0]);if(f&&!busy){setItem(i,f);renderScenes()}else st.textContent='No clip found.'}
@@ -216,7 +261,7 @@ $('bulk').onchange=()=>{if(busy)return;const files=[...$('bulk').files];if(!file
  $('bm').textContent=files.length+' files added in '+(numbered?'number':'download')+' order'+(n?' for '+n+' scenes':'')+'. Check the list under Photos / video clips.'+(items.filter(x=>x.clip).length>12?' More than 12 video clips may fail on a phone.':'')};
 $('va').onclick=()=>{const d=info(),beats=(d&&d.beats||[]).filter(b=>b.scene);
  if(!beats.length){$('vpm').textContent='First paste the JSON in the script box.';return}
- const all='Create these '+beats.length+' scenes one by one, in order, each as a separate '+(isLong()?'horizontal 16:9':'vertical 9:16')+' result. Never combine scenes into one picture. Art style for every scene: '+styleText()+'. No text or logos. Keep the same people and places consistent.\n\n'+(d.character_look?'Same main character in every scene: '+d.character_look+'.\n\n':'')+beats.map((b,i)=>'Scene '+(i+1)+': '+b.scene).join('\n');
+ const all='Create these '+beats.length+' scenes one by one, in order, each as a separate '+(isLong()?'horizontal 16:9':'vertical 9:16')+' result. Never combine scenes into one picture. Art style for every scene: '+styleText()+'.'+(story()[3]?' '+story()[3]:'')+noText()+' Keep the same people and places consistent.\n\n'+(d.character_look?'Same main character in every scene: '+d.character_look+'.\n\n':'')+beats.map((b,i)=>'Scene '+(i+1)+': '+b.scene).join('\n');
  $('vpm').textContent=App.copy(all)?'All '+beats.length+' prompts copied.':'Copy failed'};
 function byScene(media,beats){if(!beats||!items.some(x=>x.scene!=null))return media;
  const spare=media.filter((m,i)=>items[i].scene==null);let last=media[0];
