@@ -57,9 +57,12 @@ public class Main extends Activity {
           String p = u.getPath();
           if (p.equals("/index.html")) return new WebResourceResponse("text/html", "utf-8", getAssets().open("index.html"));
           String name = u.getLastPathSegment();
+          if (p.equals("/pro.js") || p.equals("/vosk.js")) return new WebResourceResponse("text/javascript", "utf-8", getAssets().open(name));
+          if (p.equals("/model.tar.gz")) return new WebResourceResponse("application/gzip", null, getAssets().open("model.bin"));
+          if (p.startsWith("/fonts/") && name.matches("[a-z0-9-]+\\.woff2")) return new WebResourceResponse("font/woff2", null, getAssets().open("fonts/" + name));
           if (p.startsWith("/dl/") && name.matches("dl[0-9]+\\.mp4")) return new WebResourceResponse("video/mp4", null, new FileInputStream(new File(getCacheDir(), name)));
         } catch (IOException e) {}
-        return new WebResourceResponse("text/plain", "utf-8", new ByteArrayInputStream(new byte[0]));
+        return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", new java.util.HashMap<String, String>(), new ByteArrayInputStream(new byte[0]));
       }
       public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { return true; }
     });

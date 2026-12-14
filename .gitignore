@@ -29,3 +29,4 @@ models/
 .claude/
 android/build/
 android/key.jks
+android/dl/

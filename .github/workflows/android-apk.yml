@@ -21,3 +21,9 @@ jobs:
         with:
           name: YNK-Studio-apk
           path: android/build/YNK-Studio.apk
+      - name: Test the offline caption model
+        run: |
+          sudo apt-get install -y --no-install-recommends espeak-ng
+          pip install --quiet playwright
+          python3 -m playwright install --with-deps chromium
+          python3 android/test_listen.py
