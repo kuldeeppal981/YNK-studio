@@ -23,8 +23,8 @@ input[type=checkbox]{width:auto;margin-right:6px}
 <label>Duration<select id="len"></select></label><p>Approximate. The final length follows the voice, plus a 6 second outro.</p></section>
 <section><h2>Auto mode</h2><p>Enter a topic. The app writes the script, gets stock clips, adds a voice and makes the video.</p>
 <input id="atopic" placeholder="Topic, e.g. Kuldhara village">
-<details><summary>Free API keys (one time)</summary><input id="gkey" type="password" placeholder="Gemini API key (aistudio.google.com/apikey)"><input id="pkey" type="password" placeholder="Pexels API key (pexels.com/api)"><p>Keys are saved only on this phone.</p></details>
-<button id="auto" type="button">Make auto video</button><p class="msg" id="amsg" role="status"></p><p>Stock videos: Pexels (pexels.com)</p></section>
+<details><summary>Free API keys (one time)</summary><input id="gkey" type="password" placeholder="Gemini API key (aistudio.google.com/apikey)"><input id="pkey" type="password" placeholder="Pixabay API key (pixabay.com/api/docs)"><p>Keys are saved only on this phone.</p></details>
+<button id="auto" type="button">Make auto video</button><p class="msg" id="amsg" role="status"></p><p>Stock videos: Pixabay (pixabay.com)</p></section>
 <section><h2>1. Script</h2>
 <input id="topic" placeholder="Topic, e.g. Kuldhara village"><button id="cp" type="button">Copy ChatGPT prompt</button>
 <p id="cpm">Copy the prompt into ChatGPT, then paste its answer in the box below.</p>
@@ -111,7 +111,7 @@ $('vp').onclick=()=>{const d=info(),beats=(d&&d.beats||[]).filter(b=>b.scene);$(
   $('scenes').append(line,btn)})};
 const isClip=f=>f.type.startsWith('video/')||/\.(mp4|webm|mov|m4v)$/i.test(f.name);
 function info(){const s=$('script').value,a=s.indexOf('{'),z=s.lastIndexOf('}');if(a<0||z<a)return null;try{return JSON.parse(s.slice(a,z+1))}catch(e){return null}}
-function copyField(key,label){const d=info(),v=d&&d[key];let t=Array.isArray(v)?v.join(' '):v;if(t&&key==='yt_description'&&used.size)t+='\nStock videos: Pexels (https://www.pexels.com)';$('ym').textContent=!t?label+' not found in the JSON.':App.copy(String(t))?label+' copied.':'Copy failed.'}
+function copyField(key,label){const d=info(),v=d&&d[key];let t=Array.isArray(v)?v.join(' '):v;if(t&&key==='yt_description'&&used.size)t+='\nStock videos: Pixabay (https://pixabay.com)';$('ym').textContent=!t?label+' not found in the JSON.':App.copy(String(t))?label+' copied.':'Copy failed.'}
 $('yt').onclick=()=>copyField('yt_title','Title');$('yd').onclick=()=>copyField('yt_description','Description');$('yh').onclick=()=>copyField('hashtags','Hashtags');
 function list(){$('list').textContent='';items.forEach((it,i)=>{const row=document.createElement('div');row.className='row';
  const th=document.createElement(it.clip?'video':'img');th.src=it.url+(it.clip?'#t=0.1':'');if(it.clip){th.muted=true;th.preload='metadata';th.onclick=()=>{th.muted=true;th.paused?th.play():th.pause()}}
@@ -215,14 +215,19 @@ async function writeScript(topic){
   if(r.status===200){const t=JSON.parse(r.body).candidates[0].content.parts.filter(p=>!p.thought).map(p=>p.text||'').join('');const d=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));if(d.beats&&d.beats.length)return d}
   if(r.status!==404&&r.status!==429&&r.status<500)throw new Error(r.status===0?'Check your internet.':'Gemini refused ('+r.status+'). Check your key.')}
  throw new Error('Gemini free limit or server problem. Try again later.')}
-async function stockClip(query){const long=isLong();
- const r=await native(id=>App.http(id,'https://api.pexels.com/v1/videos/search?per_page=8&orientation='+(long?'landscape':'portrait')+'&query='+encodeURIComponent(query),$('pkey').value.trim(),''));
- if(r.status===401||r.status===403)throw new Error('Check your Pexels key.');
- if(r.status!==200)return null;
- const list=JSON.parse(r.body).videos||[],want=long?1280:720;
- for(const video of list){if(used.has(video.id))continue;
-  const f=video.video_files.filter(x=>x.file_type==='video/mp4'&&x.width).sort((x,y)=>Math.abs(x.width-want)-Math.abs(y.width-want))[0];if(!f)continue;
-  const got=await native(id=>App.download(id,f.link));if(got.status!==200)continue;used.add(video.id);
+async function search(query){const url='https://pixabay.com/api/videos/?per_page=8&safesearch=true&q='+encodeURIComponent(query.slice(0,100)),tag='px_'+query;
+ try{const c=JSON.parse(localStorage.getItem(tag));if(c&&Date.now()-c.at<864e5)return c.hits}catch(e){}
+ const r=await native(id=>App.http(id,url+'&key='+encodeURIComponent($('pkey').value.trim()),'',''));
+ if(r.status===400||r.status===401||r.status===403)throw new Error('Check your Pixabay key.');
+ if(r.status===429)throw new Error('Pixabay limit reached. Wait a minute and try again.');
+ if(r.status!==200)return [];
+ const hits=(JSON.parse(r.body).hits||[]).map(h=>({id:h.id,videos:h.videos}));
+ try{localStorage.setItem(tag,JSON.stringify({at:Date.now(),hits}))}catch(e){}
+ return hits}
+async function stockClip(query){
+ for(const video of await search(query)){if(used.has(video.id))continue;
+  const v=video.videos,f=(isLong()?[v.small,v.medium]:[v.medium,v.small]).find(x=>x&&x.url);if(!f)continue;
+  const got=await native(id=>App.download(id,f.url));if(got.status!==200)continue;used.add(video.id);
   const data=await(await fetch('/dl/'+got.body)).blob();return new File([data],got.body,{type:'video/mp4'})}
  return null}
 const used=new Set();

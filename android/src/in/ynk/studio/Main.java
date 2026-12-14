@@ -98,7 +98,7 @@ public class Main extends Activity {
   static boolean allowed(String url) {
     Uri u = Uri.parse(url);
     String h = u.getHost();
-    return "https".equals(u.getScheme()) && h != null && (h.equals("generativelanguage.googleapis.com") || h.equals("pexels.com") || h.endsWith(".pexels.com"));
+    return "https".equals(u.getScheme()) && h != null && (h.equals("generativelanguage.googleapis.com") || h.equals("pixabay.com") || h.endsWith(".pixabay.com"));
   }
 
   static void copy(InputStream in, OutputStream o) throws IOException {
@@ -160,7 +160,7 @@ public class Main extends Activity {
           if (!allowed(url)) { reply(id, 0, ""); return; }
           HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
           c.setConnectTimeout(20000); c.setReadTimeout(120000);
-          c.setRequestProperty(url.contains("pexels.com") ? "Authorization" : "x-goog-api-key", key);
+          if (key.length() > 0) c.setRequestProperty("x-goog-api-key", key);
           if (body.length() > 0) {
             c.setDoOutput(true);
             c.setRequestProperty("Content-Type", "application/json");
