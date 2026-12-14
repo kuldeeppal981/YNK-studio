@@ -6,7 +6,9 @@
 :root{--bg:#f6f4ef;--card:#fff;--ink:#17161a;--mut:#66636d;--acc:#c8102e;--line:#ddd8ce}
 @media (prefers-color-scheme:dark){:root{--bg:#121114;--card:#1d1b20;--ink:#f2f0f5;--mut:#a5a1ad;--acc:#ff4d63;--line:#34313a}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,"Noto Sans Devanagari",sans-serif}
-main{max-width:520px;margin:auto;padding:16px}h1{margin:4px 0 12px;font-size:24px}
+main{max-width:520px;margin:auto;padding:16px}h1{margin:4px 0 12px;font-size:24px}header{display:flex;gap:10px;align-items:center}header button{width:48px;margin:0 0 8px;padding:8px}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:12px}nav button{display:block;margin:0;text-align:left;min-height:110px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:14px}
+nav b{display:block;font-size:17px}nav span{display:block;margin-top:6px;font-weight:400;font-size:13px;color:var(--mut)}nav .big{grid-column:1/-1}nav .big:first-child{background:var(--acc);color:#fff}nav .big:first-child span{color:#fff}
 section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
 h2{font-size:17px;margin:0 0 8px}p{margin:6px 0;color:var(--mut);font-size:14px}
 input,textarea{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;margin:4px 0}
@@ -19,10 +21,18 @@ input[type=checkbox]{width:auto;margin-right:6px}
 .row span{flex:1;min-width:0;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row button{width:40px;margin:0;padding:8px}.row input{width:70px}
 .card{border-top:2px solid var(--line);margin-top:14px;padding-top:10px}.tools{display:flex;gap:6px}
 </style></head><body><main>
-<h1>You Never Knew Studio</h1>
-<section><h2>Video type</h2><select id="fmt"><option value="short">Short (9:16, 720×1280)</option><option value="long">Long (16:9, 1280×720)</option></select>
+<header><button id="back" type="button" hidden>←</button><h1>YNK Studio</h1></header>
+<nav id="home">
+<button type="button" class="big" data-go="quick"><b>⚡ Quick Video</b><span>Topic to script and scenes</span></button>
+<button type="button" data-go="script"><b>📝 Script</b><span>Write, paste, copy SEO</span></button>
+<button type="button" data-go="visuals"><b>🎬 Visuals</b><span>Scenes, clips, photos</span></button>
+<button type="button" data-go="audio"><b>🎙️ Voice & Style</b><span>Voice, music, captions</span></button>
+<button type="button" data-go="make"><b>▶️ Make Video</b><span>Create and save</span></button>
+<button type="button" class="big" data-go="history"><b>📁 My Videos</b><span>Watch, share, delete</span></button>
+</nav>
+<section data-page="quick script" hidden><h2>Video type</h2><select id="fmt"><option value="short">Short (9:16, 720×1280)</option><option value="long">Long (16:9, 1280×720)</option></select>
 <label>Duration<select id="len"></select></label><p>Approximate. The final length follows the voice, plus a 6 second outro.</p></section>
-<section><h2>Quick video</h2><p>Topic → script, scene prompts and SEO in one go → add visuals → make video.</p>
+<section data-page="quick" hidden><h2>Quick video</h2><p>Topic → script, scene prompts and SEO in one go → add visuals → make video.</p>
 <input id="atopic" placeholder="Topic, e.g. Kuldhara village">
 <label>Niche<select id="niche"><option>Mystery</option><option>Horror</option><option>Psychology</option><option>Facts</option><option>Motivation</option><option>Technology</option><option>Comedy</option></select></label>
 <label>Language<select id="lang"><option value="hi">Hindi</option><option value="hg">Hinglish</option><option value="en">English</option></select></label>
@@ -30,19 +40,19 @@ input[type=checkbox]{width:auto;margin-right:6px}
 <label>Gemini model<select id="model"><option value="">Auto</option><option>gemini-3.8-flash</option><option>gemini-3.6-flash</option><option>gemini-3.5-flash-lite</option></select></label><p>Keys are saved only on this phone.</p></details>
 <button id="gen" type="button">Generate script and scenes</button><button id="regen" type="button">Regenerate (new version)</button>
 <button id="auto" type="button">Full auto video (stock clips)</button><p class="msg" id="amsg" role="status"></p><p>Stock videos: Pixabay (pixabay.com)</p></section>
-<section><h2>1. Script</h2>
+<section data-page="script" hidden><h2>Script</h2>
 <input id="topic" placeholder="Topic, e.g. Kuldhara village"><button id="cp" type="button">Copy ChatGPT prompt</button>
 <p id="cpm">Copy the prompt into ChatGPT, then paste its answer in the box below.</p>
 <textarea id="script" rows="7" placeholder="Your Hindi script (also used as captions), or paste a ynk-studio script JSON"></textarea>
 <button id="cv" type="button">Copy voice text (ElevenLabs)</button><p id="cvm"></p>
 <div id="titles"></div><button id="yt" type="button">Copy title</button><button id="yd" type="button">Copy description</button><button id="yh" type="button">Copy hashtags</button><button id="ytg" type="button">Copy tags</button><button id="ytb" type="button">Copy thumbnail text</button><p id="ym"></p>
 <p id="m1">Check facts before you post.</p></section>
-<section><h2>Scenes</h2><button id="vp" type="button">Show scene cards</button><p id="vpm">First paste the JSON in the script box.</p><label>Add all clips or photos at once<input type="file" id="bulk" accept="image/*,video/*" multiple></label><p id="bm">Number the files 1, 2, 3… or they are placed in download order. Check the list and fix with ↑ ↓.</p>
+<section data-page="visuals" hidden><h2>Scenes</h2><button id="vp" type="button">Show scene cards</button><p id="vpm">First paste the JSON in the script box.</p><label>Add all clips or photos at once<input type="file" id="bulk" accept="image/*,video/*" multiple></label><p id="bm">Number the files 1, 2, 3… or they are placed in download order. Check the list and fix with ↑ ↓.</p>
 <button id="va" type="button">Copy all scene prompts</button><div id="scenes"></div><button id="flow" type="button">Open Google Flow (Chrome)</button></section>
-<section><h2>2. Photos / video clips</h2><input type="file" id="photos" accept="image/*,video/*" multiple><div id="list"></div><p>Add photos or Gemini Flow clips. Use ↑ ↓ to reorder and ✕ to remove. With a JSON script, the 1st clip plays on the 1st line.</p><p>Your watermark (PNG, optional). If empty, the channel logo is used.</p><input type="file" id="mark" accept="image/*"></section>
-<section><h2>3. Voice</h2><p>Leave empty to use your phone's free Hindi voice, or choose your own recording.</p><input type="file" id="voice" accept="audio/*">
+<section data-page="visuals" hidden><h2>Photos / video clips</h2><input type="file" id="photos" accept="image/*,video/*" multiple><div id="list"></div><p>Add photos or Gemini Flow clips. Use ↑ ↓ to reorder and ✕ to remove. With a JSON script, the 1st clip plays on the 1st line.</p><p>Your watermark (PNG, optional). If empty, the channel logo is used.</p><input type="file" id="mark" accept="image/*"></section>
+<section data-page="audio" hidden><h2>Voice</h2><p>Leave empty to use your phone's free Hindi voice, or choose your own recording.</p><input type="file" id="voice" accept="audio/*">
 <p>Background music (optional, use only music you have rights to)</p><input type="file" id="music" accept="audio/*"></section>
-<section><h2>Style</h2>
+<section data-page="audio" hidden><h2>Style</h2>
 <label>Quality<select id="q"><option value="1">720p (safer)</option><option value="1.5">1080p (sharper, may lag)</option></select></label>
 <label>Color look<select id="look"><option value="none">Original</option><option value="mystery">Mystery (dark)</option><option value="warm">Warm</option><option value="cool">Cool</option></select></label>
 <label>Hook title (first 2.5 seconds)<input id="hook" placeholder="Empty = title from JSON"></label>
@@ -56,11 +66,12 @@ input[type=checkbox]{width:auto;margin-right:6px}
 <label><input type="checkbox" id="hl" checked> Highlight the spoken word</label>
 <label><input type="checkbox" id="snd" checked> Clip sound (low)</label>
 <label><input type="checkbox" id="outro" checked> Add outro at the end</label></section>
-<section><h2>4. Make video</h2><p>Keep this screen open. It takes as long as the voice.</p>
+<section data-page="make" hidden><h2>Make video</h2><p>Keep this screen open. It takes as long as the voice.</p>
 <button id="make">Make video</button><p class="msg" id="status" role="status"></p>
 <canvas id="c" width="720" height="1280" hidden></canvas><video id="out" controls playsinline hidden></video>
 <button id="save" hidden>Save to gallery</button></section>
-<section><h2>My videos</h2><p id="hm">No saved videos yet.</p><div id="hist"></div></section>
+<section data-page="history" hidden><h2>My videos</h2><p id="hm">No saved videos yet.</p><div id="hist"></div></section>
+<button id="next" type="button" hidden></button>
 </main><script>
 const $=id=>document.getElementById(id),c=$('c'),g=c.getContext('2d');
 let W=720,H=1280;
@@ -130,7 +141,7 @@ function dropItem(i){const at=items.findIndex(x=>x.scene===i);if(at>=0)URL.revok
 function setItem(i,f){dropItem(i);items.push({file:f,url:URL.createObjectURL(f),clip:isClip(f),start:0,scene:i});items.sort((x,y)=>(x.scene??999)-(y.scene??999));list()}
 function button(label,act){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>{if(!busy)act(b)};return b}
 function renderScenes(){const d=beatsNow(),box=$('scenes');box.textContent='';$('titles').textContent='';
- if(!d){$('vpm').textContent='Generate a script above, or paste the JSON in the script box.';return}
+ if(!d){$('vpm').textContent='Generate a script in Quick Video, or paste the JSON in Script.';return}
  for(const t of d.title_options||[])$('titles').append(button((d.yt_title===t?'✓ ':'')+t,()=>{d.yt_title=t;store(d);renderScenes();$('ym').textContent=App.copy(t)?'Title selected and copied.':'Title selected.'}));
  $('vpm').textContent=d.beats.length+' scenes. Edit the text, then add a clip or photo to each.';
  d.beats.forEach((beat,i)=>{const card=document.createElement('div');card.className='card';
@@ -146,7 +157,7 @@ function renderScenes(){const d=beatsNow(),box=$('scenes');box.textContent='';$(
    button('Delete',()=>{if(d.beats.length<2||!confirm('Delete scene '+(i+1)+'?'))return;d.beats.splice(i,1);dropItem(i);for(const x of items)if(x.scene>i)x.scene--;store(d);list();renderScenes()}));
   card.append(h,field('Narration','text'),field('Visual prompt','scene'),
    button('Copy scene '+(i+1),b=>{b.textContent=App.copy(scenePrompt(d,beat))?'Copied scene '+(i+1):'Copy failed'}),
-   button('Find stock clip',async b=>{if(!$('pkey').value.trim()){st.textContent='Add a Pixabay key under Quick video first.';return}
+   button('Find stock clip',async b=>{if(!$('pkey').value.trim()){st.textContent='Add a Pixabay key in Quick Video first.';return}
     b.disabled=true;st.textContent='Searching…';
     try{const q=beat.search||String(beat.scene).split(' ').slice(0,5).join(' '),f=await stockClip(q)||await stockClip(q.split(' ')[0]);if(f&&!busy){setItem(i,f);renderScenes()}else st.textContent='No clip found.'}
     catch(e){st.textContent=e.message}b.disabled=false}),
@@ -229,9 +240,18 @@ function draw(scenes,groups,t){
  for(const line of lines){let x=W/2-(line.reduce((a,b)=>a+b.width,0)+gap*(line.length-1))/2;
   for(const word of line){g.fillStyle=!hl?color:now&&word.s===now.s?color:'#fff';g.strokeText(word.w,x,y);g.fillText(word.w,x,y);x+=word.width+gap}
   y+=size*1.5}}
+const NEXT={quick:['visuals','Next: add visuals →'],script:['visuals','Next: visuals →'],visuals:['audio','Next: voice and style →'],audio:['make','Next: make video →']};
+let page='home';
+function go(to){if(busy&&to!=='make')return;page=to;$('home').hidden=to!=='home';$('back').hidden=to==='home';
+ for(const s of document.querySelectorAll('section'))s.hidden=!s.dataset.page.split(' ').includes(to);
+ $('next').hidden=!NEXT[to];if(NEXT[to])$('next').textContent=NEXT[to][1];
+ if(to==='visuals')renderScenes();if(to==='history')showHistory();window.scrollTo(0,0)}
+window.goBack=()=>{if(page==='home')return false;go('home');return true};
+for(const b of document.querySelectorAll('[data-go]'))b.onclick=()=>go(b.dataset.go);
+$('back').onclick=()=>go('home');$('next').onclick=()=>go(NEXT[page][0]);
 async function make(){
- if(busy)return false;const voice=$('voice').files[0],text=narration(),d=info(),beats=d&&d.beats?d.beats.map(b=>b.text||'').filter(Boolean):null;
- if(!items.length||!text){say('Add your script and at least one photo or clip.');return false}
+ if(busy)return false;go('make');const voice=$('voice').files[0],text=narration(),d=info(),beats=d&&d.beats?d.beats.map(b=>b.text||'').filter(Boolean):null;
+ if(!items.length||!text){say('Add your script and at least one photo or clip.');$('amsg').textContent='Add a script and visuals first.';return false}
  if(!window.MediaRecorder||!c.captureStream){say('Please update Android System WebView from the Play Store.');return false}
  busy=true;blob=null;$('make').disabled=true;$('save').hidden=true;$('out').hidden=true;say('Preparing…');
  const ac=new AudioContext(),media=[];let outro=null,total=0;
@@ -315,7 +335,7 @@ const used=new Set();
 async function generate(fresh){const say2=t=>$('amsg').textContent=t,topic=$('atopic').value.trim();
  if(busy)return;if(!topic||!$('gkey').value.trim()){say2('Enter a topic and your Gemini key.');return}
  $('gen').disabled=$('regen').disabled=true;say2('Writing script, scenes and SEO…');
- try{const d=await writeScript(topic,fresh);for(const it of items)URL.revokeObjectURL(it.url);items=[];list();store(d);renderScenes();say2('Ready. Check the Scenes section below, then add visuals.')}
+ try{const d=await writeScript(topic,fresh);for(const it of items)URL.revokeObjectURL(it.url);items=[];list();store(d);renderScenes();say2('Ready. Tap Next to add visuals.')}
  catch(e){say2(e.message||'Something went wrong.')}
  $('gen').disabled=$('regen').disabled=false}
 $('gen').onclick=()=>generate(false);$('regen').onclick=()=>generate(true);

@@ -77,6 +77,12 @@ public class Main extends Activity {
     picker.onReceiveValue(r); picker = null;
   }
 
+  public void onBackPressed() {
+    web.evaluateJavascript("window.goBack&&window.goBack()", new ValueCallback<String>() {
+      public void onReceiveValue(String v) { if (!"true".equals(v)) finish(); }
+    });
+  }
+
   protected void onDestroy() { if (tts != null) tts.shutdown(); super.onDestroy(); }
 
   void js(final String code) {
