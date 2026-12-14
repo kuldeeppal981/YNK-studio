@@ -19,6 +19,7 @@ button:disabled{opacity:.45}canvas,video{display:block;width:100%;max-width:300p
 <input id="topic" placeholder="Topic, jaise: Kuldhara gaon"><button id="cp" type="button">Copy ChatGPT prompt</button>
 <p id="cpm">Prompt copy karke ChatGPT me paste karo, phir uska jawab neeche box me paste karo.</p>
 <textarea id="script" rows="7" placeholder="Your Hindi script (also used as captions), or paste a ynk-studio script JSON"></textarea>
+<button id="cv" type="button">Copy voice text (ElevenLabs)</button><p id="cvm"></p>
 <p id="m1">Check facts before you post.</p></section>
 <section><h2>2. Photos</h2><input type="file" id="photos" accept="image/*" multiple><p>Use your own or free-to-use photos. They play in the order selected.</p></section>
 <section><h2>3. Voice</h2><p>Leave empty to use your phone's free Hindi voice, or choose your own recording.</p><input type="file" id="voice" accept="audio/*">
@@ -61,6 +62,7 @@ Rules:
 - Jhooth ya andaaze ko fact ki tarah mat likho.`;
 $('cp').onclick=()=>{const t=$('topic').value.trim();if(!t){$('cpm').textContent='Pehle topic likho.';return}
  const ok=App.copy(PROMPT.replace('[TOPIC]',()=>t));$('cpm').textContent=ok?'Copy ho gaya. ChatGPT me paste karo.':'Copy nahi hua. Dobara try karo.'};
+$('cv').onclick=()=>{const t=narration();$('cvm').textContent=!t?'Pehle sahi script ya JSON paste karo.':App.copy(t)?'Voice text copy ho gaya. ElevenLabs me paste karo.':'Copy nahi hua.'};
 function narration(){let s=$('script').value.trim();const a=s.indexOf('{'),z=s.lastIndexOf('}');if(a<0||z<a)return s;s=s.slice(a,z+1);try{return JSON.parse(s).beats.map(b=>b.text).join('\n')}catch(e){return ''}}
 let ttsDone=null;
 window.onTts=b64=>{if(ttsDone)ttsDone(b64)};
