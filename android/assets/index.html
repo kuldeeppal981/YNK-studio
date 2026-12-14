@@ -20,7 +20,7 @@ input[type=checkbox]{width:auto;margin-right:6px}
 </style></head><body><main>
 <h1>You Never Knew Studio</h1>
 <section><h2>Video type</h2><select id="fmt"><option value="short">Short (9:16, 720×1280)</option><option value="long">Long (16:9, 1280×720)</option></select>
-<label id="minw" hidden>Length<select id="mins"><option value="3">3 minutes</option><option value="5">5 minutes</option></select></label></section>
+<label>Duration<select id="len"></select></label><p>Approximate. The final length follows the voice, plus a 6 second outro.</p></section>
 <section><h2>Auto mode</h2><p>Enter a topic. The app writes the script, gets stock clips, adds a voice and makes the video.</p>
 <input id="atopic" placeholder="Topic, e.g. Kuldhara village">
 <details><summary>Free API keys (one time)</summary><input id="gkey" type="password" placeholder="Gemini API key (aistudio.google.com/apikey)"><input id="pkey" type="password" placeholder="Pexels API key (pexels.com/api)"><p>Keys are saved only on this phone.</p></details>
@@ -56,8 +56,8 @@ const wm=new Image();wm.src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAA
 try{$('script').value=localStorage.getItem('script')||''}catch(e){}
 $('script').oninput=()=>{try{localStorage.setItem('script',$('script').value)}catch(e){}};
 const isLong=()=>$('fmt').value==='long';
-function prompt(topic){const long=isLong(),m=+$('mins').value;
- return `Write a script for ${long?'a '+m+'-minute YouTube video':'a YouTube Short'}.
+function prompt(topic){const long=isLong(),secs=+$('len').value,m=secs/60;
+ return `Write a script for ${long?'a '+m+'-minute YouTube video':'a '+secs+'-second YouTube Short'}.
 Topic: ${topic}
 
 Reply with valid JSON only, in a code block, and nothing else. Format:
@@ -77,7 +77,7 @@ Reply with valid JSON only, in a code block, and nothing else. Format:
 }
 
 Rules:
-- ${long?m*7+' to '+m*9+' beats, total '+m*130+'-'+m*150:'6-8 beats, total 100-120'} Hindi words (Devanagari).
+- ${long?m*7+' to '+m*9+' beats, total '+m*130+'-'+m*150:Math.round(secs/8)+' to '+Math.round(secs/5)+' beats, total '+Math.round(secs*2.1)+'-'+Math.round(secs*2.4)} Hindi words (Devanagari).
 - First beat is a hook, then suspense, then a twist. The last beat asks a question and says subscribe.
 - "text" holds only the spoken lines: no labels or emoji.
 - Keep "characters" empty.
@@ -158,7 +158,7 @@ async function make(){
  if(!items.length||!text){say('Add your script and at least one photo or clip.');return false}
  if(!window.MediaRecorder||!c.captureStream){say('Please update Android System WebView from the Play Store.');return false}
  busy=true;blob=null;$('make').disabled=true;$('save').hidden=true;$('out').hidden=true;say('Preparing…');
- const ac=new AudioContext(),media=[];let outro=null;
+ const ac=new AudioContext(),media=[];let outro=null,total=0;
  try{
   await ac.resume();live=null;
   const load=async f=>ac.decodeAudioData(await f.arrayBuffer());
@@ -172,7 +172,7 @@ async function make(){
   if($('outro').checked){const b64=App.asset('outro.mp4');if(b64){const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
     outro=await openVideo(URL.createObjectURL(new Blob([u],{type:'video/mp4'})),0);wire(ac.createMediaElementSource(outro),1)}}
   try{await document.fonts.load('800 52px "Noto Sans Devanagari"','क')}catch(e){}
-  const dur=v.duration,total=dur+(outro?outro.duration:0),scenes=plan(media,beats,dur),groups=captions(beats||[text],dur);
+  const dur=v.duration;total=dur+(outro?outro.duration:0);const scenes=plan(media,beats,dur),groups=captions(beats||[text],dur);
   const src=(buf,vol,loop)=>{const s=ac.createBufferSource();s.buffer=buf;s.loop=loop;wire(s,vol);return s};
   const a=src(v,1,false),b=mu&&src(mu,.12,true);
   c.hidden=false;draw(scenes,groups,0);
@@ -190,17 +190,22 @@ async function make(){
   rec.stop();if(b&&!ending)b.stop();await done;document.removeEventListener('visibilitychange',vis);
   c.hidden=true;
   if(hidden){say('Stopped because you left the screen. Tap Make video again.')}
-  else{ext=type.includes('mp4')?'mp4':'webm';blob=new Blob(data,{type:type.split(';')[0]});$('out').src=URL.createObjectURL(blob);$('out').hidden=false;$('save').hidden=false;say('Your video is ready.');await $('save').onclick()}
+  else{ext=type.includes('mp4')?'mp4':'webm';blob=new Blob(data,{type:type.split(';')[0]});$('out').src=URL.createObjectURL(blob);$('out').hidden=false;$('save').hidden=false;say('Your video is ready.');await $('save').onclick();if(!isLong()&&total>180)say('Saved, but it is '+Math.round(total)+' seconds. Over 180, YouTube will not treat it as a Short.')}
  }catch(e){console.log('ERR '+e.stack);c.hidden=true;say(e.message==='voice'?'Hindi voice is not available. Install Hindi in Text-to-speech settings, or choose a recording.':'Could not make the video. Try JPG photos, MP4 clips and an MP3 or M4A recording.')}
  for(const m of media.concat(outro||[]))if(m.pause){m.onended=null;m.pause()}
  ac.close();busy=false;$('make').disabled=false;return !!blob}
 $('make').onclick=make;
-function layout(){const long=isLong();c.width=long?1280:720;c.height=long?720:1280;$('minw').hidden=!long;
+function layout(){const long=isLong();c.width=long?1280:720;c.height=long?720:1280;
+ $('len').textContent='';let want='';try{want=localStorage.getItem('len_'+$('fmt').value)}catch(e){}
+ for(const [v,t] of long?[[180,'3 minutes'],[300,'5 minutes'],[480,'8 minutes']]:[[30,'30 seconds'],[45,'45 seconds'],[60,'60 seconds'],[90,'90 seconds'],[170,'About 3 minutes (Shorts maximum)']]){
+  const o=document.createElement('option');o.value=v;o.textContent=t;$('len').append(o)}
+ $('len').value=want||(long?180:45);
  for(const el of [c,$('out')]){el.style.aspectRatio=long?'16/9':'9/16';el.style.maxWidth=long?'100%':'300px'}}
 $('fmt').onchange=()=>{if(!busy){layout();try{localStorage.setItem('fmt',$('fmt').value)}catch(e){}}};
 try{$('fmt').value=localStorage.getItem('fmt')||'short';for(const k of ['gkey','pkey'])$(k).value=localStorage.getItem(k)||''}catch(e){}
 for(const k of ['gkey','pkey'])$(k).oninput=()=>{try{localStorage.setItem(k,$(k).value.trim())}catch(e){}};
 layout();
+$('len').onchange=()=>{try{localStorage.setItem('len_'+$('fmt').value,$('len').value)}catch(e){}};
 const waiting={};let seq=0;
 window.onNet=(id,status,body)=>{const w=waiting[id];if(w){delete waiting[id];w({status,body})}};
 const native=start=>new Promise(res=>{const id=++seq;waiting[id]=res;start(id)});
