@@ -112,7 +112,42 @@ public class Main extends Activity {
     js("window.onNet(" + id + "," + status + "," + org.json.JSONObject.quote(body) + ")");
   }
 
+  Uri videoUri(String id) {
+    return Uri.withAppendedPath(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, String.valueOf(Long.parseLong(id)));
+  }
+
+  void send(Intent i) {
+    i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+    try { startActivity(i); } catch (ActivityNotFoundException e) {}
+  }
+
   class Bridge {
+    @JavascriptInterface public String history() {
+      org.json.JSONArray list = new org.json.JSONArray();
+      try {
+        android.database.Cursor c = getContentResolver().query(MediaStore.Video.Media.EXTERNAL_CONTENT_URI,
+            new String[]{"_id", "_display_name", "date_added"}, "relative_path LIKE ? AND _display_name LIKE ?",
+            new String[]{"Movies/YNK%", "ynk%"}, "date_added DESC");
+        while (c != null && c.moveToNext()) {
+          org.json.JSONObject o = new org.json.JSONObject();
+          o.put("id", c.getString(0)); o.put("name", c.getString(1)); o.put("date", c.getLong(2));
+          list.put(o);
+        }
+        if (c != null) c.close();
+      } catch (Exception e) {}
+      return list.toString();
+    }
+    @JavascriptInterface public void viewVideo(String id) {
+      send(new Intent(Intent.ACTION_VIEW).setDataAndType(videoUri(id), "video/*"));
+    }
+    @JavascriptInterface public void shareVideo(String id) {
+      Intent i = new Intent(Intent.ACTION_SEND).setType("video/*").putExtra(Intent.EXTRA_STREAM, videoUri(id));
+      i.setClipData(ClipData.newRawUri("video", videoUri(id)));
+      send(Intent.createChooser(i, "Share video").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION));
+    }
+    @JavascriptInterface public void deleteVideo(String id) {
+      try { getContentResolver().delete(videoUri(id), null, null); } catch (Exception e) {}
+    }
     @JavascriptInterface public boolean openFlow() {
       try {
         startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://labs.google/fx/tools/flow")));

@@ -20,33 +20,34 @@ input[type=checkbox]{width:auto;margin-right:6px}
 </style></head><body><main>
 <h1>You Never Knew Studio</h1>
 <section><h2>Video type</h2><select id="fmt"><option value="short">Short (9:16, 720×1280)</option><option value="long">Long (16:9, 1280×720)</option></select>
-<label id="minw" hidden>Length<select id="mins"><option value="3">3 minute</option><option value="5">5 minute</option></select></label></section>
-<section><h2>Auto mode</h2><p>Topic likho, app script, stock clips, awaaz aur video khud banayega.</p>
-<input id="atopic" placeholder="Topic, jaise: Kuldhara gaon">
-<details><summary>Free API keys (ek baar)</summary><input id="gkey" type="password" placeholder="Gemini API key (aistudio.google.com/apikey)"><input id="pkey" type="password" placeholder="Pexels API key (pexels.com/api)"><p>Keys sirf is phone me save hoti hain.</p></details>
-<button id="auto" type="button">Auto video banao</button><p class="msg" id="amsg" role="status"></p><p>Stock videos: Pexels (pexels.com)</p></section>
+<label id="minw" hidden>Length<select id="mins"><option value="3">3 minutes</option><option value="5">5 minutes</option></select></label></section>
+<section><h2>Auto mode</h2><p>Enter a topic. The app writes the script, gets stock clips, adds a voice and makes the video.</p>
+<input id="atopic" placeholder="Topic, e.g. Kuldhara village">
+<details><summary>Free API keys (one time)</summary><input id="gkey" type="password" placeholder="Gemini API key (aistudio.google.com/apikey)"><input id="pkey" type="password" placeholder="Pexels API key (pexels.com/api)"><p>Keys are saved only on this phone.</p></details>
+<button id="auto" type="button">Make auto video</button><p class="msg" id="amsg" role="status"></p><p>Stock videos: Pexels (pexels.com)</p></section>
 <section><h2>1. Script</h2>
-<input id="topic" placeholder="Topic, jaise: Kuldhara gaon"><button id="cp" type="button">Copy ChatGPT prompt</button>
-<p id="cpm">Prompt copy karke ChatGPT me paste karo, phir uska jawab neeche box me paste karo.</p>
+<input id="topic" placeholder="Topic, e.g. Kuldhara village"><button id="cp" type="button">Copy ChatGPT prompt</button>
+<p id="cpm">Copy the prompt into ChatGPT, then paste its answer in the box below.</p>
 <textarea id="script" rows="7" placeholder="Your Hindi script (also used as captions), or paste a ynk-studio script JSON"></textarea>
 <button id="cv" type="button">Copy voice text (ElevenLabs)</button><p id="cvm"></p>
 <button id="yt" type="button">Copy title</button><button id="yd" type="button">Copy description</button><button id="yh" type="button">Copy hashtags</button><p id="ym"></p>
 <p id="m1">Check facts before you post.</p></section>
-<section><h2>Visual prompts (Gemini Flow)</h2><button id="vp" type="button">Scene prompts dikhao</button><p id="vpm">Pehle script box me JSON paste karo.</p><div id="scenes"></div><button id="flow" type="button">Google Flow kholo (Chrome)</button></section>
-<section><h2>2. Photos / video clips</h2><input type="file" id="photos" accept="image/*,video/*" multiple><div id="list"></div><p>Photos aur Gemini Flow clips dono chalenge. ↑ ↓ se order badlo, ✕ se hatao. JSON script ho to 1st clip 1st line par chalegi.</p><p>Apna watermark (PNG, optional). Na chuno to channel wala logo lagega.</p><input type="file" id="mark" accept="image/*"></section>
+<section><h2>Visual prompts (Gemini Flow)</h2><button id="vp" type="button">Show scene prompts</button><p id="vpm">First paste the JSON in the script box.</p><div id="scenes"></div><button id="flow" type="button">Open Google Flow (Chrome)</button></section>
+<section><h2>2. Photos / video clips</h2><input type="file" id="photos" accept="image/*,video/*" multiple><div id="list"></div><p>Add photos or Gemini Flow clips. Use ↑ ↓ to reorder and ✕ to remove. With a JSON script, the 1st clip plays on the 1st line.</p><p>Your watermark (PNG, optional). If empty, the channel logo is used.</p><input type="file" id="mark" accept="image/*"></section>
 <section><h2>3. Voice</h2><p>Leave empty to use your phone's free Hindi voice, or choose your own recording.</p><input type="file" id="voice" accept="audio/*">
 <p>Background music (optional, use only music you have rights to)</p><input type="file" id="music" accept="audio/*"></section>
 <section><h2>Style</h2>
-<label>Captions size<select id="size"><option value="44">Chhota</option><option value="54" selected>Medium</option><option value="66">Bada</option></select></label>
+<label>Captions size<select id="size"><option value="44">Small</option><option value="54" selected>Medium</option><option value="66">Large</option></select></label>
 <label>Caption color<select id="color"><option value="#ffe600">Yellow</option><option value="#00e5ff">Cyan</option><option value="#4dff6a">Green</option><option value="#ff5a6e">Red</option></select></label>
 <label>Transition<select id="trans"><option value="fade">Fade</option><option value="zoom">Zoom</option><option value="none">None</option></select></label>
-<label><input type="checkbox" id="hl" checked> Bole ja rahe shabd ko highlight karo</label>
-<label><input type="checkbox" id="snd" checked> Clip ki awaaz (dheemi)</label>
-<label><input type="checkbox" id="outro" checked> End me outro lagao</label></section>
+<label><input type="checkbox" id="hl" checked> Highlight the spoken word</label>
+<label><input type="checkbox" id="snd" checked> Clip sound (low)</label>
+<label><input type="checkbox" id="outro" checked> Add outro at the end</label></section>
 <section><h2>4. Make video</h2><p>Keep this screen open. It takes as long as the voice.</p>
 <button id="make">Make video</button><p class="msg" id="status" role="status"></p>
 <canvas id="c" width="720" height="1280" hidden></canvas><video id="out" controls playsinline hidden></video>
 <button id="save" hidden>Save to gallery</button></section>
+<section><h2>My videos</h2><p id="hm">No saved videos yet.</p><div id="hist"></div></section>
 </main><script>
 const $=id=>document.getElementById(id),c=$('c'),g=c.getContext('2d');
 const say=t=>$('status').textContent=t;
@@ -56,10 +57,10 @@ try{$('script').value=localStorage.getItem('script')||''}catch(e){}
 $('script').oninput=()=>{try{localStorage.setItem('script',$('script').value)}catch(e){}};
 const isLong=()=>$('fmt').value==='long';
 function prompt(topic){const long=isLong(),m=+$('mins').value;
- return `${long?'YouTube ki '+m+' minute ki long video':'YouTube Short'} ki script banao.
+ return `Write a script for ${long?'a '+m+'-minute YouTube video':'a YouTube Short'}.
 Topic: ${topic}
 
-Sirf valid JSON do, code block me, aur kuch mat likho. Format:
+Reply with valid JSON only, in a code block, and nothing else. Format:
 
 {
   "video_id": "topic-ka-english-slug",
@@ -76,15 +77,15 @@ Sirf valid JSON do, code block me, aur kuch mat likho. Format:
 }
 
 Rules:
-- ${long?m*7+' se '+m*9+' beats, total '+m*130+'-'+m*150:'6-8 beats, total 100-120'} Hindi shabd (Devanagari).
-- Pehla beat hook, beech me suspense, phir twist, aakhri beat me sawaal aur subscribe.
-- "text" me sirf bolne wali lines, koi label ya emoji nahi.
-- "characters" khaali rakho.
-- niche sirf "mystery", "facts" ya "motivational".
-- Jhooth ya andaaze ko fact ki tarah mat likho.`}
-$('cp').onclick=()=>{const t=$('topic').value.trim();if(!t){$('cpm').textContent='Pehle topic likho.';return}
- $('cpm').textContent=App.copy(prompt(t))?'Copy ho gaya. ChatGPT me paste karo.':'Copy nahi hua. Dobara try karo.'};
-$('cv').onclick=()=>{const t=narration();$('cvm').textContent=!t?'Pehle sahi script ya JSON paste karo.':App.copy(t)?'Voice text copy ho gaya. ElevenLabs me paste karo.':'Copy nahi hua.'};
+- ${long?m*7+' to '+m*9+' beats, total '+m*130+'-'+m*150:'6-8 beats, total 100-120'} Hindi words (Devanagari).
+- First beat is a hook, then suspense, then a twist. The last beat asks a question and says subscribe.
+- "text" holds only the spoken lines: no labels or emoji.
+- Keep "characters" empty.
+- niche is only "mystery", "facts" or "motivational".
+- Do not present false claims or guesses as facts.`}
+$('cp').onclick=()=>{const t=$('topic').value.trim();if(!t){$('cpm').textContent='Enter a topic first.';return}
+ $('cpm').textContent=App.copy(prompt(t))?'Copied. Paste it into ChatGPT.':'Could not copy. Try again.'};
+$('cv').onclick=()=>{const t=narration();$('cvm').textContent=!t?'First paste a valid script or JSON.':App.copy(t)?'Voice text copied. Paste it into ElevenLabs.':'Copy failed.'};
 function narration(){let s=$('script').value.trim();const a=s.indexOf('{'),z=s.lastIndexOf('}');if(a<0||z<a)return s;s=s.slice(a,z+1);try{return JSON.parse(s).beats.map(b=>b.text).join('\n')}catch(e){return ''}}
 let ttsDone=null;
 window.onTts=b64=>{if(ttsDone)ttsDone(b64)};
@@ -97,20 +98,20 @@ function phoneVoice(text){return new Promise((res,rej)=>{const t=setTimeout(()=>
 try{const m=localStorage.getItem('mark');if(m)wm.src=m}catch(e){}
 $('mark').onchange=async()=>{const f=$('mark').files[0];if(!f)return;
  try{const im=await createImageBitmap(f),k=Math.min(1,300/Math.max(im.width,im.height)),o=document.createElement('canvas');o.width=Math.round(im.width*k);o.height=Math.round(im.height*k);o.getContext('2d').drawImage(im,0,0,o.width,o.height);
-  wm.src=o.toDataURL('image/png');try{localStorage.setItem('mark',wm.src)}catch(e){}}catch(e){say('Watermark image nahi khuli.')}};
+  wm.src=o.toDataURL('image/png');try{localStorage.setItem('mark',wm.src)}catch(e){}}catch(e){say('Could not open the watermark image.')}};
 function loadMedia(f){if(!(f.type.startsWith('video/')||/\.(mp4|webm|mov|m4v)$/i.test(f.name)))return createImageBitmap(f);
  return new Promise((res,rej)=>{const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.preload='auto';v.onloadeddata=()=>res(v);v.onerror=()=>rej(new Error('clip'));v.src=URL.createObjectURL(f)})}
 let items=[],live=null;
-$('flow').onclick=()=>{if(!App.openFlow())$('vpm').textContent='Browser nahi khula. labs.google/fx/tools/flow khud kholo.'};
+$('flow').onclick=()=>{if(!App.openFlow())$('vpm').textContent='Could not open the browser. Open labs.google/fx/tools/flow yourself.'};
 $('vp').onclick=()=>{const d=info(),beats=(d&&d.beats||[]).filter(b=>b.scene);$('scenes').textContent='';
- $('vpm').textContent=beats.length?'Ek scene copy karo, Flow me paste karo, clip ka naam scene number rakho.':'JSON me scene nahi mila. ChatGPT prompt se JSON banao.';
+ $('vpm').textContent=beats.length?'Copy a scene, paste it into Flow, and name the clip with the scene number.':'No scenes in the JSON. Make the JSON with the ChatGPT prompt.';
  beats.forEach((beat,i)=>{const prompt=beat.scene+'. '+(isLong()?'Horizontal 16:9':'Vertical 9:16')+' video, cinematic, realistic lighting, slow camera movement. No text, captions or logos.';
   const line=document.createElement('p');line.textContent=(i+1)+'. '+beat.scene;
-  const btn=document.createElement('button');btn.type='button';btn.textContent='Copy scene '+(i+1);btn.onclick=()=>{btn.textContent=App.copy(prompt)?'Copied scene '+(i+1):'Copy nahi hua'};
+  const btn=document.createElement('button');btn.type='button';btn.textContent='Copy scene '+(i+1);btn.onclick=()=>{btn.textContent=App.copy(prompt)?'Copied scene '+(i+1):'Copy failed'};
   $('scenes').append(line,btn)})};
 const isClip=f=>f.type.startsWith('video/')||/\.(mp4|webm|mov|m4v)$/i.test(f.name);
 function info(){const s=$('script').value,a=s.indexOf('{'),z=s.lastIndexOf('}');if(a<0||z<a)return null;try{return JSON.parse(s.slice(a,z+1))}catch(e){return null}}
-function copyField(key,label){const d=info(),v=d&&d[key];let t=Array.isArray(v)?v.join(' '):v;if(t&&key==='yt_description'&&used.size)t+='\nStock videos: Pexels (https://www.pexels.com)';$('ym').textContent=!t?label+' JSON me nahi mila.':App.copy(String(t))?label+' copy ho gaya.':'Copy nahi hua.'}
+function copyField(key,label){const d=info(),v=d&&d[key];let t=Array.isArray(v)?v.join(' '):v;if(t&&key==='yt_description'&&used.size)t+='\nStock videos: Pexels (https://www.pexels.com)';$('ym').textContent=!t?label+' not found in the JSON.':App.copy(String(t))?label+' copied.':'Copy failed.'}
 $('yt').onclick=()=>copyField('yt_title','Title');$('yd').onclick=()=>copyField('yt_description','Description');$('yh').onclick=()=>copyField('hashtags','Hashtags');
 function list(){$('list').textContent='';items.forEach((it,i)=>{const row=document.createElement('div');row.className='row';
  const th=document.createElement(it.clip?'video':'img');th.src=it.url+(it.clip?'#t=0.1':'');if(it.clip){th.muted=true;th.preload='metadata';th.onclick=()=>{th.muted=true;th.paused?th.play():th.pause()}}
@@ -189,7 +190,7 @@ async function make(){
   rec.stop();if(b&&!ending)b.stop();await done;document.removeEventListener('visibilitychange',vis);
   c.hidden=true;
   if(hidden){say('Stopped because you left the screen. Tap Make video again.')}
-  else{ext=type.includes('mp4')?'mp4':'webm';blob=new Blob(data,{type:type.split(';')[0]});$('out').src=URL.createObjectURL(blob);$('out').hidden=false;$('save').hidden=false;say('Your video is ready.')}
+  else{ext=type.includes('mp4')?'mp4':'webm';blob=new Blob(data,{type:type.split(';')[0]});$('out').src=URL.createObjectURL(blob);$('out').hidden=false;$('save').hidden=false;say('Your video is ready.');await $('save').onclick()}
  }catch(e){console.log('ERR '+e.stack);c.hidden=true;say(e.message==='voice'?'Hindi voice is not available. Install Hindi in Text-to-speech settings, or choose a recording.':'Could not make the video. Try JPG photos, MP4 clips and an MP3 or M4A recording.')}
  for(const m of media.concat(outro||[]))if(m.pause){m.onended=null;m.pause()}
  ac.close();busy=false;$('make').disabled=false;return !!blob}
@@ -207,11 +208,11 @@ async function writeScript(topic){
  for(const model of ['gemini-3.8-flash','gemini-3.6-flash','gemini-3.5-flash-lite']){
   const r=await native(id=>App.http(id,'https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent',$('gkey').value.trim(),JSON.stringify({contents:[{parts:[{text:prompt(topic)}]}],generationConfig:{responseMimeType:'application/json'}})));
   if(r.status===200){const t=JSON.parse(r.body).candidates[0].content.parts.filter(p=>!p.thought).map(p=>p.text||'').join('');const d=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));if(d.beats&&d.beats.length)return d}
-  if(r.status!==404&&r.status!==429&&r.status<500)throw new Error(r.status===0?'Internet check karo.':'Gemini ne mana kiya ('+r.status+'). Key check karo.')}
- throw new Error('Gemini free limit ya server problem. Thodi der baad try karo.')}
+  if(r.status!==404&&r.status!==429&&r.status<500)throw new Error(r.status===0?'Check your internet.':'Gemini refused ('+r.status+'). Check your key.')}
+ throw new Error('Gemini free limit or server problem. Try again later.')}
 async function stockClip(query){const long=isLong();
  const r=await native(id=>App.http(id,'https://api.pexels.com/v1/videos/search?per_page=8&orientation='+(long?'landscape':'portrait')+'&query='+encodeURIComponent(query),$('pkey').value.trim(),''));
- if(r.status===401||r.status===403)throw new Error('Pexels key check karo.');
+ if(r.status===401||r.status===403)throw new Error('Check your Pexels key.');
  if(r.status!==200)return null;
  const list=JSON.parse(r.body).videos||[],want=long?1280:720;
  for(const video of list){if(used.has(video.id))continue;
@@ -221,23 +222,32 @@ async function stockClip(query){const long=isLong();
  return null}
 const used=new Set();
 $('auto').onclick=async()=>{const say2=t=>$('amsg').textContent=t,topic=$('atopic').value.trim();
- if(busy)return;if(!topic||!$('gkey').value.trim()||!$('pkey').value.trim()){say2('Topic aur dono keys daalo.');return}
+ if(busy)return;if(!topic||!$('gkey').value.trim()||!$('pkey').value.trim()){say2('Enter a topic and both keys.');return}
  $('auto').disabled=true;used.clear();
  try{
-  say2('Script likh raha hoon…');const d=await writeScript(topic);$('script').value=JSON.stringify(d,null,1);$('script').oninput();
+  say2('Writing the script…');const d=await writeScript(topic);$('script').value=JSON.stringify(d,null,1);$('script').oninput();
   const beats=d.beats.slice(0,isLong()?12:8),found=[];
-  for(let i=0;i<beats.length;i++){say2('Clip '+(i+1)+'/'+beats.length+' la raha hoon…');
+  for(let i=0;i<beats.length;i++){say2('Getting clip '+(i+1)+'/'+beats.length+'…');
    const q=beats[i].search||String(beats[i].scene||topic).split(' ').slice(0,5).join(' ');
    const f=await stockClip(q)||await stockClip(q.split(' ')[0]);if(f)found.push(f)}
-  if(!found.length)throw new Error('Koi clip nahi mila. Topic badal kar try karo.');
+  if(!found.length)throw new Error('No clips found. Try a different topic.');
   for(const it of items)URL.revokeObjectURL(it.url);
   items=found.map(f=>({file:f,url:URL.createObjectURL(f),clip:true,start:0}));list();
-  say2('Video bana raha hoon, screen khuli rakho…');
-  if(await make()){await $('save').onclick();say2('Ho gaya. Post karne se pehle video aur facts check karo.')}else say2('Video nahi bana. Neeche message dekho.')
- }catch(e){say2(e.message||'Kuch galat hua.')}
+  say2('Making the video. Keep the screen open…');
+  if(await make()){say2('Done. Check the video and facts before posting.')}else say2('Video was not made. See the message below.')
+ }catch(e){say2(e.message||'Something went wrong.')}
  $('auto').disabled=false};
 $('save').onclick=async()=>{$('save').disabled=true;say('Saving…');
- let ok=App.begin('ynk_'+Date.now()+'.'+ext,blob.type);
+ const slug=String((info()||{}).video_id||'video').replace(/[^a-z0-9]+/gi,'-').slice(0,40);
+ let ok=App.begin('ynk_'+slug+'_'+Date.now()+'.'+ext,blob.type);
  for(let o=0;ok&&o<blob.size;o+=393216){const url=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(blob.slice(o,o+393216))});ok=App.chunk(url.slice(url.indexOf(',')+1))}
- ok=App.end(ok)&&ok;say(ok?'Saved in Gallery, Movies/YNK.':'Could not save. Check free space.');$('save').disabled=false};
+ ok=App.end(ok)&&ok;say(ok?'Saved in Gallery, Movies/YNK. See My videos below.':'Could not save. Check free space.');$('save').disabled=false;$('save').hidden=ok;showHistory()};
+function showHistory(){let all=[];try{all=JSON.parse(App.history())}catch(e){}
+ $('hist').textContent='';$('hm').textContent=all.length?all.length+' saved video(s).':'No saved videos yet.';
+ for(const v of all){const row=document.createElement('div');row.className='row';
+  const name=document.createElement('span');name.textContent=v.name.replace(/^ynk_|_\d+\.\w+$/g,'')+' · '+new Date(v.date*1000).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});row.append(name);
+  for(const [label,act] of [['▶',()=>App.viewVideo(v.id)],['↗',()=>App.shareVideo(v.id)],['✕',()=>{if(confirm('Delete this video from your phone?')){App.deleteVideo(v.id);showHistory()}}]]){
+   const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=act;row.append(b)}
+  $('hist').append(row)}}
+showHistory();
 </script></body></html>
