@@ -2,7 +2,7 @@ name: Android APK
 on:
   workflow_dispatch:
   push:
-    paths: ['android/**', '.github/workflows/android-apk.yml']
+    paths: ['android/**', 'assets/outro.mp4', '.github/workflows/android-apk.yml']
 permissions:
   contents: read
 jobs:
@@ -15,6 +15,8 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends aapt apksigner zipalign dalvik-exchange android-sdk-platform-23 zip
       - run: sh android/build.sh
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
       - uses: actions/upload-artifact@v4
         with:
           name: YNK-Studio-apk

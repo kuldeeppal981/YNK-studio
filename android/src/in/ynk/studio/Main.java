@@ -79,6 +79,17 @@ public class Main extends Activity {
   }
 
   class Bridge {
+    @JavascriptInterface public String asset(String name) {
+      if (!"outro.mp4".equals(name)) return "";
+      try {
+        InputStream in = getAssets().open(name);
+        ByteArrayOutputStream all = new ByteArrayOutputStream();
+        byte[] buf = new byte[65536];
+        for (int n; (n = in.read(buf)) > 0; ) all.write(buf, 0, n);
+        in.close();
+        return Base64.encodeToString(all.toByteArray(), Base64.NO_WRAP);
+      } catch (IOException e) { return ""; }
+    }
     @JavascriptInterface public boolean copy(String text) {
       try {
         ((ClipboardManager) getSystemService(CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText("prompt", text));

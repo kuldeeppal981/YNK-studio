@@ -13,6 +13,10 @@ input,textarea{width:100%;font:inherit;color:inherit;background:var(--bg);border
 button{width:100%;font:600 16px system-ui,sans-serif;background:var(--acc);color:#fff;border:0;border-radius:10px;padding:13px;margin-top:6px}
 button:disabled{opacity:.45}canvas,video{display:block;width:100%;max-width:300px;margin:10px auto;border-radius:12px;background:#000;aspect-ratio:9/16}
 [hidden]{display:none!important}.msg{color:var(--ink);font-weight:600}
+label{display:block;margin:6px 0}select{width:100%;font:inherit;padding:8px;border-radius:10px;background:var(--bg);color:inherit;border:1px solid var(--line)}
+input[type=checkbox]{width:auto;margin-right:6px}
+.row{display:flex;gap:6px;align-items:center;border-top:1px solid var(--line);padding:6px 0}.row img,.row video{width:44px;height:78px;margin:0;object-fit:cover;border-radius:6px}
+.row span{flex:1;min-width:0;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row button{width:40px;margin:0;padding:8px}.row input{width:70px}
 </style></head><body><main>
 <h1>You Never Knew Studio</h1>
 <section><h2>1. Script</h2>
@@ -20,10 +24,18 @@ button:disabled{opacity:.45}canvas,video{display:block;width:100%;max-width:300p
 <p id="cpm">Prompt copy karke ChatGPT me paste karo, phir uska jawab neeche box me paste karo.</p>
 <textarea id="script" rows="7" placeholder="Your Hindi script (also used as captions), or paste a ynk-studio script JSON"></textarea>
 <button id="cv" type="button">Copy voice text (ElevenLabs)</button><p id="cvm"></p>
+<button id="yt" type="button">Copy title</button><button id="yd" type="button">Copy description</button><button id="yh" type="button">Copy hashtags</button><p id="ym"></p>
 <p id="m1">Check facts before you post.</p></section>
-<section><h2>2. Photos / video clips</h2><input type="file" id="photos" accept="image/*,video/*" multiple><p>Photos aur Gemini Flow clips dono chalenge. Order file ke naam se banta hai: 1, 2, 3… Clip ki apni awaaz band rahegi; chhoti clip repeat hogi.</p><p>Apna watermark (PNG, optional). Na chuno to channel wala logo lagega.</p><input type="file" id="mark" accept="image/*"></section>
+<section><h2>2. Photos / video clips</h2><input type="file" id="photos" accept="image/*,video/*" multiple><div id="list"></div><p>Photos aur Gemini Flow clips dono chalenge. ↑ ↓ se order badlo, ✕ se hatao. JSON script ho to 1st clip 1st line par chalegi.</p><p>Apna watermark (PNG, optional). Na chuno to channel wala logo lagega.</p><input type="file" id="mark" accept="image/*"></section>
 <section><h2>3. Voice</h2><p>Leave empty to use your phone's free Hindi voice, or choose your own recording.</p><input type="file" id="voice" accept="audio/*">
 <p>Background music (optional, use only music you have rights to)</p><input type="file" id="music" accept="audio/*"></section>
+<section><h2>Style</h2>
+<label>Captions size<select id="size"><option value="44">Chhota</option><option value="54" selected>Medium</option><option value="66">Bada</option></select></label>
+<label>Caption color<select id="color"><option value="#ffe600">Yellow</option><option value="#00e5ff">Cyan</option><option value="#4dff6a">Green</option><option value="#ff5a6e">Red</option></select></label>
+<label>Transition<select id="trans"><option value="fade">Fade</option><option value="zoom">Zoom</option><option value="none">None</option></select></label>
+<label><input type="checkbox" id="hl" checked> Bole ja rahe shabd ko highlight karo</label>
+<label><input type="checkbox" id="snd" checked> Clip ki awaaz (dheemi)</label>
+<label><input type="checkbox" id="outro" checked> End me outro lagao</label></section>
 <section><h2>4. Make video</h2><p>Keep this screen open. It takes as long as the voice.</p>
 <button id="make">Make video</button><p class="msg" id="status" role="status"></p>
 <canvas id="c" width="720" height="1280" hidden></canvas><video id="out" controls playsinline hidden></video>
@@ -75,53 +87,90 @@ $('mark').onchange=async()=>{const f=$('mark').files[0];if(!f)return;
   wm.src=o.toDataURL('image/png');try{localStorage.setItem('mark',wm.src)}catch(e){}}catch(e){say('Watermark image nahi khuli.')}};
 function loadMedia(f){if(!(f.type.startsWith('video/')||/\.(mp4|webm|mov|m4v)$/i.test(f.name)))return createImageBitmap(f);
  return new Promise((res,rej)=>{const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.preload='auto';v.onloadeddata=()=>res(v);v.onerror=()=>rej(new Error('clip'));v.src=URL.createObjectURL(f)})}
-let live=null;
-function chunks(s){const out=[];for(const part of s.split(/(?<=[।.!?\n])/)){const w=part.trim().split(/\s+/).filter(Boolean);for(let i=0;i<w.length;i+=6)out.push(w.slice(i,i+6).join(' '))}return out}
-function draw(imgs,caps,t,dur){
- const each=dur/imgs.length,i=Math.min(imgs.length-1,Math.floor(t/each)),m=imgs[i],p=(t-i*each)/each;
- const clip=m.tagName==='VIDEO',mw=clip?m.videoWidth:m.width,mh=clip?m.videoHeight:m.height;
- if(live!==m){if(live&&live.pause)live.pause();live=m;if(clip){m.currentTime=0;m.play().catch(()=>{})}}
- const s=Math.max(720/mw,1280/mh)*(clip?1:1+.1*p),w=mw*s,h=mh*s;
- g.drawImage(m,(720-w)/2,(1280-h)/2,w,h);
+let items=[],live=null;
+const isClip=f=>f.type.startsWith('video/')||/\.(mp4|webm|mov|m4v)$/i.test(f.name);
+function info(){const s=$('script').value,a=s.indexOf('{'),z=s.lastIndexOf('}');if(a<0||z<a)return null;try{return JSON.parse(s.slice(a,z+1))}catch(e){return null}}
+function copyField(key,label){const d=info(),v=d&&d[key],t=Array.isArray(v)?v.join(' '):v;$('ym').textContent=!t?label+' JSON me nahi mila.':App.copy(String(t))?label+' copy ho gaya.':'Copy nahi hua.'}
+$('yt').onclick=()=>copyField('yt_title','Title');$('yd').onclick=()=>copyField('yt_description','Description');$('yh').onclick=()=>copyField('hashtags','Hashtags');
+function list(){$('list').textContent='';items.forEach((it,i)=>{const row=document.createElement('div');row.className='row';
+ const th=document.createElement(it.clip?'video':'img');th.src=it.url+(it.clip?'#t=0.1':'');if(it.clip){th.muted=true;th.preload='metadata';th.onclick=()=>{th.muted=true;th.paused?th.play():th.pause()}}
+ const name=document.createElement('span');name.textContent=(i+1)+'. '+it.file.name;row.append(th,name);
+ if(it.clip){const n=document.createElement('input');n.type='number';n.min=0;n.step=.5;n.value=it.start||'';n.placeholder='start s';n.oninput=()=>it.start=Math.max(0,+n.value||0);row.append(n)}
+ for(const [label,act] of [['↑',()=>i&&items.splice(i-1,0,items.splice(i,1)[0])],['↓',()=>items.splice(i+1,0,items.splice(i,1)[0])],['✕',()=>URL.revokeObjectURL(items.splice(i,1)[0].url)]]){
+  const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>{if(busy)return;act();list()};row.append(b)}
+ $('list').append(row)})}
+$('photos').onchange=()=>{const add=[...$('photos').files].sort((x,y)=>x.name.localeCompare(y.name,undefined,{numeric:true}));
+ for(const f of add)items.push({file:f,url:URL.createObjectURL(f),clip:isClip(f),start:0});$('photos').value='';list()};
+const once=(el,ev)=>new Promise((res,rej)=>{el.addEventListener(ev,res,{once:true});el.addEventListener('error',()=>rej(new Error('clip')),{once:true})});
+async function openVideo(url,start){const v=document.createElement('video');v.playsInline=true;v.preload='auto';v.src=url;await once(v,'loadeddata');
+ v.from=Math.min(start||0,Math.max(0,v.duration-.5)||0);if(v.from){const p=once(v,'seeked');v.currentTime=v.from;await p}return v}
+function weighted(texts,from,to){const w=texts.map(t=>t.length+1),total=w.reduce((a,b)=>a+b,0);let at=from;return w.map(x=>{const s=at;at+=(to-from)*x/total;return{s,e:at}})}
+function plan(media,beats,dur){
+ if(beats&&media.length<=beats.length)return weighted(beats,0,dur).map((p,i)=>({...p,m:media[i%media.length]}));
+ return media.map((m,i)=>({m,s:dur*i/media.length,e:dur*(i+1)/media.length}))}
+function captions(parts,dur){const out=[];
+ weighted(parts,0,dur).forEach((span,i)=>{const words=parts[i].split(/\s+/).filter(Boolean),times=weighted(words,span.s,span.e);let group=[];
+  words.forEach((w,j)=>{group.push({w,...times[j]});if(group.length===3||/[।.!?]$/.test(w)||j===words.length-1){out.push(group);group=[]}})});
+ return out}
+function cover(m,scale,alpha){const clip=m.tagName==='VIDEO',mw=clip?m.videoWidth:m.width,mh=clip?m.videoHeight:m.height,s=Math.max(720/mw,1280/mh)*scale,w=mw*s,h=mh*s;
+ g.globalAlpha=alpha;g.drawImage(m,(720-w)/2,(1280-h)/2,w,h);g.globalAlpha=1}
+function play(v){v.currentTime=v.from;v.onended=()=>{v.currentTime=v.from;v.play().catch(()=>{})};v.play().catch(()=>{})}
+function draw(scenes,groups,t){
+ let i=scenes.findIndex(x=>t<x.e);if(i<0)i=scenes.length-1;const sc=scenes[i],m=sc.m,clip=m.tagName==='VIDEO',p=Math.min(1,(t-sc.s)/(sc.e-sc.s));
+ if(live!==sc){const old=live&&live.m;if(old&&old!==m&&old.pause)old.pause();if(clip&&old!==m)play(m);live=sc}
+ const k=(t-sc.s)/.35,kind=$('trans').value,base=clip?1:1+.1*p;
+ if(i&&k<1&&kind!=='none'){const prev=scenes[i-1].m;cover(prev,prev.tagName==='VIDEO'?1:1.1,1);cover(m,kind==='zoom'?base*(1.25-.25*k):base,Math.max(0,k))}
+ else cover(m,base,1);
  if(wm.complete&&wm.width){g.globalAlpha=.55;g.drawImage(wm,46,46,210,210*wm.height/wm.width);g.globalAlpha=1}
- const total=caps.join('').length;let at=0,text='';
- for(const x of caps){at+=x.length/total*dur;if(t<=at){text=x;break}}
- if(!text)return;
- g.font='800 52px "Noto Sans Devanagari",sans-serif';g.textAlign='center';g.textBaseline='middle';
- const lines=[''];for(const word of text.split(' ')){const n=lines.length-1,tryLine=(lines[n]+' '+word).trim();if(g.measureText(tryLine).width>620&&lines[n])lines.push(word);else lines[n]=tryLine}
- let y=960-(lines.length-1)*40;g.lineJoin='round';g.lineWidth=12;g.strokeStyle='#000';g.fillStyle='#ffe600';
- for(const l of lines){g.strokeText(l,360,y,660);g.fillText(l,360,y,660);y+=80}}
+ const group=groups.find(x=>t<x[x.length-1].e);if(!group)return;
+ const size=+$('size').value,color=$('color').value,hl=$('hl').checked;
+ g.font='800 '+size+'px "Noto Sans Devanagari",sans-serif';g.textAlign='left';g.textBaseline='middle';g.lineJoin='round';g.lineWidth=size/4.5;g.strokeStyle='#000';
+ const gap=g.measureText(' ').width,lines=[[]];let width=0;
+ for(const x of group){const w=g.measureText(x.w).width;if(width+w>620&&lines[lines.length-1].length){lines.push([]);width=0}lines[lines.length-1].push({...x,width:w});width+=w+gap}
+ const now=group.find(x=>t<x.e);let y=960-(lines.length-1)*size*.75;
+ for(const line of lines){let x=360-(line.reduce((a,b)=>a+b.width,0)+gap*(line.length-1))/2;
+  for(const word of line){g.fillStyle=!hl?color:now&&word.s===now.s?color:'#fff';g.strokeText(word.w,x,y);g.fillText(word.w,x,y);x+=word.width+gap}
+  y+=size*1.5}}
 $('make').onclick=async()=>{
- if(busy)return;const files=[...$('photos').files].sort((x,y)=>x.name.localeCompare(y.name,undefined,{numeric:true})),voice=$('voice').files[0],text=narration(),caps=chunks(text);
- if(!files.length||!caps.length){say('Add your script and at least one photo or clip.');return}
+ if(busy)return;const voice=$('voice').files[0],text=narration(),d=info(),beats=d&&d.beats?d.beats.map(b=>b.text||'').filter(Boolean):null;
+ if(!items.length||!text){say('Add your script and at least one photo or clip.');return}
  if(!window.MediaRecorder||!c.captureStream){say('Please update Android System WebView from the Play Store.');return}
  busy=true;$('make').disabled=true;$('save').hidden=true;$('out').hidden=true;say('Preparing…');
- const ac=new AudioContext();
+ const ac=new AudioContext(),media=[];let outro=null;
  try{
-  await ac.resume();
-  live=null;const imgs=await Promise.all(files.map(loadMedia));
+  await ac.resume();live=null;
   const load=async f=>ac.decodeAudioData(await f.arrayBuffer());
   say(voice?'Preparing…':'Making the Hindi voice…');
   const v=voice?await load(voice):await ac.decodeAudioData(await phoneVoice(text)),mu=$('music').files[0]?await load($('music').files[0]):null;
-  try{await document.fonts.load('800 52px "Noto Sans Devanagari"','क')}catch(e){}
+  say('Loading photos and clips…');
   const dest=ac.createMediaStreamDestination();
-  const src=(buf,vol,loop)=>{const s=ac.createBufferSource(),gn=ac.createGain();s.buffer=buf;s.loop=loop;gn.gain.value=vol;s.connect(gn);gn.connect(dest);gn.connect(ac.destination);return s};
+  const wire=(node,vol)=>{const gn=ac.createGain();gn.gain.value=vol;node.connect(gn);gn.connect(dest);gn.connect(ac.destination)};
+  for(const it of items){if(!it.clip){media.push(await createImageBitmap(it.file));continue}
+   const el=await openVideo(it.url,it.start);if($('snd').checked)wire(ac.createMediaElementSource(el),.35);else el.muted=true;media.push(el)}
+  if($('outro').checked){const b64=App.asset('outro.mp4');if(b64){const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+    outro=await openVideo(URL.createObjectURL(new Blob([u],{type:'video/mp4'})),0);wire(ac.createMediaElementSource(outro),1)}}
+  try{await document.fonts.load('800 52px "Noto Sans Devanagari"','क')}catch(e){}
+  const dur=v.duration,total=dur+(outro?outro.duration:0),scenes=plan(media,beats,dur),groups=captions(beats||[text],dur);
+  const src=(buf,vol,loop)=>{const s=ac.createBufferSource();s.buffer=buf;s.loop=loop;wire(s,vol);return s};
   const a=src(v,1,false),b=mu&&src(mu,.12,true);
-  c.hidden=false;draw(imgs,caps,0,v.duration);
+  c.hidden=false;draw(scenes,groups,0);
   const stream=c.captureStream(30);dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
   const type=['video/mp4;codecs=avc1.42E01F,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));
   const rec=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:5e6}),data=[];
   rec.ondataavailable=e=>data.push(e.data);
   const done=new Promise(r=>rec.onstop=r);
-  let hidden=false;const vis=()=>{if(document.hidden)hidden=true};document.addEventListener('visibilitychange',vis);
+  let hidden=false,ending=false;const vis=()=>{if(document.hidden)hidden=true};document.addEventListener('visibilitychange',vis);
   rec.start(1000);const start=ac.currentTime;a.start();if(b)b.start();
-  await new Promise(res=>{(function tick(){const t=ac.currentTime-start;if(t>=v.duration||hidden)return res();draw(imgs,caps,t,v.duration);say('Making video… '+Math.round(t/v.duration*100)+'%');requestAnimationFrame(tick)})();
+  await new Promise(res=>{(function tick(){const t=ac.currentTime-start;if(t>=total||hidden)return res();
+    if(t<dur)draw(scenes,groups,t);else{if(!ending){ending=true;if(b)b.stop();for(const m of media)if(m.pause)m.pause();outro.currentTime=0;outro.play().catch(()=>{})}cover(outro,1,1)}
+    say('Making video… '+Math.round(t/total*100)+'%');requestAnimationFrame(tick)})();
    document.addEventListener('visibilitychange',()=>{if(document.hidden)res()},{once:true})});
-  rec.stop();if(b)b.stop();if(live&&live.pause)live.pause();await done;document.removeEventListener('visibilitychange',vis);
+  rec.stop();if(b&&!ending)b.stop();await done;document.removeEventListener('visibilitychange',vis);
   c.hidden=true;
   if(hidden){say('Stopped because you left the screen. Tap Make video again.')}
   else{ext=type.includes('mp4')?'mp4':'webm';blob=new Blob(data,{type:type.split(';')[0]});$('out').src=URL.createObjectURL(blob);$('out').hidden=false;$('save').hidden=false;say('Your video is ready.')}
  }catch(e){console.log('ERR '+e.stack);c.hidden=true;say(e.message==='voice'?'Hindi voice is not available. Install Hindi in Text-to-speech settings, or choose a recording.':'Could not make the video. Try JPG photos, MP4 clips and an MP3 or M4A recording.')}
+ for(const m of media.concat(outro||[]))if(m.pause){m.onended=null;m.pause()}
  ac.close();busy=false;$('make').disabled=false};
 $('save').onclick=async()=>{$('save').disabled=true;say('Saving…');
  let ok=App.begin('ynk_'+Date.now()+'.'+ext,blob.type);

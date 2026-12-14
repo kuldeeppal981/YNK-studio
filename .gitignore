@@ -28,3 +28,4 @@ models/
 .playwright-mcp/
 .claude/
 android/build/
+android/key.jks
