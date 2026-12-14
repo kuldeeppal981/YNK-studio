@@ -78,6 +78,12 @@ public class Main extends Activity {
   }
 
   class Bridge {
+    @JavascriptInterface public boolean copy(String text) {
+      try {
+        ((ClipboardManager) getSystemService(CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText("prompt", text));
+        return true;
+      } catch (Exception e) { return false; }
+    }
     @JavascriptInterface public void tts(String text) {
       int lang = ttsReady ? tts.setLanguage(new Locale("hi", "IN")) : TextToSpeech.LANG_NOT_SUPPORTED;
       if (lang < TextToSpeech.LANG_AVAILABLE || text.length() > TextToSpeech.getMaxSpeechInputLength()) { js("window.onTts('')"); return; }
