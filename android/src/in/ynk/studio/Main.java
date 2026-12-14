@@ -9,6 +9,7 @@ import android.util.Base64;
 import android.view.WindowManager;
 import android.webkit.*;
 import java.io.*;
+import java.net.*;
 import java.util.Locale;
 
 public class Main extends Activity {
@@ -46,7 +47,23 @@ public class Main extends Activity {
       }
     });
     setContentView(web);
-    web.loadUrl("file:///android_asset/index.html");
+    File[] old = getCacheDir().listFiles();
+    if (old != null) for (File f : old) if (f.getName().startsWith("dl")) f.delete();
+    web.setWebViewClient(new WebViewClient() {
+      public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
+        Uri u = r.getUrl();
+        if (!"app.ynk".equals(u.getHost())) return null;
+        try {
+          String p = u.getPath();
+          if (p.equals("/index.html")) return new WebResourceResponse("text/html", "utf-8", getAssets().open("index.html"));
+          String name = u.getLastPathSegment();
+          if (p.startsWith("/dl/") && name.matches("dl[0-9]+\\.mp4")) return new WebResourceResponse("video/mp4", null, new FileInputStream(new File(getCacheDir(), name)));
+        } catch (IOException e) {}
+        return new WebResourceResponse("text/plain", "utf-8", new ByteArrayInputStream(new byte[0]));
+      }
+      public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { return true; }
+    });
+    web.loadUrl("https://app.ynk/index.html");
   }
 
   protected void onActivityResult(int req, int res, Intent d) {
@@ -78,7 +95,58 @@ public class Main extends Activity {
     } catch (IOException e) { js("window.onTts('')"); }
   }
 
+  static boolean allowed(String url) {
+    Uri u = Uri.parse(url);
+    String h = u.getHost();
+    return "https".equals(u.getScheme()) && h != null && (h.equals("generativelanguage.googleapis.com") || h.equals("pexels.com") || h.endsWith(".pexels.com"));
+  }
+
+  static void copy(InputStream in, OutputStream o) throws IOException {
+    byte[] buf = new byte[65536];
+    for (int n; (n = in.read(buf)) > 0; ) o.write(buf, 0, n);
+    in.close();
+    o.close();
+  }
+
+  void reply(int id, int status, String body) {
+    js("window.onNet(" + id + "," + status + "," + org.json.JSONObject.quote(body) + ")");
+  }
+
   class Bridge {
+    @JavascriptInterface public void http(final int id, final String url, final String key, final String body) {
+      new Thread() { public void run() {
+        try {
+          if (!allowed(url)) { reply(id, 0, ""); return; }
+          HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+          c.setConnectTimeout(20000); c.setReadTimeout(120000);
+          c.setRequestProperty(url.contains("pexels.com") ? "Authorization" : "x-goog-api-key", key);
+          if (body.length() > 0) {
+            c.setDoOutput(true);
+            c.setRequestProperty("Content-Type", "application/json");
+            OutputStream o = c.getOutputStream(); o.write(body.getBytes("UTF-8")); o.close();
+          }
+          int status = c.getResponseCode();
+          InputStream in = status < 400 ? c.getInputStream() : c.getErrorStream();
+          ByteArrayOutputStream all = new ByteArrayOutputStream();
+          if (in != null) Main.copy(in, all);
+          reply(id, status, all.toString("UTF-8"));
+        } catch (Exception e) { reply(id, 0, ""); }
+      } }.start();
+    }
+    @JavascriptInterface public void download(final int id, final String url) {
+      new Thread() { public void run() {
+        try {
+          if (!allowed(url)) { reply(id, 0, ""); return; }
+          HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+          c.setConnectTimeout(20000); c.setReadTimeout(120000);
+          int status = c.getResponseCode();
+          if (status != 200) { reply(id, status, ""); return; }
+          String name = "dl" + id + ".mp4";
+          Main.copy(c.getInputStream(), new FileOutputStream(new File(getCacheDir(), name)));
+          reply(id, 200, name);
+        } catch (Exception e) { reply(id, 0, ""); }
+      } }.start();
+    }
     @JavascriptInterface public String asset(String name) {
       if (!"outro.mp4".equals(name)) return "";
       try {
