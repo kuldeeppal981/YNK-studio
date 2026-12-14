@@ -53,7 +53,8 @@ class Script:
             title=d.get("title", d["video_id"]),
             niche=d.get("niche", "facts"),
             characters=[Character(**c) for c in d.get("characters", [])],
-            beats=[Beat(**b) for b in d["beats"]],
+            beats=[Beat(**{k: v for k, v in b.items()
+                          if k in Beat.__dataclass_fields__}) for b in d["beats"]],
             style=d.get("style", ""),
             aspect=d.get("aspect", "9:16"),
             voices=d.get("voices", {}),

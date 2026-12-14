@@ -17,22 +17,27 @@ label{display:block;margin:6px 0}select{width:100%;font:inherit;padding:8px;bord
 input[type=checkbox]{width:auto;margin-right:6px}
 .row{display:flex;gap:6px;align-items:center;border-top:1px solid var(--line);padding:6px 0}.row img,.row video{width:44px;height:78px;margin:0;object-fit:cover;border-radius:6px}
 .row span{flex:1;min-width:0;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row button{width:40px;margin:0;padding:8px}.row input{width:70px}
+.card{border-top:2px solid var(--line);margin-top:14px;padding-top:10px}.tools{display:flex;gap:6px}
 </style></head><body><main>
 <h1>You Never Knew Studio</h1>
 <section><h2>Video type</h2><select id="fmt"><option value="short">Short (9:16, 720×1280)</option><option value="long">Long (16:9, 1280×720)</option></select>
 <label>Duration<select id="len"></select></label><p>Approximate. The final length follows the voice, plus a 6 second outro.</p></section>
-<section><h2>Auto mode</h2><p>Enter a topic. The app writes the script, gets stock clips, adds a voice and makes the video.</p>
+<section><h2>Quick video</h2><p>Topic → script, scene prompts and SEO in one go → add visuals → make video.</p>
 <input id="atopic" placeholder="Topic, e.g. Kuldhara village">
-<details><summary>Free API keys (one time)</summary><input id="gkey" type="password" placeholder="Gemini API key (aistudio.google.com/apikey)"><input id="pkey" type="password" placeholder="Pixabay API key (pixabay.com/api/docs)"><p>Keys are saved only on this phone.</p></details>
-<button id="auto" type="button">Make auto video</button><p class="msg" id="amsg" role="status"></p><p>Stock videos: Pixabay (pixabay.com)</p></section>
+<label>Niche<select id="niche"><option>Mystery</option><option>Horror</option><option>Psychology</option><option>Facts</option><option>Motivation</option><option>Technology</option><option>Comedy</option></select></label>
+<label>Language<select id="lang"><option value="hi">Hindi</option><option value="hg">Hinglish</option><option value="en">English</option></select></label>
+<details><summary>Free API keys and model</summary><input id="gkey" type="password" placeholder="Gemini API key (aistudio.google.com/apikey)"><input id="pkey" type="password" placeholder="Pixabay API key (only for stock clips)">
+<label>Gemini model<select id="model"><option value="">Auto</option><option>gemini-3.8-flash</option><option>gemini-3.6-flash</option><option>gemini-3.5-flash-lite</option></select></label><p>Keys are saved only on this phone.</p></details>
+<button id="gen" type="button">Generate script and scenes</button><button id="regen" type="button">Regenerate (new version)</button>
+<button id="auto" type="button">Full auto video (stock clips)</button><p class="msg" id="amsg" role="status"></p><p>Stock videos: Pixabay (pixabay.com)</p></section>
 <section><h2>1. Script</h2>
 <input id="topic" placeholder="Topic, e.g. Kuldhara village"><button id="cp" type="button">Copy ChatGPT prompt</button>
 <p id="cpm">Copy the prompt into ChatGPT, then paste its answer in the box below.</p>
 <textarea id="script" rows="7" placeholder="Your Hindi script (also used as captions), or paste a ynk-studio script JSON"></textarea>
 <button id="cv" type="button">Copy voice text (ElevenLabs)</button><p id="cvm"></p>
-<button id="yt" type="button">Copy title</button><button id="yd" type="button">Copy description</button><button id="yh" type="button">Copy hashtags</button><p id="ym"></p>
+<div id="titles"></div><button id="yt" type="button">Copy title</button><button id="yd" type="button">Copy description</button><button id="yh" type="button">Copy hashtags</button><button id="ytg" type="button">Copy tags</button><button id="ytb" type="button">Copy thumbnail text</button><p id="ym"></p>
 <p id="m1">Check facts before you post.</p></section>
-<section><h2>Visual prompts (Gemini Flow)</h2><button id="vp" type="button">Show scene prompts</button><p id="vpm">First paste the JSON in the script box.</p><label>Add all clips or photos at once<input type="file" id="bulk" accept="image/*,video/*" multiple></label><p id="bm">Number the files 1, 2, 3… or they are placed in download order. Check the list and fix with ↑ ↓.</p>
+<section><h2>Scenes</h2><button id="vp" type="button">Show scene cards</button><p id="vpm">First paste the JSON in the script box.</p><label>Add all clips or photos at once<input type="file" id="bulk" accept="image/*,video/*" multiple></label><p id="bm">Number the files 1, 2, 3… or they are placed in download order. Check the list and fix with ↑ ↓.</p>
 <button id="va" type="button">Copy all scene prompts</button><div id="scenes"></div><button id="flow" type="button">Open Google Flow (Chrome)</button></section>
 <section><h2>2. Photos / video clips</h2><input type="file" id="photos" accept="image/*,video/*" multiple><div id="list"></div><p>Add photos or Gemini Flow clips. Use ↑ ↓ to reorder and ✕ to remove. With a JSON script, the 1st clip plays on the 1st line.</p><p>Your watermark (PNG, optional). If empty, the channel logo is used.</p><input type="file" id="mark" accept="image/*"></section>
 <section><h2>3. Voice</h2><p>Leave empty to use your phone's free Hindi voice, or choose your own recording.</p><input type="file" id="voice" accept="audio/*">
@@ -65,32 +70,38 @@ const wm=new Image();wm.src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAA
 try{$('script').value=localStorage.getItem('script')||''}catch(e){}
 $('script').oninput=()=>{try{localStorage.setItem('script',$('script').value)}catch(e){}};
 const isLong=()=>$('fmt').value==='long';
-function prompt(topic){const long=isLong(),secs=+$('len').value,m=secs/60;
+function prompt(topic){const lang={hi:'Hindi (Devanagari)',hg:'Hinglish (Hindi in Roman letters)',en:'English'}[$('lang').value],niche=$('niche').value;const long=isLong(),secs=+$('len').value,m=secs/60;
  return `Write a script for ${long?'a '+m+'-minute YouTube video':'a '+secs+'-second YouTube Short'}.
 Topic: ${topic}
+Niche: ${niche}
+Language of narration, titles and description: ${lang}
 
 Reply with valid JSON only, in a code block, and nothing else. Format:
 
 {
   "video_id": "topic-ka-english-slug",
   "title": "Working title",
-  "niche": "mystery",
+  "niche": "${niche.toLowerCase()}",
   "aspect": "${long?'16:9':'9:16'}",
   "characters": [],
   "beats": [
-    {"text": "Hindi narration line", "scene": "English visual description, ${long?'horizontal 16:9':'vertical 9:16'}", "search": "2-3 English words for stock video"}
+    {"text": "narration line", "scene": "English visual description, ${long?'horizontal 16:9':'vertical 9:16'}", "search": "2-3 English words for stock video"}
   ],
-  "yt_title": "Hindi YouTube title",
-  "yt_description": "Short Hindi description",
-  "hashtags": [${long?'"#hindi"':'"#shorts"'}]
+  "yt_title": "best YouTube title",
+  "title_options": ["title 1", "title 2", "title 3"],
+  "yt_description": "short description",
+  "tags": ["tag1", "tag2"],
+  "thumbnail_text": "3-5 words",
+  "character_look": "one fixed English description of the main character, or empty",
+  "hashtags": [${long?'"#youtube"':'"#shorts"'}]
 }
 
 Rules:
-- ${long?m*7+' to '+m*9+' beats, total '+m*130+'-'+m*150:Math.round(secs/8)+' to '+Math.round(secs/5)+' beats, total '+Math.round(secs*2.1)+'-'+Math.round(secs*2.4)} Hindi words (Devanagari).
+- ${long?m*7+' to '+m*9+' beats, total '+m*130+'-'+m*150:Math.round(secs/8)+' to '+Math.round(secs/5)+' beats, total '+Math.round(secs*2.1)+'-'+Math.round(secs*2.4)} words in the narration language.
 - First beat is a hook, then suspense, then a twist. The last beat asks a question and says subscribe.
 - "text" holds only the spoken lines: no labels or emoji.
 - Keep "characters" empty.
-- niche is only "mystery", "facts" or "motivational".
+- If it is a made-up story, say clearly that it is a story.
 - Do not present false claims or guesses as facts.`}
 $('cp').onclick=()=>{const t=$('topic').value.trim();if(!t){$('cpm').textContent='Enter a topic first.';return}
  $('cpm').textContent=App.copy(prompt(t))?'Copied. Paste it into ChatGPT.':'Could not copy. Try again.'};
@@ -103,7 +114,7 @@ async function speak(ac,text){const parts=[''];for(const s of text.split(/(?<=[�
  const out=ac.createBuffer(1,bufs.reduce((n,b)=>n+b.length,0),bufs[0].sampleRate);let at=0;for(const b of bufs){out.copyToChannel(b.getChannelData(0),0,at);at+=b.length}return out}
 function phoneVoice(text){return new Promise((res,rej)=>{const t=setTimeout(()=>rej(new Error('voice')),90000);
  ttsDone=b64=>{clearTimeout(t);ttsDone=null;if(!b64)return rej(new Error('voice'));const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);res(u.buffer)};
- App.tts(text)})}
+ App.tts(text,$('lang').value==='en'?'en':'hi')})}
 try{const m=localStorage.getItem('mark');if(m)wm.src=m}catch(e){}
 $('mark').onchange=async()=>{const f=$('mark').files[0];if(!f)return;
  try{const im=await createImageBitmap(f),k=Math.min(1,300/Math.max(im.width,im.height)),o=document.createElement('canvas');o.width=Math.round(im.width*k);o.height=Math.round(im.height*k);o.getContext('2d').drawImage(im,0,0,o.width,o.height);
@@ -112,24 +123,42 @@ function loadMedia(f){if(!(f.type.startsWith('video/')||/\.(mp4|webm|mov|m4v)$/i
  return new Promise((res,rej)=>{const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.preload='auto';v.onloadeddata=()=>res(v);v.onerror=()=>rej(new Error('clip'));v.src=URL.createObjectURL(f)})}
 let items=[],live=null;
 $('flow').onclick=()=>{if(!App.openFlow())$('vpm').textContent='Could not open the browser. Open labs.google/fx/tools/flow yourself.'};
-$('vp').onclick=()=>{const d=info(),beats=(d&&d.beats||[]).filter(b=>b.scene);$('scenes').textContent='';
- $('vpm').textContent=beats.length?'Copy a scene, paste it into Flow, and name the clip with the scene number.':'No scenes in the JSON. Make the JSON with the ChatGPT prompt.';
- beats.forEach((beat,i)=>{const prompt=beat.scene+'. '+(isLong()?'Horizontal 16:9':'Vertical 9:16')+' video, cinematic, realistic lighting, slow camera movement. No text, captions or logos.';
-  const line=document.createElement('p');line.textContent=(i+1)+'. '+beat.scene;
-  const btn=document.createElement('button');btn.type='button';btn.textContent='Copy scene '+(i+1);btn.onclick=()=>{btn.textContent=App.copy(prompt)?'Copied scene '+(i+1):'Copy failed'};
-  const up=document.createElement('label'),inp=document.createElement('input'),st=document.createElement('p');inp.type='file';inp.accept='image/*,video/*';
-  const show=()=>{const it=items.find(x=>x.scene===i);st.textContent=it?'✓ Added: '+it.file.name:'No clip added yet.'};
-  inp.onchange=()=>{const f=inp.files[0];if(!f||busy)return;const at=items.findIndex(x=>x.scene===i);if(at>=0)URL.revokeObjectURL(items.splice(at,1)[0].url);
-   items.push({file:f,url:URL.createObjectURL(f),clip:isClip(f),start:0,scene:i});items.sort((x,y)=>(x.scene??999)-(y.scene??999));inp.value='';show();list()};
-  up.append('Upload clip or photo for scene '+(i+1),inp);show();
-  $('scenes').append(line,btn,up,st)})};
+const beatsNow=()=>{const d=info();return d&&Array.isArray(d.beats)?d:null};
+function store(d){$('script').value=JSON.stringify(d,null,1);$('script').oninput()}
+function scenePrompt(d,beat){return beat.scene+(d.character_look?'. Same main character in every scene: '+d.character_look:'')+'. '+(isLong()?'Horizontal 16:9':'Vertical 9:16')+' video, cinematic, realistic lighting, slow camera movement. No text, captions or logos.'}
+function dropItem(i){const at=items.findIndex(x=>x.scene===i);if(at>=0)URL.revokeObjectURL(items.splice(at,1)[0].url)}
+function setItem(i,f){dropItem(i);items.push({file:f,url:URL.createObjectURL(f),clip:isClip(f),start:0,scene:i});items.sort((x,y)=>(x.scene??999)-(y.scene??999));list()}
+function button(label,act){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>{if(!busy)act(b)};return b}
+function renderScenes(){const d=beatsNow(),box=$('scenes');box.textContent='';$('titles').textContent='';
+ if(!d){$('vpm').textContent='Generate a script above, or paste the JSON in the script box.';return}
+ for(const t of d.title_options||[])$('titles').append(button((d.yt_title===t?'✓ ':'')+t,()=>{d.yt_title=t;store(d);renderScenes();$('ym').textContent=App.copy(t)?'Title selected and copied.':'Title selected.'}));
+ $('vpm').textContent=d.beats.length+' scenes. Edit the text, then add a clip or photo to each.';
+ d.beats.forEach((beat,i)=>{const card=document.createElement('div');card.className='card';
+  const field=(label,key)=>{const l=document.createElement('label'),t=document.createElement('textarea');t.rows=3;t.value=beat[key]||'';t.oninput=()=>{beat[key]=t.value;store(d)};l.append(label,t);return l};
+  const h=document.createElement('h2');h.textContent='Scene '+(i+1);
+  const st=document.createElement('p'),has=items.find(x=>x.scene===i);st.textContent=has?'✓ Added: '+has.file.name:'No clip added yet.';
+  const inp=document.createElement('input');inp.type='file';inp.accept='image/*,video/*';inp.onchange=()=>{const f=inp.files[0];if(f&&!busy){setItem(i,f);renderScenes()}};
+  const up=document.createElement('label');up.append('Upload clip or photo',inp);
+  const move=to=>{if(to<0||to>=d.beats.length)return;[d.beats[i],d.beats[to]]=[d.beats[to],d.beats[i]];for(const x of items)if(x.scene===i)x.scene=to;else if(x.scene===to)x.scene=i;items.sort((x,y)=>(x.scene??999)-(y.scene??999));store(d);list();renderScenes()};
+  const tools=document.createElement('div');tools.className='tools';
+  tools.append(button('↑',()=>move(i-1)),button('↓',()=>move(i+1)),
+   button('Duplicate',()=>{d.beats.splice(i+1,0,{...beat});for(const x of items)if(x.scene>i)x.scene++;store(d);list();renderScenes()}),
+   button('Delete',()=>{if(d.beats.length<2||!confirm('Delete scene '+(i+1)+'?'))return;d.beats.splice(i,1);dropItem(i);for(const x of items)if(x.scene>i)x.scene--;store(d);list();renderScenes()}));
+  card.append(h,field('Narration','text'),field('Visual prompt','scene'),
+   button('Copy scene '+(i+1),b=>{b.textContent=App.copy(scenePrompt(d,beat))?'Copied scene '+(i+1):'Copy failed'}),
+   button('Find stock clip',async b=>{if(!$('pkey').value.trim()){st.textContent='Add a Pixabay key under Quick video first.';return}
+    b.disabled=true;st.textContent='Searching…';
+    try{const q=beat.search||String(beat.scene).split(' ').slice(0,5).join(' '),f=await stockClip(q)||await stockClip(q.split(' ')[0]);if(f&&!busy){setItem(i,f);renderScenes()}else st.textContent='No clip found.'}
+    catch(e){st.textContent=e.message}b.disabled=false}),
+   up,st,tools);box.append(card)})}
+$('vp').onclick=renderScenes;$('script').onchange=()=>{if(!busy)renderScenes()};
 $('bulk').onchange=()=>{if(busy)return;const files=[...$('bulk').files];if(!files.length)return;
  const num=f=>{const m=f.name.match(/^\D{0,8}?(\d{1,3})(?!\d)/);return m?+m[1]:null},numbered=files.every(f=>num(f)!==null);
  files.sort(numbered?(x,y)=>num(x)-num(y):(x,y)=>x.lastModified-y.lastModified||x.name.localeCompare(y.name,undefined,{numeric:true}));
  const d=info(),n=(d&&d.beats||[]).length;
  for(const it of items)URL.revokeObjectURL(it.url);
  items=files.map((f,i)=>({file:f,url:URL.createObjectURL(f),clip:isClip(f),start:0,scene:files.length<=n?i:undefined}));
- $('bulk').value='';$('scenes').textContent='';list();
+ $('bulk').value='';list();renderScenes();
  $('bm').textContent=files.length+' files added in '+(numbered?'number':'download')+' order'+(n?' for '+n+' scenes':'')+'. Check the list under Photos / video clips.'+(items.filter(x=>x.clip).length>12?' More than 12 video clips may fail on a phone.':'')};
 $('va').onclick=()=>{const d=info(),beats=(d&&d.beats||[]).filter(b=>b.scene);
  if(!beats.length){$('vpm').textContent='First paste the JSON in the script box.';return}
@@ -140,8 +169,8 @@ function byScene(media,beats){if(!beats||!items.some(x=>x.scene!=null))return me
  return beats.map((b,i)=>{const at=items.findIndex(x=>x.scene===i);return last=at>=0?media[at]:spare.shift()||last})}
 const isClip=f=>f.type.startsWith('video/')||/\.(mp4|webm|mov|m4v)$/i.test(f.name);
 function info(){const s=$('script').value,a=s.indexOf('{'),z=s.lastIndexOf('}');if(a<0||z<a)return null;try{return JSON.parse(s.slice(a,z+1))}catch(e){return null}}
-function copyField(key,label){const d=info(),v=d&&d[key];let t=Array.isArray(v)?v.join(' '):v;if(t&&key==='yt_description'&&used.size)t+='\nStock videos: Pixabay (https://pixabay.com)';$('ym').textContent=!t?label+' not found in the JSON.':App.copy(String(t))?label+' copied.':'Copy failed.'}
-$('yt').onclick=()=>copyField('yt_title','Title');$('yd').onclick=()=>copyField('yt_description','Description');$('yh').onclick=()=>copyField('hashtags','Hashtags');
+function copyField(key,label){const d=info(),v=d&&d[key];let t=Array.isArray(v)?v.join(key==='tags'?', ':' '):v;if(t&&key==='yt_description'&&used.size)t+='\nStock videos: Pixabay (https://pixabay.com)';$('ym').textContent=!t?label+' not found in the JSON.':App.copy(String(t))?label+' copied.':'Copy failed.'}
+$('yt').onclick=()=>copyField('yt_title','Title');$('yd').onclick=()=>copyField('yt_description','Description');$('yh').onclick=()=>copyField('hashtags','Hashtags');$('ytg').onclick=()=>copyField('tags','Tags');$('ytb').onclick=()=>copyField('thumbnail_text','Thumbnail text');
 function list(){$('list').textContent='';items.forEach((it,i)=>{const row=document.createElement('div');row.className='row';
  const th=document.createElement(it.clip?'video':'img');th.src=it.url+(it.clip?'#t=0.1':'');if(it.clip){th.muted=true;th.preload='metadata';th.onclick=()=>{th.muted=true;th.paused?th.play():th.pause()}}
  const name=document.createElement('span');name.textContent=(it.scene!=null?'Scene '+(it.scene+1):(i+1))+'. '+it.file.name;row.append(th,name);
@@ -259,10 +288,12 @@ $('len').onchange=()=>{try{localStorage.setItem('len_'+$('fmt').value,$('len').v
 const waiting={};let seq=0;
 window.onNet=(id,status,body)=>{const w=waiting[id];if(w){delete waiting[id];w({status,body})}};
 const native=start=>new Promise(res=>{const id=++seq;waiting[id]=res;start(id)});
-async function writeScript(topic){
- for(const model of ['gemini-3.8-flash','gemini-3.6-flash','gemini-3.5-flash-lite']){
-  const r=await native(id=>App.http(id,'https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent',$('gkey').value.trim(),JSON.stringify({contents:[{parts:[{text:prompt(topic)}]}],generationConfig:{responseMimeType:'application/json'}})));
-  if(r.status===200){const t=JSON.parse(r.body).candidates[0].content.parts.filter(p=>!p.thought).map(p=>p.text||'').join('');const d=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));if(d.beats&&d.beats.length)return d}
+async function writeScript(topic,fresh){
+ const ask=prompt(topic),tag='sc_'+ask;let saved=null;try{saved=JSON.parse(localStorage.getItem(tag))}catch(e){}
+ if(saved&&!fresh)return saved;
+ for(const model of $('model').value?[$('model').value]:['gemini-3.8-flash','gemini-3.6-flash','gemini-3.5-flash-lite']){
+  const r=await native(id=>App.http(id,'https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent',$('gkey').value.trim(),JSON.stringify({contents:[{parts:[{text:ask}]}],generationConfig:{responseMimeType:'application/json'}})));
+  if(r.status===200){const t=JSON.parse(r.body).candidates[0].content.parts.filter(p=>!p.thought).map(p=>p.text||'').join('');const d=JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));if(d.beats&&d.beats.length){try{localStorage.setItem(tag,JSON.stringify(d))}catch(e){}return d}}
   if(r.status!==404&&r.status!==429&&r.status<500)throw new Error(r.status===0?'Check your internet.':'Gemini refused ('+r.status+'). Check your key.')}
  throw new Error('Gemini free limit or server problem. Try again later.')}
 async function search(query){const url='https://pixabay.com/api/videos/?per_page=8&safesearch=true&q='+encodeURIComponent(query.slice(0,100)),tag='px_'+query;
@@ -281,11 +312,18 @@ async function stockClip(query){
   const data=await(await fetch('/dl/'+got.body)).blob();return new File([data],got.body,{type:'video/mp4'})}
  return null}
 const used=new Set();
+async function generate(fresh){const say2=t=>$('amsg').textContent=t,topic=$('atopic').value.trim();
+ if(busy)return;if(!topic||!$('gkey').value.trim()){say2('Enter a topic and your Gemini key.');return}
+ $('gen').disabled=$('regen').disabled=true;say2('Writing script, scenes and SEO…');
+ try{const d=await writeScript(topic,fresh);for(const it of items)URL.revokeObjectURL(it.url);items=[];list();store(d);renderScenes();say2('Ready. Check the Scenes section below, then add visuals.')}
+ catch(e){say2(e.message||'Something went wrong.')}
+ $('gen').disabled=$('regen').disabled=false}
+$('gen').onclick=()=>generate(false);$('regen').onclick=()=>generate(true);
 $('auto').onclick=async()=>{const say2=t=>$('amsg').textContent=t,topic=$('atopic').value.trim();
  if(busy)return;if(!topic||!$('gkey').value.trim()||!$('pkey').value.trim()){say2('Enter a topic and both keys.');return}
  $('auto').disabled=true;used.clear();
  try{
-  say2('Writing the script…');const d=await writeScript(topic);$('script').value=JSON.stringify(d,null,1);$('script').oninput();
+  say2('Writing the script…');const d=await writeScript(topic);store(d);renderScenes();
   const beats=d.beats.slice(0,isLong()?12:8),found=[];
   for(let i=0;i<beats.length;i++){say2('Getting clip '+(i+1)+'/'+beats.length+'…');
    const q=beats[i].search||String(beats[i].scene||topic).split(' ').slice(0,5).join(' ');
@@ -310,4 +348,6 @@ function showHistory(){let all=[];try{all=JSON.parse(App.history())}catch(e){}
    const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=act;row.append(b)}
   $('hist').append(row)}}
 showHistory();
+for(const k of ['niche','lang','model']){try{const v=localStorage.getItem(k);if(v!==null)$(k).value=v}catch(e){}$(k).onchange=()=>{try{localStorage.setItem(k,$(k).value)}catch(e){}}}
+renderScenes();
 </script></body></html>

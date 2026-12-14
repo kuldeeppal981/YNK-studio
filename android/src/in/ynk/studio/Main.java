@@ -205,8 +205,8 @@ public class Main extends Activity {
         return true;
       } catch (Exception e) { return false; }
     }
-    @JavascriptInterface public void tts(String text) {
-      int lang = ttsReady ? tts.setLanguage(new Locale("hi", "IN")) : TextToSpeech.LANG_NOT_SUPPORTED;
+    @JavascriptInterface public void tts(String text, String code) {
+      int lang = ttsReady ? tts.setLanguage(new Locale("en".equals(code) ? "en" : "hi", "IN")) : TextToSpeech.LANG_NOT_SUPPORTED;
       if (lang < TextToSpeech.LANG_AVAILABLE || text.length() > TextToSpeech.getMaxSpeechInputLength()) { js("window.onTts('')"); return; }
       tts.setSpeechRate(1.05f);
       if (tts.synthesizeToFile(text, new Bundle(), voiceFile(), "v") != TextToSpeech.SUCCESS) js("window.onTts('')");
