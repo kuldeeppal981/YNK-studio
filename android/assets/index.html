@@ -32,7 +32,8 @@ input[type=checkbox]{width:auto;margin-right:6px}
 <button type="button" data-go="history"><b>📁 My Videos</b><span>Watch, share, delete</span></button>
 <button type="button" class="big" id="newp"><b>🗑️ New project</b><span>Your work is saved automatically. This clears it.</span></button>
 </nav>
-<section data-page="quick script" hidden><h2>Video type</h2><select id="fmt"><option value="short">Short (9:16, 720×1280)</option><option value="long">Long (16:9, 1280×720)</option></select>
+<section data-page="quick script visuals" hidden><h2>Video type</h2><select id="fmt"><option value="short">Short (9:16, 720×1280)</option><option value="long">Long (16:9, 1280×720)</option></select>
+<label>Visual style<select id="vstyle"><option value="real">Real (cinematic)</option><option value="toon2d">2D cartoon</option><option value="toon3d">3D animation</option><option value="doodle">Doodle art</option><option value="anime">Anime</option><option value="comic">Comic book</option><option value="water">Watercolor</option><option value="horror">Dark horror art</option><option value="clay">Clay animation</option></select></label><p>Used in every visual prompt. Make new images after changing it. Stock clips stay real footage.</p>
 <label>Duration<select id="len"></select></label><p>Approximate. The final length follows the voice, plus a 6 second outro.</p></section>
 <section data-page="quick" hidden><h2>Quick video</h2><p>Topic → script, scene prompts and SEO in one go → add visuals → make video.</p>
 <input id="atopic" placeholder="Topic, e.g. Kuldhara village">
@@ -108,6 +109,16 @@ const wm=new Image();wm.src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASwAA
 try{$('script').value=localStorage.getItem('script')||''}catch(e){}
 $('script').oninput=()=>{try{localStorage.setItem('script',$('script').value)}catch(e){}};
 const isLong=()=>$('fmt').value==='long';
+const STYLES={real:'photorealistic, cinematic, realistic lighting',
+ toon2d:'flat 2D cartoon with clean outlines and bright flat colors, not photorealistic',
+ toon3d:'3D animated film look with soft lighting and rounded stylized characters, not photorealistic',
+ doodle:'hand-drawn doodle art, black ink lines on white paper, simple sketchy shapes with a few accent colors, not photorealistic',
+ anime:'anime illustration with cel shading and painted backgrounds, not photorealistic',
+ comic:'comic book art with bold ink outlines, halftone shading and strong colors, not photorealistic',
+ water:'soft watercolor painting with paper texture and gentle colors, not photorealistic',
+ horror:'dark horror illustration with deep shadows, muted colors and an eerie mood, not photorealistic',
+ clay:'claymation stop-motion look with handmade clay characters and sets, not photorealistic'};
+const styleText=()=>STYLES[$('vstyle').value]||STYLES.real;
 function prompt(topic){const lang={hi:'Hindi (Devanagari)',hg:'Hinglish (Hindi in Roman letters)',en:'English'}[$('lang').value],niche=$('niche').value;const long=isLong(),secs=+$('len').value,m=secs/60;
  return `Write a script for ${long?'a '+m+'-minute YouTube video':'a '+secs+'-second YouTube Short'}.
 Topic: ${topic}
@@ -139,6 +150,7 @@ Rules:
 - First beat is a hook, then suspense, then a twist. The last beat asks a question and says subscribe.
 - "text" holds only the spoken lines: no labels or emoji.
 - Keep "characters" empty.
+- Visual style: ${styleText()}. Write every "scene" to suit this style.
 - If it is a made-up story, say clearly that it is a story.${$('loop').checked&&!long?'\n- Loop: end the last line mid-thought so it leads straight back into the first line. No goodbye.':''}
 - Do not present false claims or guesses as facts.`}
 $('cp').onclick=()=>{const t=$('topic').value.trim();if(!t){$('cpm').textContent='Enter a topic first.';return}
@@ -164,7 +176,7 @@ $('flow').onclick=()=>{if(!App.openFlow())$('vpm').textContent='Could not open t
 const beatsNow=()=>{const d=info();return d&&Array.isArray(d.beats)?d:null};
 function store(d){$('script').value=JSON.stringify(d,null,1);$('script').oninput()}
 function scenePrompt(d,beat,i){const prev=$('cont').checked&&i>0&&d.beats[i-1].scene;
- return (prev?'For continuity only, do not repeat it: the previous shot was "'+prev+'". Keep the same style, lighting and color mood. Now show: ':'')+beat.scene+(d.character_look?'. Same main character in every scene: '+d.character_look:'')+'. '+(isLong()?'Horizontal 16:9':'Vertical 9:16')+' video, cinematic, realistic lighting, slow camera movement. No text, captions or logos.'}
+ return 'Art style: '+styleText()+'. '+(prev?'For continuity only, do not repeat it: the previous shot was "'+prev+'". Keep the same style, lighting and color mood. Now show: ':'')+beat.scene+(d.character_look?'. Same main character in every scene: '+d.character_look:'')+'. '+(isLong()?'Horizontal 16:9':'Vertical 9:16')+', slow camera movement. No text, captions or logos.'}
 function dropItem(i){const at=items.findIndex(x=>x.scene===i);if(at>=0)URL.revokeObjectURL(items.splice(at,1)[0].url)}
 function setItem(i,f){dropItem(i);items.push({file:f,url:URL.createObjectURL(f),clip:isClip(f),start:0,scene:i});items.sort((x,y)=>(x.scene??999)-(y.scene??999));list()}
 function button(label,act){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>{if(!busy)act(b)};return b}
@@ -187,7 +199,7 @@ function renderScenes(){const d=beatsNow(),box=$('scenes');box.textContent='';$(
    button('Delete',()=>{if(d.beats.length<2||!confirm('Delete scene '+(i+1)+'?'))return;d.beats.splice(i,1);dropItem(i);for(const x of items)if(x.scene>i)x.scene--;store(d);list();renderScenes()}));
   card.append(h,field('Narration','text'),field('Visual prompt','scene'),
    button('Copy scene '+(i+1),b=>{b.textContent=App.copy(scenePrompt(d,beat,i))?'Copied scene '+(i+1):'Copy failed'}),
-   button('Copy image-to-video prompt',b=>{b.textContent=App.copy('Animate the attached image. Scene: '+beat.scene+'. Slow cinematic push-in with subtle natural movement. Keep the face, clothes and background unchanged. '+(isLong()?'16:9':'9:16')+', no text or logos.')?'Copied':'Copy failed'}),
+   button('Copy image-to-video prompt',b=>{b.textContent=App.copy('Animate the attached image. Scene: '+beat.scene+'. Slow cinematic push-in with subtle natural movement. Keep the face, clothes, background and art style ('+styleText()+') unchanged. '+(isLong()?'16:9':'9:16')+', no text or logos.')?'Copied':'Copy failed'}),
    button('Find stock clip',async b=>{if(!$('pkey').value.trim()){st.textContent='Add a Pixabay key in Quick Video first.';return}
     b.disabled=true;st.textContent='Searching…';
     try{const q=beat.search||String(beat.scene).split(' ').slice(0,5).join(' '),f=await stockClip(q)||await stockClip(q.split(' ')[0]);if(f&&!busy){setItem(i,f);renderScenes()}else st.textContent='No clip found.'}
@@ -204,7 +216,7 @@ $('bulk').onchange=()=>{if(busy)return;const files=[...$('bulk').files];if(!file
  $('bm').textContent=files.length+' files added in '+(numbered?'number':'download')+' order'+(n?' for '+n+' scenes':'')+'. Check the list under Photos / video clips.'+(items.filter(x=>x.clip).length>12?' More than 12 video clips may fail on a phone.':'')};
 $('va').onclick=()=>{const d=info(),beats=(d&&d.beats||[]).filter(b=>b.scene);
  if(!beats.length){$('vpm').textContent='First paste the JSON in the script box.';return}
- const all='Create these '+beats.length+' scenes one by one, in order, each as a separate '+(isLong()?'horizontal 16:9':'vertical 9:16')+' result. Cinematic, realistic, no text or logos. Keep the same people and places consistent.\n\n'+(d.character_look?'Same main character in every scene: '+d.character_look+'.\n\n':'')+beats.map((b,i)=>'Scene '+(i+1)+': '+b.scene).join('\n');
+ const all='Create these '+beats.length+' scenes one by one, in order, each as a separate '+(isLong()?'horizontal 16:9':'vertical 9:16')+' result. Never combine scenes into one picture. Art style for every scene: '+styleText()+'. No text or logos. Keep the same people and places consistent.\n\n'+(d.character_look?'Same main character in every scene: '+d.character_look+'.\n\n':'')+beats.map((b,i)=>'Scene '+(i+1)+': '+b.scene).join('\n');
  $('vpm').textContent=App.copy(all)?'All '+beats.length+' prompts copied.':'Copy failed'};
 function byScene(media,beats){if(!beats||!items.some(x=>x.scene!=null))return media;
  const spare=media.filter((m,i)=>items[i].scene==null);let last=media[0];
@@ -446,7 +458,7 @@ function back(m){let o=backs.get(m);if(o)return o;const tiny=document.createElem
 // thumbnail
 let thumb=null;
 $('tp').onclick=()=>{const d=info(),topic=$('atopic').value.trim()||(d&&d.title)||'';if(!topic){$('tm').textContent='Make a script or enter a topic first.';return}
- $('tm').textContent=App.copy('YouTube thumbnail background for: '+topic+'. '+(isLong()?'Horizontal 16:9':'Vertical 9:16')+', one clear subject, dramatic lighting, strong contrast, empty space at the top for text. No text or logos.')?'Prompt copied. Make the image in Flow, then choose it here.':'Copy failed'};
+ $('tm').textContent=App.copy('YouTube thumbnail background for: '+topic+'. '+(isLong()?'Horizontal 16:9':'Vertical 9:16')+', art style: '+styleText()+', one clear subject, strong contrast, empty space at the top for text. No text or logos.')?'Prompt copied. Make the image in Flow, then choose it here.':'Copy failed'};
 $('tg').onclick=async()=>{const f=$('tf').files[0],d=info(),it=items[0];if(!f&&!it){$('tm').textContent='Choose a background photo, or add a visual first.';return}
  try{const m=f?await createImageBitmap(f):it.clip?await openVideo(it.url,Math.max(.5,it.start)):await createImageBitmap(it.file),o=$('tc'),x=o.getContext('2d');o.width=isLong()?1280:720;o.height=isLong()?720:1280;o.hidden=false;
   const mw=m.videoWidth||m.width,mh=m.videoHeight||m.height,s=Math.max(o.width/mw,o.height/mh);x.drawImage(m,(o.width-mw*s)/2,(o.height-mh*s)/2,mw*s,mh*s);
