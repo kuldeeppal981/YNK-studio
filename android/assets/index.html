@@ -48,11 +48,14 @@ input[type=checkbox]{width:auto;margin-right:6px}
 <div id="titles"></div><button id="yt" type="button">Copy title</button><button id="yd" type="button">Copy description</button><button id="yh" type="button">Copy hashtags</button><button id="ytg" type="button">Copy tags</button><button id="ytb" type="button">Copy thumbnail text</button><p id="ym"></p>
 <p id="m1">Check facts before you post.</p></section>
 <section data-page="visuals" hidden><h2>Scenes</h2><button id="vp" type="button">Show scene cards</button><p id="vpm">First paste the JSON in the script box.</p><label>Add all clips or photos at once<input type="file" id="bulk" accept="image/*,video/*" multiple></label><p id="bm">Number the files 1, 2, 3… or they are placed in download order. Check the list and fix with ↑ ↓.</p>
-<button id="va" type="button">Copy all scene prompts</button><div id="scenes"></div><button id="flow" type="button">Open Google Flow (Chrome)</button></section>
+<button id="va" type="button">Copy all scene prompts</button><label>Main character look (added to every scene prompt)<textarea id="char" rows="2" placeholder="e.g. Indian man, 25, short black hair, blue shirt"></textarea></label><div id="scenes"></div><button id="flow" type="button">Open Google Flow (Chrome)</button></section>
 <section data-page="visuals" hidden><h2>Photos / video clips</h2><input type="file" id="photos" accept="image/*,video/*" multiple><div id="list"></div><p>Add photos or Gemini Flow clips. Use ↑ ↓ to reorder and ✕ to remove. With a JSON script, the 1st clip plays on the 1st line.</p><p>Your watermark (PNG, optional). If empty, the channel logo is used.</p><input type="file" id="mark" accept="image/*"></section>
 <section data-page="audio" hidden><h2>Voice</h2><p>Leave empty to use your phone's free Hindi voice, or choose your own recording.</p><input type="file" id="voice" accept="audio/*">
 <p>Background music (optional, use only music you have rights to)</p><input type="file" id="music" accept="audio/*"></section>
 <section data-page="audio" hidden><h2>Style</h2>
+<label>Channel preset<select id="preset"><option value="">Custom</option><option>Horror</option><option>Psychology</option><option>Mystery</option></select></label>
+<button id="ps" type="button">Save current style to this preset</button><p id="pm">Pick a preset to apply its style.</p>
+<label><input type="checkbox" id="loop"> Shorts loop (ending flows back to the start)</label>
 <label>Quality<select id="q"><option value="1">720p (safer)</option><option value="1.5">1080p (sharper, may lag)</option></select></label>
 <label>Color look<select id="look"><option value="none">Original</option><option value="mystery">Mystery (dark)</option><option value="warm">Warm</option><option value="cool">Cool</option></select></label>
 <label>Hook title (first 2.5 seconds)<input id="hook" placeholder="Empty = title from JSON"></label>
@@ -112,7 +115,7 @@ Rules:
 - First beat is a hook, then suspense, then a twist. The last beat asks a question and says subscribe.
 - "text" holds only the spoken lines: no labels or emoji.
 - Keep "characters" empty.
-- If it is a made-up story, say clearly that it is a story.
+- If it is a made-up story, say clearly that it is a story.${$('loop').checked&&!long?'\n- Loop: end the last line mid-thought so it leads straight back into the first line. No goodbye.':''}
 - Do not present false claims or guesses as facts.`}
 $('cp').onclick=()=>{const t=$('topic').value.trim();if(!t){$('cpm').textContent='Enter a topic first.';return}
  $('cpm').textContent=App.copy(prompt(t))?'Copied. Paste it into ChatGPT.':'Could not copy. Try again.'};
@@ -140,7 +143,7 @@ function scenePrompt(d,beat){return beat.scene+(d.character_look?'. Same main ch
 function dropItem(i){const at=items.findIndex(x=>x.scene===i);if(at>=0)URL.revokeObjectURL(items.splice(at,1)[0].url)}
 function setItem(i,f){dropItem(i);items.push({file:f,url:URL.createObjectURL(f),clip:isClip(f),start:0,scene:i});items.sort((x,y)=>(x.scene??999)-(y.scene??999));list()}
 function button(label,act){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>{if(!busy)act(b)};return b}
-function renderScenes(){const d=beatsNow(),box=$('scenes');box.textContent='';$('titles').textContent='';
+function renderScenes(){const d=beatsNow(),box=$('scenes');box.textContent='';$('titles').textContent='';$('char').value=(d&&d.character_look)||'';
  if(!d){$('vpm').textContent='Generate a script in Quick Video, or paste the JSON in Script.';return}
  for(const t of d.title_options||[])$('titles').append(button((d.yt_title===t?'✓ ':'')+t,()=>{d.yt_title=t;store(d);renderScenes();$('ym').textContent=App.copy(t)?'Title selected and copied.':'Title selected.'}));
  $('vpm').textContent=d.beats.length+' scenes. Edit the text, then add a clip or photo to each.';
@@ -162,7 +165,7 @@ function renderScenes(){const d=beatsNow(),box=$('scenes');box.textContent='';$(
     try{const q=beat.search||String(beat.scene).split(' ').slice(0,5).join(' '),f=await stockClip(q)||await stockClip(q.split(' ')[0]);if(f&&!busy){setItem(i,f);renderScenes()}else st.textContent='No clip found.'}
     catch(e){st.textContent=e.message}b.disabled=false}),
    up,st,tools);box.append(card)})}
-$('vp').onclick=renderScenes;$('script').onchange=()=>{if(!busy)renderScenes()};
+$('vp').onclick=renderScenes;$('char').oninput=()=>{const d=beatsNow();if(d){d.character_look=$('char').value.trim();store(d)}};$('script').onchange=()=>{if(!busy)renderScenes()};
 $('bulk').onchange=()=>{if(busy)return;const files=[...$('bulk').files];if(!files.length)return;
  const num=f=>{const m=f.name.match(/^\D{0,8}?(\d{1,3})(?!\d)/);return m?+m[1]:null},numbered=files.every(f=>num(f)!==null);
  files.sort(numbered?(x,y)=>num(x)-num(y):(x,y)=>x.lastModified-y.lastModified||x.name.localeCompare(y.name,undefined,{numeric:true}));
@@ -173,7 +176,7 @@ $('bulk').onchange=()=>{if(busy)return;const files=[...$('bulk').files];if(!file
  $('bm').textContent=files.length+' files added in '+(numbered?'number':'download')+' order'+(n?' for '+n+' scenes':'')+'. Check the list under Photos / video clips.'+(items.filter(x=>x.clip).length>12?' More than 12 video clips may fail on a phone.':'')};
 $('va').onclick=()=>{const d=info(),beats=(d&&d.beats||[]).filter(b=>b.scene);
  if(!beats.length){$('vpm').textContent='First paste the JSON in the script box.';return}
- const all='Create these '+beats.length+' scenes one by one, in order, each as a separate '+(isLong()?'horizontal 16:9':'vertical 9:16')+' result. Cinematic, realistic, no text or logos. Keep the same people and places consistent.\n\n'+beats.map((b,i)=>'Scene '+(i+1)+': '+b.scene).join('\n');
+ const all='Create these '+beats.length+' scenes one by one, in order, each as a separate '+(isLong()?'horizontal 16:9':'vertical 9:16')+' result. Cinematic, realistic, no text or logos. Keep the same people and places consistent.\n\n'+(d.character_look?'Same main character in every scene: '+d.character_look+'.\n\n':'')+beats.map((b,i)=>'Scene '+(i+1)+': '+b.scene).join('\n');
  $('vpm').textContent=App.copy(all)?'All '+beats.length+' prompts copied.':'Copy failed'};
 function byScene(media,beats){if(!beats||!items.some(x=>x.scene!=null))return media;
  const spare=media.filter((m,i)=>items[i].scene==null);let last=media[0];
@@ -207,6 +210,7 @@ function cover(m,scale,alpha,dx=0){const clip=m.tagName==='VIDEO',mw=clip?m.vide
 function fit(v){const s=Math.min(W/v.videoWidth,H/v.videoHeight),w=v.videoWidth*s,h=v.videoHeight*s;g.fillStyle='#000';g.fillRect(0,0,W,H);g.drawImage(v,(W-w)/2,(H-h)/2,w,h)}
 function play(v){v.currentTime=v.from;v.onended=()=>{v.currentTime=v.from;v.play().catch(()=>{})};v.play().catch(()=>{})}
 let hookText='';
+function mark(){if(wm.complete&&wm.width){g.globalAlpha=.55;g.drawImage(wm,46,46,210,210*wm.height/wm.width);g.globalAlpha=1}}
 function grade(){const look=$('look').value;if(look==='none')return;
  g.fillStyle=look==='mystery'?'rgba(8,20,45,.32)':look==='warm'?'rgba(255,135,30,.14)':'rgba(30,110,255,.14)';g.fillRect(0,0,W,H);
  if(look==='mystery'){const v=g.createRadialGradient(W/2,H/2,Math.min(W,H)*.35,W/2,H/2,Math.max(W,H)*.7);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.6)');g.fillStyle=v;g.fillRect(0,0,W,H)}}
@@ -229,7 +233,7 @@ function draw(scenes,groups,t){
  if(i&&k<1&&kind!=='none'){const prev=scenes[i-1].m;cover(prev,prev.tagName==='VIDEO'?1:1.1,1);cover(m,kind==='zoom'?base*(1.25-.25*k):base,Math.max(0,k),dx)}
  else cover(m,base,1,dx);
  grade();
- if(wm.complete&&wm.width){g.globalAlpha=.55;g.drawImage(wm,46,46,210,210*wm.height/wm.width);g.globalAlpha=1}
+ mark();
  if(t<2.5&&hookText)title(hookText);
  const group=groups.find(x=>t<x[x.length-1].e);if(!group)return;
  const size=+$('size').value,color=$('color').value,hl=$('hl').checked;
@@ -260,12 +264,12 @@ async function make(){
   const load=async f=>ac.decodeAudioData(await f.arrayBuffer());
   say(voice?'Preparing…':'Making the Hindi voice…');
   const v=voice?await load(voice):await speak(ac,text),mu=$('music').files[0]?await load($('music').files[0]):null;
-  say('Loading photos and clips…');layout();
+  say('Loading photos and clips…');layout();const looping=$('loop').checked&&!isLong();let firstShot=null;
   const dest=ac.createMediaStreamDestination();
   const wire=(node,vol)=>{const gn=ac.createGain();gn.gain.value=vol;node.connect(gn);gn.connect(dest);gn.connect(ac.destination);return gn};
   for(const it of items){if(!it.clip){media.push(await createImageBitmap(it.file));continue}
    const el=await openVideo(it.url,it.start);if($('snd').checked)wire(ac.createMediaElementSource(el),.35);else el.muted=true;media.push(el)}
-  if($('outro').checked){const b64=App.asset('outro.mp4');if(b64){const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+  if($('outro').checked&&!looping){const b64=App.asset('outro.mp4');if(b64){const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
     outro=await openVideo(URL.createObjectURL(new Blob([u],{type:'video/mp4'})),0);wire(ac.createMediaElementSource(outro),1)}}
   try{await document.fonts.load('800 52px "Noto Sans Devanagari"','क')}catch(e){}
   const dur=v.duration;total=dur+(outro?outro.duration:0);const scenes=plan(byScene(media,beats),beats,dur),groups=captions(beats||[text],dur);
@@ -273,7 +277,7 @@ async function make(){
   const a=src(v,1,false);let b=null,level=null;
   if(mu){b=ac.createBufferSource();b.buffer=mu;b.loop=true;level=wire(b,.12)}
   hookText=$('hookon').checked?($('hook').value.trim()||String((d&&d.yt_title)||'').replace(/#\S+/g,'').trim()):'';
-  c.hidden=false;draw(scenes,groups,0);
+  firstShot=looping?await createImageBitmap(scenes[0].m):null;c.hidden=false;draw(scenes,groups,0);
   const stream=c.captureStream(30);dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));
   const type=['video/mp4;codecs=avc1.42E01F,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm'].find(t=>MediaRecorder.isTypeSupported(t));
   const rec=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:$('q').value==='1'?5e6:1e7}),data=[];
@@ -282,7 +286,7 @@ async function make(){
   let hidden=false,ending=false;const vis=()=>{if(document.hidden)hidden=true};document.addEventListener('visibilitychange',vis);
   rec.start(1000);const start=ac.currentTime+.05;a.start(start);if(b){b.start(start);if($('duck').checked)duck(level.gain,v,start)}if($('sfx').checked)effects(ac,wire,scenes,start);
   await new Promise(res=>{(function tick(){const t=ac.currentTime-start;if(t>=total||hidden)return res();
-    if(t<dur)draw(scenes,groups,t);else{if(!ending){ending=true;if(b)b.stop();for(const m of media)if(m.pause)m.pause();outro.currentTime=0;outro.play().catch(()=>{})}fit(outro)}
+    if(t<dur){draw(scenes,groups,t);if(firstShot&&t>dur-.5){cover(firstShot,1,Math.min(1,(t-dur+.5)/.45));grade();mark()}}else{if(!ending){ending=true;if(b)b.stop();for(const m of media)if(m.pause)m.pause();outro.currentTime=0;outro.play().catch(()=>{})}fit(outro)}
     say('Making video… '+Math.round(t/total*100)+'%');requestAnimationFrame(tick)})();
    document.addEventListener('visibilitychange',()=>{if(document.hidden)res()},{once:true})});
   rec.stop();if(b&&!ending)b.stop();await done;document.removeEventListener('visibilitychange',vis);
@@ -368,6 +372,17 @@ function showHistory(){let all=[];try{all=JSON.parse(App.history())}catch(e){}
    const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=act;row.append(b)}
   $('hist').append(row)}}
 showHistory();
-for(const k of ['niche','lang','model']){try{const v=localStorage.getItem(k);if(v!==null)$(k).value=v}catch(e){}$(k).onchange=()=>{try{localStorage.setItem(k,$(k).value)}catch(e){}}}
+const STYLE=['look','color','size','trans','hl','hookon','moves','sfx','duck','snd','loop','outro'];
+const PRESETS={Horror:{look:'mystery',color:'#ff5a6e',size:'66',trans:'fade',sfx:true,moves:true,loop:true},Psychology:{look:'cool',color:'#00e5ff',size:'54',trans:'zoom',sfx:false,moves:true,loop:true},Mystery:{look:'mystery',color:'#ffe600',size:'54',trans:'fade',sfx:true,moves:true,loop:false}};
+const isBox=id=>$(id).type==='checkbox';
+function applyPreset(name){$('preset').value=PRESETS[name]?name:'';try{localStorage.setItem('preset',$('preset').value)}catch(e){}if(!PRESETS[name])return;
+ let own=null;try{own=JSON.parse(localStorage.getItem('preset_'+name))}catch(e){}
+ for(const [id,v] of Object.entries(own||{hl:true,hookon:true,duck:true,snd:true,outro:true,...PRESETS[name]})){if(isBox(id))$(id).checked=v;else $(id).value=v}
+ $('pm').textContent=name+' style applied.'}
+$('preset').onchange=()=>applyPreset($('preset').value);
+$('ps').onclick=()=>{const name=$('preset').value;if(!name){$('pm').textContent='Choose Horror, Psychology or Mystery first.';return}
+ try{localStorage.setItem('preset_'+name,JSON.stringify(Object.fromEntries(STYLE.map(id=>[id,isBox(id)?$(id).checked:$(id).value]))));$('pm').textContent='Saved to '+name+'.'}catch(e){$('pm').textContent='Could not save.'}};
+try{applyPreset(localStorage.getItem('preset')||'')}catch(e){}
+for(const k of ['niche','lang','model']){try{const v=localStorage.getItem(k);if(v!==null)$(k).value=v}catch(e){}$(k).onchange=()=>{try{localStorage.setItem(k,$(k).value)}catch(e){}if(k==='niche'&&PRESETS[$(k).value])applyPreset($(k).value)}}
 renderScenes();
 </script></body></html>
