@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instagram Video to Text</title>
+<meta name="description" content="Free Instagram video to text converter. Paste a Reel link and get an accurate transcript in seconds.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf9fc; --card: #fff; --text: #1a1625; --muted: #6b6578; --border: #e7e3ef;
+    --accent: #d62976; --accent2: #962fbf; --accent3: #fa7e1e; --soft: #fbeef5; --ok: #1f9d55; --err: #c0392b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #121017; --card: #1c1924; --text: #f1eef7; --muted: #a29bb2; --border: #2e2a38; --soft: #2a1a24; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Inter, system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 16px; }
+  header { padding: 18px 0; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; }
+  .logo i { width: 30px; height: 30px; border-radius: 9px; background: linear-gradient(45deg, var(--accent3), var(--accent), var(--accent2)); display: inline-block; }
+  .hero { text-align: center; padding: 40px 0 24px; }
+  .hero h1 { font-size: clamp(30px, 6vw, 48px); line-height: 1.1; margin: 0 0 12px; letter-spacing: -0.02em; }
+  .grad { background: linear-gradient(90deg, var(--accent3), var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p { color: var(--muted); font-size: 18px; margin: 0 auto; max-width: 560px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 22px; box-shadow: 0 10px 30px rgba(80, 40, 120, .06); }
+  .tabs { display: flex; gap: 6px; margin-bottom: 14px; }
+  .tab { border: 0; background: transparent; color: var(--muted); padding: 8px 14px; border-radius: 999px; font: inherit; font-weight: 600; cursor: pointer; }
+  .tab.active { background: var(--soft); color: var(--accent); }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .input { flex: 1 1 320px; display: flex; align-items: center; border: 1.5px solid var(--border); border-radius: 12px; background: var(--bg); padding: 0 6px 0 14px; }
+  .input:focus-within { border-color: var(--accent); }
+  .input input { flex: 1; border: 0; outline: 0; background: transparent; color: var(--text); font: inherit; padding: 14px 0; min-width: 0; }
+  select, .btn { font: inherit; border-radius: 12px; }
+  select { border: 1.5px solid var(--border); background: var(--bg); color: var(--text); padding: 0 12px; height: 52px; }
+  .btn { border: 0; cursor: pointer; font-weight: 700; padding: 0 22px; height: 52px; color: #fff; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+  .btn:disabled { opacity: .55; cursor: not-allowed; }
+  .btn.ghost { background: transparent; color: var(--text); border: 1.5px solid var(--border); height: 40px; padding: 0 14px; font-weight: 600; }
+  .btn.small { height: 34px; padding: 0 10px; font-size: 13px; }
+  .paste { border: 0; background: var(--soft); color: var(--accent); font: inherit; font-weight: 600; font-size: 13px; border-radius: 8px; padding: 6px 10px; cursor: pointer; }
+  .drop { border: 2px dashed var(--border); border-radius: 14px; padding: 28px; text-align: center; color: var(--muted); cursor: pointer; flex: 1 1 320px; }
+  .drop.over { border-color: var(--accent); background: var(--soft); }
+  .hint { font-size: 13px; color: var(--muted); margin-top: 10px; }
+  .hidden { display: none !important; }
+  .progress { margin-top: 18px; }
+  .bar { height: 8px; background: var(--border); border-radius: 99px; overflow: hidden; }
+  .bar div { height: 100%; width: 0; background: linear-gradient(90deg, var(--accent3), var(--accent), var(--accent2)); transition: width .4s; }
+  .status { display: flex; justify-content: space-between; font-size: 14px; color: var(--muted); margin-top: 8px; }
+  .error { margin-top: 16px; padding: 12px 14px; border-radius: 10px; background: rgba(192, 57, 43, .1); color: var(--err); font-size: 14px; }
+  .result { margin-top: 22px; }
+  .result h2 { margin: 0 0 4px; font-size: 20px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 14px; }
+  .chip { font-size: 12px; font-weight: 600; background: var(--soft); color: var(--accent); padding: 4px 10px; border-radius: 99px; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+  .toolbar .spacer { flex: 1; }
+  .toolbar label { font-size: 14px; color: var(--muted); display: flex; gap: 6px; align-items: center; cursor: pointer; }
+  .search { border: 1.5px solid var(--border); border-radius: 10px; background: var(--bg); color: var(--text); font: inherit; font-size: 14px; padding: 7px 10px; width: 160px; }
+  .transcript { max-height: 460px; overflow: auto; border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; background: var(--bg); }
+  .seg { display: flex; gap: 12px; padding: 4px 0; }
+  .seg .t { font-variant-numeric: tabular-nums; color: var(--accent); font-size: 13px; font-weight: 600; min-width: 46px; padding-top: 2px; }
+  .plain .seg { display: inline; }
+  .plain .seg .t { display: none; }
+  .plain .seg span::after { content: " "; }
+  mark { background: #ffe08a; color: #000; border-radius: 3px; }
+  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 10px; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .toast.show { opacity: 1; }
+  section { padding: 40px 0 0; }
+  section h3 { font-size: 24px; margin: 0 0 16px; text-align: center; }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+  .step b { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--soft); color: var(--accent); margin-bottom: 8px; }
+  .step p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+  details { border-bottom: 1px solid var(--border); padding: 14px 0; }
+  summary { font-weight: 600; cursor: pointer; }
+  details p { color: var(--muted); margin: 8px 0 0; }
+  footer { text-align: center; color: var(--muted); font-size: 13px; padding: 40px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><div class="logo"><i></i> InstaScript</div></header>
+
+  <div class="hero">
+    <h1>Instagram Video <span class="grad">to Text</span></h1>
+    <p>Paste any public Instagram Reel, post or IGTV link and get an accurate transcript in seconds. Free, no sign-up.</p>
+  </div>
+
+  <div class="card">
+    <div class="tabs">
+      <button class="tab active" data-tab="link">Paste link</button>
+      <button class="tab" data-tab="upload">Upload video</button>
+    </div>
+
+    <form id="form" class="row">
+      <div class="input" id="linkBox">
+        <input id="url" type="url" placeholder="https://www.instagram.com/reel/..." autocomplete="off">
+        <button type="button" class="paste" id="pasteBtn">Paste</button>
+      </div>
+      <label class="drop hidden" id="dropBox">
+        <input id="file" type="file" accept="video/*,audio/*" hidden>
+        <span id="dropText">Drop a video/audio file here or <b>browse</b> (max 200 MB)</span>
+      </label>
+      <select id="lang" title="Spoken language">
+        <option value="">Auto-detect</option>
+        <option value="en">English</option><option value="hi">Hindi</option><option value="es">Spanish</option>
+        <option value="pt">Portuguese</option><option value="fr">French</option><option value="de">German</option>
+        <option value="it">Italian</option><option value="ar">Arabic</option><option value="ru">Russian</option>
+        <option value="ja">Japanese</option><option value="ko">Korean</option><option value="zh">Chinese</option>
+        <option value="id">Indonesian</option><option value="tr">Turkish</option><option value="ur">Urdu</option>
+        <option value="bn">Bengali</option><option value="ta">Tamil</option><option value="te">Telugu</option>
+        <option value="mr">Marathi</option><option value="pa">Punjabi</option>
+      </select>
+      <button class="btn" id="go" type="submit">Transcribe</button>
+    </form>
+    <div class="hint">Works with Reels, posts and IGTV. Private accounts can't be accessed — upload the file instead.</div>
+
+    <div class="progress hidden" id="progress">
+      <div class="bar"><div id="barFill"></div></div>
+      <div class="status"><span id="statusText">Starting…</span><span id="pct">0%</span></div>
+    </div>
+    <div class="error hidden" id="error"></div>
+
+    <div class="result hidden" id="result">
+      <h2 id="title"></h2>
+      <div class="meta" id="meta"></div>
+      <div class="toolbar">
+        <label><input type="checkbox" id="showTs" checked> Timestamps</label>
+        <input class="search" id="search" placeholder="Search transcript">
+        <span class="spacer"></span>
+        <button class="btn ghost small" id="copyBtn">Copy</button>
+        <button class="btn ghost small" data-dl="txt">TXT</button>
+        <button class="btn ghost small" data-dl="srt">SRT</button>
+        <button class="btn ghost small" data-dl="vtt">VTT</button>
+      </div>
+      <div class="transcript" id="transcript"></div>
+    </div>
+  </div>
+
+  <section>
+    <h3>How it works</h3>
+    <div class="steps">
+      <div class="card step"><b>1</b><div><strong>Copy the link</strong><p>In Instagram tap ⋯ / Share → Copy link on any Reel or post.</p></div></div>
+      <div class="card step"><b>2</b><div><strong>Paste &amp; transcribe</strong><p>Paste it above. We fetch the audio and run speech recognition.</p></div></div>
+      <div class="card step"><b>3</b><div><strong>Copy or download</strong><p>Get plain text, or SRT/VTT captions with timestamps.</p></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h3>FAQ</h3>
+    <details><summary>Is it free?</summary><p>Yes. Transcription runs on an open-source Whisper model on this server.</p></details>
+    <details><summary>Which languages are supported?</summary><p>Around 100 languages, detected automatically. Pick one manually if detection gets it wrong.</p></details>
+    <details><summary>Can I transcribe private videos?</summary><p>No — only public posts can be fetched by link. If you have the file, use “Upload video”.</p></details>
+    <details><summary>Do you store my videos?</summary><p>No. Media is deleted right after transcription and results expire after an hour.</p></details>
+  </section>
+
+  <footer>Not affiliated with Instagram or Meta.</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let mode = "link", file = null, data = null, pollTimer = null;
+
+const STATUS = {
+  queued: "Queued…", downloading: "Downloading video…", loading_model: "Loading speech model…",
+  transcribing: "Transcribing audio…", done: "Done", error: "Failed",
+};
+
+document.querySelectorAll(".tab").forEach((t) => t.onclick = () => {
+  document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("active", x === t));
+  mode = t.dataset.tab;
+  $("linkBox").classList.toggle("hidden", mode !== "link");
+  $("dropBox").classList.toggle("hidden", mode !== "upload");
+});
+
+$("pasteBtn").onclick = async () => {
+  try { $("url").value = (await navigator.clipboard.readText()).trim(); } catch { $("url").focus(); }
+};
+
+const setFile = (f) => { file = f; $("dropText").innerHTML = f ? `<b>${f.name}</b> (${(f.size / 1e6).toFixed(1)} MB)` : $("dropText").innerHTML; };
+$("file").onchange = (e) => setFile(e.target.files[0]);
+["dragover", "dragleave", "drop"].forEach((ev) => $("dropBox").addEventListener(ev, (e) => {
+  e.preventDefault();
+  $("dropBox").classList.toggle("over", ev === "dragover");
+  if (ev === "drop" && e.dataTransfer.files[0]) setFile(e.dataTransfer.files[0]);
+}));
+
+$("form").onsubmit = async (e) => {
+  e.preventDefault();
+  $("error").classList.add("hidden");
+  $("result").classList.add("hidden");
+  let res;
+  try {
+    if (mode === "link") {
+      const url = $("url").value.trim();
+      if (!url) return showError("Paste an Instagram link first.");
+      res = await fetch("/api/transcribe", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url, language: $("lang").value || null }),
+      });
+    } else {
+      if (!file) return showError("Choose a video or audio file first.");
+      const fd = new FormData();
+      fd.append("file", file); fd.append("language", $("lang").value);
+      setProgress("Uploading…", 2);
+      res = await fetch("/api/upload", { method: "POST", body: fd });
+    }
+    const body = await res.json();
+    if (!res.ok) return showError(body.detail || "Request failed.");
+    $("go").disabled = true;
+    poll(body.job_id);
+  } catch (err) { showError("Could not reach the server."); }
+};
+
+function poll(id) {
+  clearTimeout(pollTimer);
+  fetch(`/api/jobs/${id}`).then((r) => r.json()).then((job) => {
+    setProgress(STATUS[job.status] || job.status, job.progress);
+    if (job.status === "done") { $("go").disabled = false; render(job.result); }
+    else if (job.status === "error") { $("go").disabled = false; showError(job.error); }
+    else pollTimer = setTimeout(() => poll(id), 1000);
+  }).catch(() => { pollTimer = setTimeout(() => poll(id), 2000); });
+}
+
+function setProgress(text, pct) {
+  $("progress").classList.remove("hidden");
+  $("statusText").textContent = text;
+  $("pct").textContent = `${pct}%`;
+  $("barFill").style.width = `${pct}%`;
+}
+
+function showError(msg) {
+  $("progress").classList.add("hidden");
+  $("error").textContent = msg;
+  $("error").classList.remove("hidden");
+}
+
+const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function render(r) {
+  data = r;
+  $("progress").classList.add("hidden");
+  $("title").textContent = r.title || "Transcript";
+  const words = r.text ? r.text.split(/\s+/).length : 0;
+  $("meta").innerHTML = [
+    r.uploader && `@${esc(r.uploader)}`, `Language: ${r.language.toUpperCase()}`,
+    `Duration: ${fmt(r.duration)}`, `${words} words`,
+  ].filter(Boolean).map((c) => `<span class="chip">${c}</span>`).join("");
+  drawTranscript();
+  $("result").classList.remove("hidden");
+  if (!r.segments.length) $("transcript").textContent = "No speech detected in this video.";
+}
+
+function drawTranscript() {
+  const q = $("search").value.trim();
+  const re = q && new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
+  $("transcript").classList.toggle("plain", !$("showTs").checked);
+  $("transcript").innerHTML = data.segments.map((s) => {
+    let t = esc(s.text);
+    if (re) t = t.replace(re, (m) => `<mark>${m}</mark>`);
+    return `<div class="seg"><span class="t">${fmt(s.start)}</span><span>${t}</span></div>`;
+  }).join("");
+}
+$("showTs").onchange = drawTranscript;
+$("search").oninput = drawTranscript;
+
+const stamp = (s, sep) => {
+  const ms = Math.round(s * 1000), h = Math.floor(ms / 3.6e6), m = Math.floor(ms / 6e4) % 60, sec = Math.floor(ms / 1000) % 60;
+  return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(sec).padStart(2, "0")}${sep}${String(ms % 1000).padStart(3, "0")}`;
+};
+
+function asText() {
+  return $("showTs").checked ? data.segments.map((s) => `[${fmt(s.start)}] ${s.text}`).join("\n") : data.text;
+}
+
+$("copyBtn").onclick = async () => {
+  await navigator.clipboard.writeText(asText());
+  toast("Transcript copied");
+};
+
+document.querySelectorAll("[data-dl]").forEach((b) => b.onclick = () => {
+  const kind = b.dataset.dl, segs = data.segments;
+  const out = {
+    txt: asText(),
+    srt: segs.map((s, i) => `${i + 1}\n${stamp(s.start, ",")} --> ${stamp(s.end, ",")}\n${s.text}\n`).join("\n"),
+    vtt: "WEBVTT\n\n" + segs.map((s) => `${stamp(s.start, ".")} --> ${stamp(s.end, ".")}\n${s.text}\n`).join("\n"),
+  }[kind];
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([out], { type: "text/plain" }));
+  a.download = `${(data.title || "transcript").replace(/[^\w\- ]+/g, "").slice(0, 50).trim() || "transcript"}.${kind}`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+
+function toast(msg) {
+  $("toast").textContent = msg;
+  $("toast").classList.add("show");
+  setTimeout(() => $("toast").classList.remove("show"), 1600);
+}
+</script>
+</body>
+</html>

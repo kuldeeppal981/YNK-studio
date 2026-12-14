@@ -1,0 +1,361 @@
+{
+  "video_id": "chiti-ka-chakkar",
+  "title": "Chiti Ka Chakkar",
+  "niche": "psychology",
+  "aspect": "9:16",
+  "style": "Cinematic macro nature illustration with soft cel shading and confident linework, shot low and close to the forest floor so the insects feel enormous. Damp jungle earth, fallen leaves, shafts of green light through canopy, shallow depth of field with the background melting away. For the human scenes the camera stays just as low and close, and faces are never shown - people are seen from behind, in silhouette, cropped at the shoulders, or as feet and hands alone. Vertical 9:16 composition with the subject centred and clear room at the bottom third for captions. No text, no numbers, no letters, no logos, no watermark anywhere in the image.",
+  "characters": [
+    {
+      "id": "chiti",
+      "name": "Chiti",
+      "description": "An army ant, deep reddish brown and glossy, with long jointed legs, a narrow waist, large curved jaws and thin antennae held forward"
+    },
+    {
+      "id": "aadmi",
+      "name": "Aadmi",
+      "description": "A young Indian man of about twenty seven, seen only from behind or in silhouette with his face never visible, slim build, short dark hair, a plain light shirt and dark trousers"
+    }
+  ],
+  "beats": [
+    {
+      "text": "सोचो, हज़ारों चींटियाँ सिर्फ़ इसलिए मर गईं…",
+      "scene": "Hundreds of dead army ants scattered across the dark forest floor in the faint shape of a ring, seen from directly above, utterly still",
+      "characters": [
+        "chiti"
+      ],
+      "camera": "pull",
+      "palette": "lifeless grey earth, dull brown bodies"
+    },
+    {
+      "text": "क्योंकि उनमें से किसी ने ये नहीं पूछा कि हम जा कहाँ रही हैं!",
+      "scene": "A huge unbroken circle of living army ants moving on the forest floor seen from above, perfectly round, thousands of bodies flowing one way",
+      "characters": [
+        "chiti"
+      ],
+      "camera": "pull",
+      "palette": "dark damp earth, reddish brown ring, cold green light"
+    },
+    {
+      "text": "और शायद… तुम भी अपनी ज़िंदगी में यही कर रहे हो।",
+      "scene": "A low shot at pavement level of many human feet walking the same direction in a crowd, no faces in frame",
+      "characters": [],
+      "camera": "pan_r",
+      "palette": "grey city pavement, dull daylight"
+    },
+    {
+      "text": "करीब सौ साल पहले, एक साइंटिस्ट ने जंगल में हज़ारों आर्मी चींटियों को एक परफेक्ट गोल घेरे में चलते देखा।",
+      "scene": "A wide view of dense rainforest floor at dawn with mist between the trunks, the circle of ants small and distant on the ground",
+      "characters": [],
+      "camera": "push",
+      "palette": "misty green dawn, very little light reaching the floor"
+    },
+    {
+      "text": "एक चक्कर पूरा करने में ढाई घंटे लगते थे।",
+      "scene": "The full circle from high above, so large the individual ants read only as a textured dark line curving across pale earth",
+      "characters": [
+        "chiti"
+      ],
+      "camera": "pull",
+      "palette": "flat overhead light, the ring a dark band"
+    },
+    {
+      "text": "वो चलती रहीं… घंटों तक, बिना रुके।",
+      "scene": "Close on one arc of the moving ring at ground level, the ants streaming past in a dense unbroken column",
+      "characters": [
+        "chiti"
+      ],
+      "camera": "pan_r",
+      "palette": "deep shadow with glossy highlights on shells"
+    },
+    {
+      "text": "दो दिन तक!",
+      "scene": "The same arc of marching ants with the light now deep blue night, the column still moving",
+      "characters": [
+        "chiti"
+      ],
+      "camera": "push",
+      "palette": "cold blue night, faint moonlight on shells"
+    },
+    {
+      "text": "आर्मी चींटियाँ अपने आगे वाली चींटी की छोड़ी हुई खुशबू को फॉलो करती हैं।",
+      "scene": "Two ants one behind the other drawn very close and tight, the rear one antennae almost touching the body in front",
+      "characters": [
+        "chiti"
+      ],
+      "camera": "push",
+      "palette": "warm narrow light on two shells, black around them"
+    },
+    {
+      "text": "लेकिन जब उनकी लाइन घूमकर वापस अपने ही रास्ते से जुड़ गई…",
+      "scene": "The head of a marching column curving round and meeting the back of its own line, the join clearly visible from above",
+      "characters": [
+        "chiti"
+      ],
+      "camera": "push",
+      "palette": "cooling light, the join the darkest point in frame"
+    },
+    {
+      "text": "तो वो एक ऐसे चक्कर में फँस गईं, जिसका कोई अंत नहीं था।",
+      "scene": "The closed ring from above with no beginning and no end anywhere along it, turning steadily",
+      "characters": [
+        "chiti"
+      ],
+      "camera": "pull",
+      "palette": "flat cold light, hypnotic and even"
+    },
+    {
+      "text": "हर चींटी बस अगली चींटी के पीछे चल रही थी।",
+      "scene": "A single ant in sharp focus mid stride within the ring, antennae on the ant ahead, the circle soft behind it",
+      "characters": [
+        "chiti"
+      ],
+      "camera": "push",
+      "palette": "one clean highlight, muted surroundings"
+    },
+    {
+      "text": "और आखिरकार… वो थककर मरने लगीं।",
+      "scene": "Fallen ants lying still beside the moving column, legs curled, the others walking past without stopping",
+      "characters": [
+        "chiti"
+      ],
+      "camera": "push",
+      "palette": "grey dawn, dull bodies against the glossy moving line"
+    },
+    {
+      "text": "अब ज़रा अपनी ज़िंदगी देखो।",
+      "scene": "The same low pavement-level shot of human feet walking, the crowd dense and moving one way",
+      "characters": [],
+      "camera": "push",
+      "palette": "grey city pavement, flat daylight"
+    },
+    {
+      "text": "डिग्री ली, क्योंकि सब ले रहे थे।",
+      "scene": "A row of identical graduation caps seen from behind in a hall, all facing the same way, heads cropped out of frame",
+      "characters": [],
+      "camera": "push",
+      "palette": "flat institutional light, rows of black"
+    },
+    {
+      "text": "नौकरी पकड़ी, क्योंकि सब यही करते हैं।",
+      "scene": "An office floor of identical cubicles seen from above, each with a seated figure shown only from the shoulders down",
+      "characters": [],
+      "camera": "pull",
+      "palette": "cold fluorescent white, repeating grey boxes"
+    },
+    {
+      "text": "शादी कर लो, घर खरीद लो… क्योंकि एक उम्र के बाद दुनिया कहती है कि अब यही करना चाहिए।",
+      "scene": "A wedding stage seen from the back of a hall, two small distant figures, rows of seated guests between camera and them",
+      "characters": [],
+      "camera": "push",
+      "palette": "warm decorated light that still feels distant"
+    },
+    {
+      "text": "लेकिन किसी ने तुमसे ये पूछा…",
+      "scene": "A young man standing still in a moving crowd seen from behind, everyone else blurred with motion around him",
+      "characters": [
+        "aadmi"
+      ],
+      "camera": "push",
+      "palette": "smeared grey motion around one solid still figure"
+    },
+    {
+      "text": "कि तुम्हें असल में चाहिए क्या?",
+      "scene": "The same man from behind, now alone on an empty pavement, the crowd gone",
+      "characters": [
+        "aadmi"
+      ],
+      "camera": "pull",
+      "palette": "quiet grey street, soft even light"
+    },
+    {
+      "text": "शायद तुम भी हर दिन एक ऐसी ज़िंदगी जी रहे हो, जिसे तुमने खुद कभी चुना ही नहीं।",
+      "scene": "A small bedroom at night seen from behind a seated figure on the edge of the bed, an alarm clock and folded work clothes ready for morning",
+      "characters": [
+        "aadmi"
+      ],
+      "camera": "push",
+      "palette": "dim warm lamp, everything tidy and ordinary"
+    },
+    {
+      "text": "और सबसे डरावनी बात?",
+      "scene": "Extreme close on a single ant head and forward reaching antennae, sharply in focus, the column blurred behind it",
+      "characters": [
+        "chiti"
+      ],
+      "camera": "push",
+      "palette": "one hard light on the head, near black around it"
+    },
+    {
+      "text": "तुम्हें पता भी नहीं चल रहा… क्योंकि तुम्हारे आसपास हर कोई उसी रास्ते पर चल रहा है।",
+      "scene": "A queue of people in silhouette seen from behind, each looking at the back of the person ahead, the front of the line lost in haze",
+      "characters": [
+        "aadmi"
+      ],
+      "camera": "push",
+      "palette": "backlit silhouettes, haze swallowing the front"
+    },
+    {
+      "text": "लेकिन याद रखना…",
+      "scene": "The ring of ants from above beginning to break at one edge, a few ants wandering clear of it",
+      "characters": [
+        "chiti"
+      ],
+      "camera": "push",
+      "palette": "cold ring, one warm patch where the break is"
+    },
+    {
+      "text": "भीड़ में सबसे आगे होना, सही रास्ते पर होने की गारंटी नहीं है।",
+      "scene": "The ant at the very front of the circular column, leading confidently, with the ring curving away behind it back to itself",
+      "characters": [
+        "chiti"
+      ],
+      "camera": "pull",
+      "palette": "bright on the leader, the trap visible around it"
+    },
+    {
+      "text": "तुम्हें दुनिया छोड़ने की ज़रूरत नहीं।",
+      "scene": "A man walking within the crowd seen from behind, still part of it, not separating from it",
+      "characters": [
+        "aadmi"
+      ],
+      "camera": "push",
+      "palette": "ordinary street light, calm"
+    },
+    {
+      "text": "बस कभी-कभी रुककर खुद से पूछना है…",
+      "scene": "The same man stopped still on the pavement seen from behind, the crowd flowing around both sides of him",
+      "characters": [
+        "aadmi"
+      ],
+      "camera": "push",
+      "palette": "grey motion either side, one still centre"
+    },
+    {
+      "text": "मैं ये अपनी खुशी के लिए कर रहा हूँ… या सिर्फ़ इसलिए क्योंकि सब कर रहे हैं?",
+      "scene": "A man seen from behind with his chin lifted towards the open sky above the buildings, the crowd low and blurred below",
+      "characters": [
+        "aadmi"
+      ],
+      "camera": "pull",
+      "palette": "grey street below, first open blue above"
+    },
+    {
+      "text": "क्योंकि कहीं ऐसा न हो कि पूरी ज़िंदगी दूसरों के पीछे चलते-चलते…",
+      "scene": "One ant outside the ring on clear ground, antennae raised, the circle turning behind it out of focus",
+      "characters": [
+        "chiti"
+      ],
+      "camera": "push",
+      "palette": "warm light on the single ant, the ring cold behind"
+    },
+    {
+      "text": "तुम अपनी मंज़िल तक पहुँचना ही भूल जाओ।",
+      "scene": "An open road at sunrise seen from behind a lone walking figure, the way ahead wide and clear",
+      "characters": [
+        "aadmi"
+      ],
+      "camera": "pull",
+      "palette": "sunrise gold, open and hopeful"
+    },
+    {
+      "text": "अब बताओ… तुम्हारी ज़िंदगी में वो कौन-सी चीज़ है, जो तुम सिर्फ़ इसलिए कर रहे हो क्योंकि सब करते हैं?",
+      "scene": "The empty pavement after the crowd has passed, one pair of shoes standing still on it, seen from above",
+      "characters": [],
+      "camera": "push",
+      "palette": "quiet grey stone, soft even light"
+    }
+  ],
+  "sfx": [
+    {
+      "beat": 1,
+      "effect": "subdrop",
+      "gain": 0.8
+    },
+    {
+      "beat": 2,
+      "effect": "roomtone",
+      "gain": 0.7
+    },
+    {
+      "beat": 3,
+      "effect": "traffic",
+      "gain": 0.5
+    },
+    {
+      "beat": 5,
+      "effect": "drone",
+      "gain": 0.6
+    },
+    {
+      "beat": 7,
+      "effect": "subdrop",
+      "gain": 0.6
+    },
+    {
+      "beat": 9,
+      "effect": "riser",
+      "gain": 0.6
+    },
+    {
+      "beat": 10,
+      "effect": "drone",
+      "gain": 0.7
+    },
+    {
+      "beat": 12,
+      "effect": "heartslow",
+      "gain": 0.6
+    },
+    {
+      "beat": 13,
+      "effect": "traffic",
+      "gain": 0.6
+    },
+    {
+      "beat": 15,
+      "effect": "keyboard",
+      "gain": 0.4
+    },
+    {
+      "beat": 17,
+      "effect": "steps",
+      "gain": 0.5
+    },
+    {
+      "beat": 20,
+      "effect": "sting",
+      "gain": 0.7
+    },
+    {
+      "beat": 21,
+      "effect": "whisper",
+      "gain": 0.4
+    },
+    {
+      "beat": 25,
+      "effect": "breath",
+      "gain": 0.5
+    },
+    {
+      "beat": 26,
+      "effect": "riser",
+      "gain": 0.5,
+      "offset": -2.0
+    },
+    {
+      "beat": 28,
+      "effect": "gust",
+      "gain": 0.5
+    }
+  ],
+  "yt_title": "Hazaron chitiyan gol ghoomti rahin, aur mar gayin",
+  "yt_description": "Ek bhi chiti galat nahi thi. Sab apna kaam theek kar rahi thin.\n\nPhir bhi sab mar gayin - kyunki kisi ne nahi poocha ki line ja kahan rahi hai.\n\n👇 Tum abhi kis line mein sirf isliye khade ho ki sab khade hain?\n\n#psychology #psychologyinhindi #hindi #mindset #motivation #lifelessons #antmill #socialpressure #hindimotivation #selfimprovement #overthinking #factsinhindi #amazingfacts #wildlife #antfacts #storytelling #shorts #viralshorts #reelsindia",
+  "ig_caption": "Ek bhi chiti galat nahi thi.\nAur phir bhi sab mar gayin.\n\n👇 Tum kis line mein khade ho?\n.\n.\n.\n#psychologyinhindi #psychologyfacts #mindset #hindimotivation\n#lifelessons #socialpressure #overthinking #selfimprovement\n#hindiquotes #hindireels #reelsindia #indianreels #viralreels\n#explorepage #wildlife #antfacts #amazingfacts #factsinhindi\n#storytelling",
+  "hashtags": [
+    "#shorts",
+    "#psychology",
+    "#hindi",
+    "#mindset",
+    "#lifelessons"
+  ]
+}

@@ -1,0 +1,258 @@
+{
+  "video_id": "wo-message-jo-send-nahi-hua",
+  "title": "Wo Message Jo Kabhi Send Nahi Hua",
+  "niche": "facts",
+  "aspect": "9:16",
+  "style": "Clean 2D anime-influenced illustration, dark and moody but never murky. Night interiors lit by one warm lamp and the cold blue glow of a phone screen, deep navy shadows, soft gradients, crisp confident linework. Faces are never shown - the figure is seen from behind, in silhouette, or cropped at the shoulders, and hands and phone screens carry the emotion instead. Quiet, intimate, a little lonely. Vertical 9:16 composition, subject centred with clear headroom for captions at the bottom third. No text, no numbers, no letters, no watermark, no logos anywhere in the image.",
+  "characters": [
+    {
+      "id": "ladka",
+      "name": "Ladka",
+      "description": "A young man of about twenty five, seen only from behind or in silhouette with his face never visible, slim build, short dark hair slightly messy at the back, a plain dark navy sweatshirt and grey track pants, usually holding a phone"
+    }
+  ],
+  "beats": [
+    {
+      "text": "क्या तुमने नोटिस किया है कि 25 साल की एज के बाद कुछ लड़के किसी लड़की को पसंद तो करते हैं,",
+      "scene": "A young man lying on his side in bed at night seen from behind over his shoulder, the phone screen glowing cold blue on the dark wall in front of him, one warm lamp behind",
+      "characters": [
+        "ladka"
+      ],
+      "camera": "push",
+      "palette": "deep navy room, one warm amber lamp, cold blue screen glow"
+    },
+    {
+      "text": "लेकिन उसे बता नहीं पाते?",
+      "scene": "Close on the phone screen held in the dark showing an empty chat thread with no messages in it, the cursor waiting in the input box",
+      "characters": [],
+      "camera": "push",
+      "palette": "cold blue screen against pure black"
+    },
+    {
+      "text": "साइकोलॉजी में इसके पीछे कुछ वजहें हो सकती हैं।",
+      "scene": "The same room from further back, the figure small on the bed with the phone the only light source in the whole frame",
+      "characters": [
+        "ladka"
+      ],
+      "camera": "pull",
+      "palette": "dark navy room, one small cold point of light"
+    },
+    {
+      "text": "वो उसकी फ़ोटो देखते हैं, स्टोरी चेक करते हैं, उससे बात करने का मन भी करता है।",
+      "scene": "Close on a phone held in both hands showing a profile page with a circular photo at the top and a row of small story thumbnails below, the person in them not clearly visible",
+      "characters": [],
+      "camera": "push",
+      "palette": "bright screen in a dark room, blue light on fingers"
+    },
+    {
+      "text": "लेकिन मैसेज करने से पहले ही ओवरथिंकिंग शुरू हो जाती है।",
+      "scene": "A thumb hovering just above the keyboard on the phone screen, not touching it, held still",
+      "characters": [],
+      "camera": "push",
+      "palette": "cold screen light on a motionless hand, black around it"
+    },
+    {
+      "text": "पता नहीं वो क्या सोचेगी? रिप्लाई नहीं किया तो? उसने मना कर दिया तो?",
+      "scene": "The silhouetted back of a head with three faint empty speech bubbles floating around it in the dark, the bubbles drawn blank with nothing written in them",
+      "characters": [
+        "ladka"
+      ],
+      "camera": "push",
+      "palette": "dark navy with pale grey bubbles, cold and crowded"
+    },
+    {
+      "text": "और बस, वो मैसेज कभी सेंड ही नहीं होता।",
+      "scene": "A phone screen showing a typed message being deleted character by character, the input box emptying back to nothing",
+      "characters": [],
+      "camera": "push",
+      "palette": "cold blue screen, the text visibly shrinking away"
+    },
+    {
+      "text": "लेकिन ऐसा होता क्यों है?",
+      "scene": "The dark phone screen now switched off, lying face up on a bed sheet, reflecting only the ceiling",
+      "characters": [],
+      "camera": "pull",
+      "palette": "near black with one faint reflection, very still"
+    },
+    {
+      "text": "कुछ लड़कों को रिजेक्शन का डर होता है। कुछ पहले हर्ट हो चुके होते हैं।",
+      "scene": "A figure sitting on the edge of the bed in the dark with his head lowered and one hand on the back of his neck, seen from behind",
+      "characters": [
+        "ladka"
+      ],
+      "camera": "push",
+      "palette": "warm lamp from one side, deep shadow on the other"
+    },
+    {
+      "text": "और कुछ अपनी फीलिंग्स बताने में कम्फ़र्टेबल ही नहीं होते।",
+      "scene": "The same figure seen from further away, framed by the doorway of the room, small and alone in the dark",
+      "characters": [
+        "ladka"
+      ],
+      "camera": "pull",
+      "palette": "dark room framed by a darker doorway, one warm pool of light"
+    },
+    {
+      "text": "धीरे-धीरे वो अपनी फीलिंग्स छुपाना सीख जाते हैं।",
+      "scene": "A silhouetted figure standing at a window looking out at a city at night, his back to the camera, the glass reflecting the room faintly",
+      "characters": [
+        "ladka"
+      ],
+      "camera": "push",
+      "palette": "city lights outside, the room dark inside, cool blue and amber"
+    },
+    {
+      "text": "बाहर से लगता है जैसे उन्हें कोई फ़र्क ही नहीं पड़ता।",
+      "scene": "The same figure from outside the window looking in, the glass between the camera and him, his shape calm and unreadable",
+      "characters": [
+        "ladka"
+      ],
+      "camera": "pull",
+      "palette": "cold glass reflection, the warm room muted behind it"
+    },
+    {
+      "text": "लेकिन अंदर ही अंदर वो उसी लड़की के बारे में सोचते रहते हैं।",
+      "scene": "The same window shot where the reflection in the glass shows the phone screen still lit in his hand, held down at his side",
+      "characters": [
+        "ladka"
+      ],
+      "camera": "push",
+      "palette": "dark glass with one small cold glow caught in the reflection"
+    },
+    {
+      "text": "और सबसे दिलचस्प बात?",
+      "scene": "Close on the lit phone screen held low at his side, the empty chat still open on it",
+      "characters": [],
+      "camera": "push",
+      "palette": "one cold rectangle of light in near darkness"
+    },
+    {
+      "text": "कभी-कभी वो लड़की को इग्नोर नहीं कर रहे होते। वो खुद को रिजेक्शन से बचा रहे होते हैं।",
+      "scene": "A figure seen from behind with both arms wrapped around himself, standing in a dark room, drawn as a simple protective posture",
+      "characters": [
+        "ladka"
+      ],
+      "camera": "push",
+      "palette": "deep navy, one weak warm light at the edge of frame"
+    },
+    {
+      "text": "लेकिन ओवरथिंकिंग के चक्कर में वो एक सिंपल सी बात भूल जाते हैं।",
+      "scene": "The phone screen again with a half typed message in the input box, the send button clearly visible and untouched beside it",
+      "characters": [],
+      "camera": "push",
+      "palette": "cold screen light, the send button the brightest thing in frame"
+    },
+    {
+      "text": "अगर तुम कभी अपनी फीलिंग्स बताओगे ही नहीं, तो तुम्हें कैसे पता चलेगा?",
+      "scene": "A thumb resting directly on the send button but not pressing, held in the moment before the decision",
+      "characters": [],
+      "camera": "push",
+      "palette": "cold blue on skin, everything else black"
+    },
+    {
+      "text": "कि सामने वाला भी तुम्हें पसंद करता है या नहीं।",
+      "scene": "The same screen showing the message sent and delivered, the input box now empty and clean",
+      "characters": [],
+      "camera": "push",
+      "palette": "the screen a shade warmer than before, less cold"
+    },
+    {
+      "text": "हर बार चुप रहना मैच्योरिटी नहीं होती।",
+      "scene": "The figure seen from behind putting the phone into his pocket and lifting his head, the window light on his shoulders",
+      "characters": [
+        "ladka"
+      ],
+      "camera": "pull",
+      "palette": "first hint of warmth entering the frame, dawn blue"
+    },
+    {
+      "text": "कभी-कभी बस अपने डर को पार करके एक छोटा सा स्टेप लेना पड़ता है।",
+      "scene": "A young man walking away down a tree lined street at sunrise seen from behind, a backpack on one shoulder, the road open ahead of him",
+      "characters": [
+        "ladka"
+      ],
+      "camera": "pull",
+      "palette": "warm sunrise gold through trees, hopeful and open"
+    },
+    {
+      "text": "तुमने आख़िरी बार वो मैसेज कब टाइप करके डिलीट किया था? नीचे बताओ।",
+      "scene": "Close on an empty chat input box on a phone screen, the cursor blinking in it, held and waiting",
+      "characters": [],
+      "camera": "push",
+      "palette": "soft screen light, calm rather than cold"
+    }
+  ],
+  "sfx": [
+    {
+      "beat": 1,
+      "effect": "roomtone",
+      "gain": 0.8
+    },
+    {
+      "beat": 5,
+      "effect": "keyboard",
+      "gain": 0.5
+    },
+    {
+      "beat": 6,
+      "effect": "heartslow",
+      "gain": 0.7
+    },
+    {
+      "beat": 7,
+      "effect": "keyboard",
+      "gain": 0.6
+    },
+    {
+      "beat": 8,
+      "effect": "subdrop",
+      "gain": 0.7
+    },
+    {
+      "beat": 9,
+      "effect": "breath",
+      "gain": 0.6
+    },
+    {
+      "beat": 11,
+      "effect": "roomtone",
+      "gain": 0.7
+    },
+    {
+      "beat": 14,
+      "effect": "heartslow",
+      "gain": 0.7
+    },
+    {
+      "beat": 16,
+      "effect": "keyboard",
+      "gain": 0.5
+    },
+    {
+      "beat": 17,
+      "effect": "riser",
+      "gain": 0.6,
+      "offset": -2.2
+    },
+    {
+      "beat": 18,
+      "effect": "notify",
+      "gain": 0.9
+    },
+    {
+      "beat": 20,
+      "effect": "gust",
+      "gain": 0.5
+    }
+  ],
+  "yt_title": "Wo message jo kabhi send nahi hua",
+  "yt_description": "Kuch ladke kisi ko pasand to karte hain, lekin bata nahi paate.\n\nPhoto dekhte hain, story check karte hain. Par message karne se pehle hi overthinking shuru ho jaati hai.\n\nKabhi wo ladki ko ignore nahi kar rahe hote - wo khud ko rejection se bacha rahe hote hain.\n\n#relatable #psychology #hindi #overthinking",
+  "ig_caption": "Kuch ladke kisi ko pasand to karte hain.\nLekin bata nahi paate.\n\nPhoto dekhte hain.\nStory check karte hain.\nMessage type karte hain.\n\nAur phir delete kar dete hain.\n\n\"Pata nahi wo kya sochegi?\"\n\"Reply nahi kiya to?\"\n\"Usne mana kar diya to?\"\n\nSabse interesting baat ye hai —\nwo us ladki ko ignore nahi kar rahe hote.\nWo khud ko rejection se bacha rahe hote hain.\n\nPar agar tum kabhi bataoge hi nahi,\nto pata kaise chalega ki saamne wale ko bhi tum pasand ho?\n\nHar baar chup rehna maturity nahi hoti.\n\n👇 Aakhri baar wo message kab type karke delete kiya tha?\n.\n.\n.\n#relatable #overthinking #psychology #hindi #reelsindia",
+  "hashtags": [
+    "#shorts",
+    "#relatable",
+    "#psychology",
+    "#overthinking",
+    "#hindi"
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "video_id": "papa-ki-khamoshi",
+  "title": "Papa Ki Khamoshi - Akelepan Ka Bojh",
+  "niche": "facts",
+  "aspect": "9:16",
+  "style": "Grounded cinematic 2D illustration of an ordinary Indian middle class home, honest and unglamorous - worn paint, old steel utensils, a ceiling fan, plastic chairs, a scooter. Muted restrained palette of faded blues, warm greys and dim tungsten, soft directional light from windows and single bulbs, deep quiet shadows, gentle film grain. Painterly with clean confident linework, serious and tender, never cute or cartoonish. Vertical 9:16 composition, subject placed with clear headroom for captions at the bottom third. No text, no numbers, no letters, no watermark, no logos anywhere in the image.",
+  "characters": [
+    {
+      "id": "papa",
+      "name": "Papa",
+      "description": "An Indian man of about fifty two, thin build with slightly stooped shoulders, short greying hair thinning at the front, a trimmed moustache going white, deep lines across his forehead and dark circles under tired eyes, a plain checked shirt tucked into worn trousers, a steel wristwatch with a scratched face, rubber slippers at home"
+    }
+  ],
+  "beats": [
+    {
+      "text": "हम सबने बचपन से अपने घर में एक अजीब सा पैटर्न देखा है।",
+      "scene": "Cold morning light across a worn dining table holding an old steel tiffin box, a leather purse and a bike key, nobody in the frame",
+      "characters": [],
+      "camera": "pan_r",
+      "palette": "pale cold morning light, faded blues and worn greys"
+    },
+    {
+      "text": "पापा सुबह निकलते हैं, दिन भर ग़ायब रहते हैं, और शाम को जब घर आते हैं—",
+      "scene": "A man's back seen from inside the house as he steps out of the front door into early light, the doorway framing him, the room dim around the camera",
+      "characters": ["papa"],
+      "camera": "pull",
+      "palette": "dim interior against bright doorway, strong contrast"
+    },
+    {
+      "text": "तो उनके आने से पहले ही घर का माहौल बदल जाता है।",
+      "scene": "An ordinary living room in evening light with a TV on and two children sitting relaxed on the floor, the front gate visible through a window behind them",
+      "characters": [],
+      "camera": "push",
+      "palette": "warm easy evening light, the softest frame in the video"
+    },
+    {
+      "text": "टीवी की आवाज़ कम हो जाती है। हँसना-खेलना रुक जाता है। सब अचानक सीरियस हो जाते हैं।",
+      "scene": "The same living room a moment later, the children now still and upright with the remote in a lowered hand, a pair of shoes being removed in the doorway behind them",
+      "characters": [],
+      "camera": "push",
+      "palette": "the same room gone cooler and stiller, warmth draining out"
+    },
+    {
+      "text": "क्योंकि सबको पता होता है कि पापा थोड़े से गुस्से वाले हैं। वो चिढ़ते बहुत जल्दी हैं।",
+      "scene": "A tired man in a checked shirt standing just inside the door with his bag still in hand, his jaw set, not yet looking at anyone",
+      "characters": ["papa"],
+      "camera": "push",
+      "palette": "dim tungsten, hard shadow across half his face"
+    },
+    {
+      "text": "पंखा बंद क्यों नहीं है, लाइटें क्यों जल रही हैं, पैसे इतने क्यों ख़र्च हो रहे हैं।",
+      "scene": "Close on a hand reaching up to a wall switchboard and pressing switches off, an unused ceiling fan turning slowly above an empty room",
+      "characters": [],
+      "camera": "push",
+      "palette": "dim room with one switchboard lit, everything else in shadow"
+    },
+    {
+      "text": "हम में से बहुत लोगों को लगता है कि पापा हमारी खुशियों के दुश्मन हैं।",
+      "scene": "A child seen from behind in a doorway watching the man across the room, the distance between them filling the middle of the frame",
+      "characters": ["papa"],
+      "camera": "pull",
+      "palette": "cool shadowed foreground, dim warm light where he sits"
+    },
+    {
+      "text": "वो हर चीज़ में बस ख़ामियाँ ढूँढते हैं, ताने मारते हैं।",
+      "scene": "The man at the dining table mid sentence with one hand raised slightly, the rest of the family's plates untouched in the foreground",
+      "characters": ["papa"],
+      "camera": "pan_l",
+      "palette": "flat tungsten overhead light, unflattering and tired"
+    },
+    {
+      "text": "पर कभी किसी ने ये नहीं सोचा कि एक इंसान अचानक इतना कड़वा कैसे हो जाता है?",
+      "scene": "The man alone at a bathroom basin looking at himself in a small mirror, dark circles under his eyes, white in his hair, water still on his hands",
+      "characters": ["papa"],
+      "camera": "push",
+      "palette": "harsh cold bathroom light, no softening anywhere"
+    },
+    {
+      "text": "मिडिल क्लास घरों के पापा के पास एक ऐसी बीमारी होती है जिसका कोई इलाज नहीं होता।",
+      "scene": "A kitchen corner at night where the man sits alone on a low stool with a cup of cold tea, medical slips and an old bank passbook spread open before him",
+      "characters": ["papa"],
+      "camera": "push",
+      "palette": "single dim bulb over him, the rest of the kitchen black"
+    },
+    {
+      "text": "उसे बोलते हैं—अकेलेपन का बोझ।",
+      "scene": "Close on his hands resting around the cold cup, the tea untouched with a skin formed on it, papers just visible at the edge of frame",
+      "characters": [],
+      "camera": "push",
+      "palette": "one narrow pool of warm light on his hands, black around"
+    },
+    {
+      "text": "एक ऐसा इंसान जिसे बीस-बाईस साल की उम्र में बता दिया गया था कि अब तुम परिवार की छत हो।",
+      "scene": "A faded photograph propped on a shelf showing the same man as a young man of twenty, standing straight and serious beside his family",
+      "characters": [],
+      "camera": "push",
+      "palette": "old faded photo colours, warm dust, time visible on it"
+    },
+    {
+      "text": "तुम गिर नहीं सकते, तुम रो नहीं सकते, और चाहे जो हो जाए—तुम्हें हार नहीं माननी।",
+      "scene": "The young man from the photograph shown carrying the weight of a concrete roof slab on his shoulders, drawn plainly and heavily, his face calm",
+      "characters": [],
+      "camera": "pull",
+      "palette": "flat grey concrete against washed warm light, heavy and still"
+    },
+    {
+      "text": "जब उनका बिज़नेस डूबा, जब नौकरी पर आँच आई, या जब तबीयत ठीक नहीं थी—",
+      "scene": "A shuttered small shop with a padlock on it in grey daylight, a faded signboard above with no legible writing on it",
+      "characters": [],
+      "camera": "push",
+      "palette": "overcast grey, colourless and flat"
+    },
+    {
+      "text": "उनके पास एक भी ऐसा दोस्त नहीं था जिसके गले लग कर वो बोल सकें—",
+      "scene": "The man on an old scooter stopped at a red traffic signal in heavy city traffic, surrounded by people and entirely alone among them",
+      "characters": ["papa"],
+      "camera": "pan_r",
+      "palette": "cold traffic light and exhaust haze, one red signal glow"
+    },
+    {
+      "text": "यार, मैं थक गया हूँ। मुझसे अब नहीं सँभल रहा।",
+      "scene": "Tight on his face at the signal, helmet strap loose, eyes fixed on nothing ahead, the noise of the city implied all around him",
+      "characters": ["papa"],
+      "camera": "push",
+      "palette": "cold grey daylight on a tired face, red glow at the edge"
+    },
+    {
+      "text": "उन्हें बचपन से सिखाया ही यही गया था कि मर्द रोता नहीं है।",
+      "scene": "A small boy of about eight standing very straight being spoken to by an adult whose face is out of frame, the boy holding back tears",
+      "characters": [],
+      "camera": "push",
+      "palette": "old warm memory light, slightly faded like a photograph"
+    },
+    {
+      "text": "और जब एक इंसान बीस साल तक अपना डर, अपनी बेबसी और अपना रोना अंदर दबाकर रखता है—",
+      "scene": "A closed steel trunk in a dim storeroom with its lid pressed shut, dust settled thick across the top of it",
+      "characters": [],
+      "camera": "push",
+      "palette": "dim storeroom grey, one thin shaft of light on the lid"
+    },
+    {
+      "text": "तो वो डर अंदर गलने लगता है। और आख़िर में वही डर गुस्सा बनकर निकलता है।",
+      "scene": "The same trunk shown with rust spreading outward from its seams and a dark stain creeping down its side onto the floor",
+      "characters": [],
+      "camera": "push",
+      "palette": "dim grey with rust brown bleeding out, quietly wrong"
+    },
+    {
+      "text": "वही डर चिड़चिड़ापन बन जाता है।",
+      "scene": "The man turning sharply toward something off frame with his jaw tight, caught mid irritation, the room behind him ordinary and dim",
+      "characters": ["papa"],
+      "camera": "push",
+      "palette": "dim tungsten, hard edged shadow on his face"
+    },
+    {
+      "text": "उनकी सबसे बड़ी कमी ये नहीं थी कि वो हमसे प्यार नहीं करते थे।",
+      "scene": "The man standing alone on a dark balcony at night with his back to the camera, looking out at distant street lights",
+      "characters": ["papa"],
+      "camera": "pull",
+      "palette": "deep night blue, scattered warm street lights far below"
+    },
+    {
+      "text": "उनकी सबसे बड़ी कमी ये थी कि उन्हें ख़ुद को कमज़ोर बनाना नहीं आता था।",
+      "scene": "The same balcony from the side where his hand grips the railing hard, his shoulders dropped, his face lost in shadow",
+      "characters": ["papa"],
+      "camera": "push",
+      "palette": "night blue with a single weak bulb behind him"
+    },
+    {
+      "text": "वो चाहते थे कि कोई उन्हें बिना माँगे गले लगाए।",
+      "scene": "The man seated on a chair in a dim room with his arms resting open on his knees, nobody else in the frame, the space beside him empty",
+      "characters": ["papa"],
+      "camera": "pull",
+      "palette": "dim warm room light, the empty space beside him clearly lit"
+    },
+    {
+      "text": "पर उनके चेहरे के गुस्से ने हमें उनसे दूर कर दिया।",
+      "scene": "A doorway seen from a corridor with the man visible alone inside the room beyond it, the door frame separating him from the camera",
+      "characters": ["papa"],
+      "camera": "pull",
+      "palette": "dark corridor foreground, dim warm room beyond the doorway"
+    },
+    {
+      "text": "कभी जाकर उनके पास चुपचाप बैठना। और देखना—उनकी ख़ामोशी कितना चीखती है।",
+      "scene": "The same doorway with the camera moving slowly closer to it, the man still sitting alone inside, the frame narrowing on him as it approaches",
+      "characters": ["papa"],
+      "camera": "push",
+      "palette": "warm dim room ahead, dark quiet corridor around the lens"
+    }
+  ],
+  "sfx": [
+    {"beat": 1, "effect": "roomtone", "gain": 0.8},
+    {"beat": 2, "effect": "door", "gain": 0.7},
+    {"beat": 4, "effect": "door", "gain": 0.8},
+    {"beat": 6, "effect": "roomtone", "gain": 0.7},
+    {"beat": 9, "effect": "breath", "gain": 0.7},
+    {"beat": 10, "effect": "roomtone", "gain": 0.8},
+    {"beat": 11, "effect": "subdrop", "gain": 0.7},
+    {"beat": 13, "effect": "drone", "gain": 0.8},
+    {"beat": 15, "effect": "traffic", "gain": 0.9},
+    {"beat": 16, "effect": "heartslow", "gain": 0.7},
+    {"beat": 18, "effect": "drone", "gain": 0.7},
+    {"beat": 19, "effect": "subdrop", "gain": 0.8},
+    {"beat": 21, "effect": "roomtone", "gain": 0.8},
+    {"beat": 22, "effect": "breath", "gain": 0.7},
+    {"beat": 25, "effect": "roomtone", "gain": 0.9}
+  ],
+  "yt_title": "Papa itna gusse wale kyun hain? - Akelepan ka bojh",
+  "yt_description": "Hum sabne bachpan se ghar me ek ajeeb sa pattern dekha hai.\n\nPapa subah nikalte hain, din bhar gayab rehte hain, aur shaam ko jab ghar aate hain - to unke aane se pehle hi ghar ka mahaul badal jata hai.\n\nTV ki awaaz kam ho jaati hai. Hansna-khelna ruk jata hai. Kyunki sabko pata hota hai ki papa thode se gusse wale hain.\n\nHum me se bahut logon ko lagta hai ki papa hamari khushiyon ke dushman hain. Par kabhi kisi ne ye nahi socha ki ek insaan achanak itna kadwa kaise ho jata hai?\n\nMiddle class gharon ke papa ke paas ek aisi bimari hoti hai jiska koi ilaaj nahi hota - akelepan ka bojh.\n\nEk aisa insaan jise 20-22 saal ki umar me bata diya gaya tha ki ab tum parivaar ki chhat ho. Tum gir nahi sakte, tum ro nahi sakte.\n\nJab business dooba, jab naukri par aanch aayi, jab tabiyat theek nahi thi - unke paas ek bhi aisa dost nahi tha jiske gale lag kar wo bol sakein ki \"yaar main thak gaya hoon\".\n\nUnhe bachpan se sikhaya hi yahi gaya tha ki mard rota nahi hai.\n\nAur jab insaan 20 saal tak apna darr andar dabakar rakhta hai, to wahi darr aakhir me gussa bankar nikalta hai.\n\nUnki sabse badi kami ye nahi thi ki wo humse pyaar nahi karte the. Unki sabse badi kami ye thi ki unhe khud ko kamzor banana nahi aata tha.\n\nKabhi jaakar unke paas chupchap baithna. Aur dekhna - unki khamoshi kitna cheekhti hai.\n\n#shorts #papa #father #emotional #hindi #family #middleclass #psychology",
+  "ig_caption": "Papa ke aane se pehle hi ghar ka mahaul badal jata hai.\n\nTV ki awaaz kam ho jaati hai. Hansna-khelna ruk jata hai.\n\nKyunki sabko pata hai - papa thode se gusse wale hain.\n\nHumein lagta hai wo hamari khushiyon ke dushman hain.\n\nPar kisi ne socha nahi ki ek insaan itna kadwa hota kaise hai?\n\nUnhe 20-22 saal ki umar me bata diya gaya tha — ab tum parivaar ki chhat ho. Tum gir nahi sakte. Tum ro nahi sakte.\n\nJab business dooba. Jab naukri gayi. Jab tabiyat kharab hui.\n\nEk bhi aisa dost nahi tha jiske gale lag kar wo keh sakein — \"yaar main thak gaya hoon.\"\n\nUnhe sikhaya hi yahi gaya tha ki mard rota nahi.\n\n20 saal dabaya hua darr aakhir me gussa bankar nikalta hai.\n\nUnki sabse badi kami ye nahi thi ki wo pyaar nahi karte the.\nUnki sabse badi kami ye thi ki unhe khud ko kamzor banana nahi aata tha.\n\nKabhi unke paas chupchap baithna.\nUnki khamoshi kitna cheekhti hai.\n.\n.\n.\n#papa #father #emotional #hindi #reelsindia",
+  "hashtags": [
+    "#shorts",
+    "#papa",
+    "#emotional",
+    "#family",
+    "#hindi"
+  ]
+}

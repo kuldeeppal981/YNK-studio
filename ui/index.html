@@ -1,0 +1,837 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shorts Studio</title>
+<style>
+  :root{
+    --bg:#0f1115; --panel:#171a21; --panel2:#1e222b; --line:#2a2f3a;
+    --text:#e6e9ef; --dim:#98a0b0; --accent:#ffd447;
+    --ok:#3ddc84; --warn:#ff9f43; --err:#ff6b6b; --blue:#5aa9ff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+       font:14px/1.6 "Segoe UI",system-ui,sans-serif}
+  a{color:var(--blue)}
+  header{padding:18px 24px;border-bottom:1px solid var(--line);
+         display:flex;align-items:center;gap:14px;position:sticky;top:0;
+         background:var(--bg);z-index:10}
+  header h1{font-size:17px;margin:0;font-weight:650}
+  .pill{font-size:12px;padding:3px 10px;border-radius:999px;
+        background:var(--panel2);color:var(--dim);border:1px solid var(--line)}
+  main{max-width:1100px;margin:0 auto;padding:24px}
+  .card{background:var(--panel);border:1px solid var(--line);
+        border-radius:12px;padding:18px;margin-bottom:16px}
+  .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .spacer{flex:1}
+  button{font:inherit;cursor:pointer;border-radius:8px;padding:8px 14px;
+         border:1px solid var(--line);background:var(--panel2);color:var(--text)}
+  button:hover{border-color:#3d444a}
+  button.primary{background:var(--accent);color:#1a1a1a;border-color:var(--accent);
+                 font-weight:650}
+  button.primary:disabled{opacity:.4;cursor:not-allowed}
+  button.ghost{background:transparent}
+  .scriptlist{display:grid;gap:10px}
+  .scriptitem{display:flex;align-items:center;gap:14px;padding:14px;
+              background:var(--panel2);border:1px solid var(--line);
+              border-radius:10px;cursor:pointer}
+  .scriptitem:hover{border-color:var(--blue)}
+  .scriptitem h3{margin:0;font-size:15px}
+  .scriptitem .meta{color:var(--dim);font-size:12.5px}
+  .bar{height:6px;background:#2a2f3a;border-radius:99px;overflow:hidden;width:120px}
+  .bar i{display:block;height:100%;background:var(--ok)}
+  .step{border:1px solid var(--line);border-radius:10px;margin-bottom:12px;
+        background:var(--panel2);overflow:hidden}
+  .step.done{border-color:rgba(61,220,132,.4)}
+  .stephead{display:flex;align-items:center;gap:12px;padding:13px 16px;cursor:pointer}
+  .num{width:26px;height:26px;border-radius:50%;background:#2a2f3a;color:var(--dim);
+       display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+  .step.done .num{background:var(--ok);color:#0f1115}
+  .stephead .t{font-weight:600}
+  .stephead .s{color:var(--dim);font-size:12.5px}
+  .stepbody{padding:0 16px 16px;display:none}
+  .step.open .stepbody{display:block}
+  .label{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;
+         color:var(--dim);margin:14px 0 6px;font-weight:600}
+  pre.prompt{background:#0c0e12;border:1px solid var(--line);border-radius:8px;
+             padding:12px;white-space:pre-wrap;word-break:break-word;
+             font:12.5px/1.6 Consolas,monospace;max-height:220px;overflow:auto;margin:0}
+  .drop{border:2px dashed var(--line);border-radius:10px;padding:22px;
+        text-align:center;color:var(--dim);cursor:pointer;transition:.15s}
+  .drop:hover,.drop.over{border-color:var(--accent);color:var(--text);
+                          background:rgba(255,212,71,.05)}
+  .thumb{display:flex;gap:14px;align-items:flex-start}
+  .thumb img{width:120px;border-radius:8px;border:1px solid var(--line);display:block}
+  .hint{color:var(--dim);font-size:12.5px}
+  .warnbox{background:rgba(255,159,67,.08);border:1px solid rgba(255,159,67,.3);
+           color:#ffca8a;border-radius:8px;padding:10px 12px;font-size:13px}
+  .okbox{background:rgba(61,220,132,.08);border:1px solid rgba(61,220,132,.3);
+         color:#9af2c0;border-radius:8px;padding:10px 12px;font-size:13px}
+  pre.log{background:#0c0e12;border:1px solid var(--line);border-radius:8px;
+          padding:12px;font:12.5px/1.6 Consolas,monospace;max-height:280px;
+          overflow:auto;white-space:pre-wrap;margin:0}
+  video{width:270px;border-radius:10px;border:1px solid var(--line);display:block}
+  .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);
+         background:var(--ok);color:#0f1115;padding:9px 18px;border-radius:99px;
+         font-weight:600;font-size:13px;opacity:0;transition:.2s;pointer-events:none}
+  .toast.show{opacity:1}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{font-size:11.5px;background:#2a2f3a;padding:2px 9px;border-radius:99px;
+        color:var(--dim)}
+  .modegrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+  @media (max-width:700px){.modegrid{grid-template-columns:1fr}}
+  .modecard{background:var(--panel2);border:1px solid var(--line);border-radius:12px;
+            padding:18px;cursor:pointer;transition:.15s}
+  .modecard:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .scriptrow{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .scriptrow:last-child{border-bottom:0}
+  .scriptrow .n{width:26px;flex:none;color:var(--dim);font-size:12px;
+                font-weight:700;padding-top:2px}
+  .scriptrow .nar{font-size:14.5px;line-height:1.55}
+  .scriptrow .sc{color:var(--dim);font-size:12.5px;margin-top:4px}
+  .pbar{height:12px;background:#2a2f3a;border-radius:99px;overflow:hidden;width:100%;
+        margin:10px 0 6px}
+  .pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--ok));
+          transition:width .4s ease;border-radius:99px}
+  .pstep{display:flex;justify-content:space-between;align-items:center;font-size:13px}
+  .pstep b{font-weight:650}
+  .pstep .el{color:var(--dim);font-size:12.5px;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎬 Shorts Studio</h1>
+  <span class="pill" id="hdrsub">script chuniye</span>
+  <div class="spacer"></div>
+  <button class="ghost" id="backbtn" style="display:none">← sab scripts</button>
+  <button class="ghost" id="refresh">↻ refresh</button>
+</header>
+
+<main>
+  <div id="view"></div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const view = $('#view');
+let current = null;      // loaded script detail
+let pollTimer = null;
+
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 1800);
+}
+const esc = s => (s||'').replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+
+// Shorts/Reels ka sweet spot 45-60s hai; 30s se kam pe reach girti hai.
+function durBadge(sec){
+  const s = Math.round(sec);
+  let col = 'var(--ok)', note = 'sahi length';
+  if(s < 30){ col = 'var(--err)'; note = 'bahut chhoti'; }
+  else if(s < 45){ col = 'var(--warn)'; note = 'thodi chhoti'; }
+  else if(s > 60){ col = 'var(--warn)'; note = 'Shorts limit se lambi'; }
+  return `<span class="pill" style="color:${col};border-color:${col}">~${s}s · ${note}</span>`;
+}
+
+function newScriptHtml(){
+  return `<div class="card">
+    <details id="newscript">
+      <summary style="cursor:pointer;font-weight:650;font-size:15px">
+        ➕ Naya script add karo
+        <span class="hint" style="font-weight:400"> — Hindi text paste karo, ya Claude ka JSON</span>
+      </summary>
+
+      <div class="label">📸 Instagram Reel se (optional)</div>
+      <div class="row">
+        <input id="ns_reel" placeholder="https://www.instagram.com/reel/..."
+               style="flex:1;min-width:220px;padding:10px 12px;border-radius:8px;
+                      border:1px solid var(--line);background:#0c0e12;
+                      color:var(--text);font:inherit">
+        <select id="ns_lang" style="padding:9px;border-radius:8px;border:1px solid var(--line);
+                background:#0c0e12;color:var(--text);font:inherit">
+          <option value="hi">Hindi</option><option value="en">English</option>
+          <option value="">Auto</option>
+        </select>
+        <button id="ns_reelbtn">🎙️ Transcript nikalo</button>
+        <label class="hint" style="cursor:pointer">ya <u>video file chuno</u>
+          <input type="file" id="ns_reelfile" accept="video/*,audio/*" hidden></label>
+      </div>
+      <div id="ns_reelstatus" class="hint" style="margin-top:6px"></div>
+
+      <div class="label">Title</div>
+      <input id="ns_title" placeholder="Jaise: Insaan ke 5 kadwe sach"
+             style="width:100%;padding:10px 12px;border-radius:8px;
+                    border:1px solid var(--line);background:#0c0e12;
+                    color:var(--text);font:inherit">
+
+      <div class="label">Script</div>
+      <textarea id="ns_body" rows="10" placeholder="Poora Hindi narration yahan paste karo…"
+                style="width:100%;padding:12px;border-radius:8px;
+                       border:1px solid var(--line);background:#0c0e12;
+                       color:var(--text);font:14px/1.7 'Segoe UI',sans-serif;
+                       resize:vertical"></textarea>
+
+      <div class="row" style="margin-top:12px">
+        <button class="primary" id="ns_text">📝 Hindi text se banao</button>
+        <button id="ns_json">{ } JSON se banao</button>
+      </div>
+      <p class="hint" style="margin:10px 0 0">
+        <b>Hindi text</b> — narration ko apne aap beats me tod dega. Scene
+        descriptions khaali rahengi, wo Claude se bhar wana padega.<br>
+        <b>JSON</b> — Claude ka poora script (scenes + characters ke saath)
+        seedha paste kar do.
+      </p>
+      <div id="ns_status" class="hint" style="margin-top:8px"></div>
+    </details>
+  </div>`;
+}
+
+function wireNewScript(){
+  const status = $('#ns_status');
+  if(!status) return;
+
+  async function submit(kind){
+    const title = $('#ns_title').value.trim();
+    const content = $('#ns_body').value.trim();
+    if(!content){ status.textContent = 'Script paste karo pehle.'; return; }
+
+    status.textContent = 'Save ho raha hai…';
+    const res = await (await fetch('/api/new_script', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({kind, title, content})
+    })).json();
+
+    if(!res.ok){ status.textContent = '❌ ' + res.error; return; }
+    toast(`Script add ho gaya — ${res.beats} beats`);
+    showList();
+  }
+
+  $('#ns_text').onclick = () => submit('text');
+  $('#ns_json').onclick = () => submit('json');
+
+  // Reel -> transcript: fills the script box, then "Hindi text se banao" does the rest.
+  const reelStatus = $('#ns_reelstatus');
+  async function fetchTranscript(body){
+    reelStatus.textContent = '⏳ Audio nikal ke transcript ban raha hai… (5-20 sec)';
+    $('#ns_reelbtn').disabled = true;
+    try{
+      const res = await (await fetch('/api/reel_transcript', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({...body, language: $('#ns_lang').value})
+      })).json();
+      if(!res.ok){ reelStatus.textContent = '❌ ' + res.error; return; }
+      $('#ns_body').value = res.text;
+      if(!$('#ns_title').value.trim() && res.caption)
+        $('#ns_title').value = res.caption.split('\n')[0].replace(/#\S+/g,'').trim().slice(0, 60);
+      reelStatus.textContent = `✅ ${res.text.split(/\s+/).length} words · ${Math.round(res.duration)}s audio — `
+        + 'neeche text check/edit karo, title daalo, phir "Hindi text se banao".';
+      toast('Transcript aa gaya');
+    }catch(e){ reelStatus.textContent = '❌ Server se baat nahi ho payi.'; }
+    finally{ $('#ns_reelbtn').disabled = false; }
+  }
+  $('#ns_reelbtn').onclick = () => {
+    const url = $('#ns_reel').value.trim();
+    if(!url){ reelStatus.textContent = 'Pehle Reel ka link paste karo.'; return; }
+    fetchTranscript({url});
+  };
+  $('#ns_reelfile').onchange = e => {
+    const f = e.target.files[0]; if(!f) return;
+    const r = new FileReader();
+    r.onload = () => fetchTranscript({data: r.result, filename: f.name});
+    r.readAsDataURL(f);
+  };
+}
+
+// ---------- list view ----------
+async function showList(){
+  clearInterval(pollTimer);
+  current = null;
+  $('#backbtn').style.display = 'none';
+  $('#hdrsub').textContent = 'script chuniye';
+  const {scripts} = await (await fetch('/api/scripts')).json();
+  if(!scripts.length){
+    view.innerHTML = newScriptHtml() + `<div class="card">
+      <h2 style="margin-top:0">Koi script nahi mili</h2>
+      <p class="hint">Upar se naya script add karo, ya Claude se bolo — wo
+      <code>queue/</code> folder me JSON daal dega. Phir ↻ refresh dabao.</p></div>`;
+    wireNewScript();
+    return;
+  }
+  view.innerHTML = newScriptHtml() + `<div class="card"><h2 style="margin:0 0 14px">Scripts</h2>
+    <div class="scriptlist">${scripts.map(s=>{
+      const pct = s.total_images ? Math.round(100*s.done_images/s.total_images) : 0;
+      const status = s.rendered ? '✅ video ready'
+                   : s.done_images === s.total_images ? '🎬 render karna baaki'
+                   : `🖼️ ${s.done_images}/${s.total_images} images`;
+      return `<div class="scriptitem" data-id="${s.video_id}">
+        <div style="flex:1">
+          <h3>${esc(s.title)}</h3>
+          <div class="meta">${esc(s.video_id)} · ${esc(s.niche||'')} · ${status}</div>
+        </div>
+        ${durBadge(s.est_seconds||0)}
+        <div class="bar"><i style="width:${pct}%"></i></div>
+      </div>`;}).join('')}</div></div>`;
+  view.querySelectorAll('.scriptitem').forEach(el =>
+    el.onclick = () => showScript(el.dataset.id));
+  wireNewScript();
+}
+
+const MODES = {
+  still: {
+    icon: '🖼️',
+    name: 'Image to Video',
+    tag: 'free · fast',
+    blurb: 'Har scene ki ek image banao (Gemini se). Video me un par slow zoom aur crossfade lagega.',
+    detail: 'Jaisa abhi tak karte aaye ho. Kuch kharcha nahi, ~10 min me poori video.',
+  },
+  motion: {
+    icon: '🎬',
+    name: 'Motion (Google Flow)',
+    tag: 'Flow credits lagenge',
+    blurb: 'Har scene ki ek video clip banao (Flow / Veo se). Characters sach me hilenge.',
+    detail: 'Pehle characters ki images banengi, phir unhe Flow me reference dekar har scene ki clip. Zyada premium lagta hai, par har clip credits kharchti hai.',
+  },
+};
+
+function modePickerHtml(d){
+  const cards = Object.entries(MODES).map(([key, m]) => `
+    <div class="modecard" data-mode="${key}">
+      <div style="font-size:30px">${m.icon}</div>
+      <h3 style="margin:8px 0 2px">${m.name}</h3>
+      <span class="chip">${m.tag}</span>
+      <p style="margin:12px 0 0;font-size:13.5px">${m.blurb}</p>
+      <p class="hint" style="margin:8px 0 0">${m.detail}</p>
+      <button class="primary" style="margin-top:14px;width:100%">Ye chuno</button>
+    </div>`).join('');
+
+  return `<div class="card">
+    <h2 style="margin:0 0 4px">${esc(d.title)}</h2>
+    <div class="hint">${d.beats.length} scenes · ${d.word_count} words · ~${Math.round(d.est_seconds)}s</div>
+    <div class="label" style="margin-top:18px">Ye video kaise banani hai?</div>
+    <div class="modegrid">${cards}</div>
+    <p class="hint" style="margin:14px 0 0">Baad me badal bhi sakte ho — jo images/clips ban chuki hongi wo bachi rahengi.</p>
+  </div>`;
+}
+
+function modeBarHtml(d){
+  const m = MODES[d.mode];
+  return `<div class="row" style="margin-bottom:14px">
+    <span class="pill" style="color:var(--accent);border-color:var(--accent)">${m.icon} ${m.name}</span>
+    <button class="ghost" id="changemode" style="padding:4px 10px;font-size:12.5px">badlo</button>
+  </div>`;
+}
+
+async function chooseMode(mode){
+  await fetch('/api/set_mode', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({video_id: current.video_id, mode})
+  });
+  showScript(current.video_id);
+}
+
+// ---------- detail view ----------
+async function showScript(id){
+  const d = await (await fetch('/api/script?id='+encodeURIComponent(id))).json();
+  if(d.error){ toast(d.error); return; }
+  current = d;
+  $('#backbtn').style.display = '';
+  $('#hdrsub').textContent = d.title;
+
+  // Ask which production style this video uses before showing any steps,
+  // so only one flow's guidance is ever on screen.
+  if(!d.mode){
+    view.innerHTML = modePickerHtml(d);
+    view.querySelectorAll('.modecard').forEach(el =>
+      el.onclick = () => chooseMode(el.dataset.mode));
+    return;
+  }
+
+  const remaining = d.total_images - d.done_images;
+  const allDone = remaining === 0;
+
+  const charSteps = d.characters.map((c,i) => stepHtml({
+    n: i+1, kind:'character', key:c.key,
+    title:`Character: ${c.name}`,
+    sub: c.done ? 'ho gaya' : 'reference image banani hai',
+    done: c.done, prompt: c.prompt, path: c.path,
+    note:'Ye reference image baad me har scene me attach hogi — isliye saaf front-facing honi chahiye.'
+  })).join('');
+
+  const isMotion = d.mode === 'motion';
+  const beatSteps = d.beats.map((b,i) => {
+    const done = isMotion ? b.motion : b.done;
+    return stepHtml({
+      n: d.characters.length + i + 1,
+      kind: isMotion ? 'motion' : 'scene',
+      key: b.key,
+      title:`Scene ${b.index+1}`,
+      sub: done ? 'ho gaya' : (b.characters.length ? b.characters.join(', ') : 'koi character nahi'),
+      done, prompt: isMotion ? b.flow_prompt : b.prompt, path: b.path,
+      narration: b.text,
+      accept: isMotion ? 'video' : 'image',
+      refs: b.character_ids.map(cid => ({id:cid, name:(d.characters.find(c=>c.key===cid)||{}).name}))
+    });
+  }).join('');
+
+  view.innerHTML = `
+  <div class="card">
+    ${modeBarHtml(d)}
+    <div class="row">
+      <div>
+        <h2 style="margin:0">${esc(d.title)}</h2>
+        <div class="hint">${esc(d.video_id)} · ${d.beats.length} beats · ${d.total_images} images · ${d.word_count} words</div>
+      </div>
+      <div class="spacer"></div>
+      ${durBadge(d.est_seconds||0)}
+      <div class="bar" style="width:180px"><i style="width:${Math.round(100*d.done_images/d.total_images)}%"></i></div>
+      <span class="pill">${d.done_images}/${d.total_images}</span>
+    </div>
+    ${d.est_seconds < 45 ? `<div class="warnbox" style="margin-top:14px">
+      <b>Length:</b> ye script ~${Math.round(d.est_seconds)}s ki banegi.
+      YouTube Shorts / Reels ke liye <b>45-60s</b> best hota hai —
+      uske liye ~${Math.round(45*2.55)}-${Math.round(60*2.55)} words chahiye
+      (abhi ${d.word_count} hain). Claude se bolo script lamba kar de.
+    </div>` : ''}
+    ${allDone ? '' : `<div class="warnbox" style="margin-top:14px">
+      <b>Next step:</b> ${remaining} image${remaining>1?'s':''} banani baaki hain.
+      Neeche pehla khula hua step dekho → prompt copy karo →
+      <a href="https://gemini.google.com" target="_blank">gemini.google.com</a> pe paste karke image banao →
+      image ko wapas yahan drop/paste kar do.</div>`}
+  </div>
+
+  <div class="card">
+    <details>
+      <summary style="cursor:pointer;font-weight:650;font-size:15px">
+        📄 Poora script padho
+        <span class="hint" style="font-weight:400"> — ${d.beats.length} beats · ${d.word_count} words</span>
+      </summary>
+      <div style="margin-top:14px">
+        ${d.beats.map(b => `
+          <div class="scriptrow">
+            <div class="n">${b.index + 1}</div>
+            <div>
+              <div class="nar">${esc(b.text)}</div>
+              <div class="sc">🎨 ${esc(b.scene)}${b.characters.length ? ' — <b>' + esc(b.characters.join(', ')) + '</b>' : ''}</div>
+            </div>
+          </div>`).join('')}
+      </div>
+      <div class="row" style="margin-top:14px">
+        <button id="copyscript">📋 Poora narration copy (ElevenLabs ke liye)</button>
+      </div>
+    </details>
+  </div>
+
+  <div class="card">
+    <h3 style="margin:0 0 4px">1️⃣ Character references</h3>
+    <p class="hint" style="margin:0 0 14px">Ye sabse pehle banao (Gemini se) — ${isMotion
+      ? 'inhi ko Flow me reference dekar har scene ki clip banegi.'
+      : 'inhi se poore video me chehra/kapde consistent rahenge.'}</p>
+    ${charSteps || '<p class="hint">Is script me koi character nahi.</p>'}
+  </div>
+
+  <div class="card">
+    <h3 style="margin:0 0 4px">2️⃣ Scenes</h3>
+    <p class="hint" style="margin:0 0 14px">${isMotion
+      ? 'Har scene ka prompt <a href="https://labs.google/flow" target="_blank">Flow</a> me paste karo, aur us scene ke characters ki image bhi reference me daalo. Clip download karke yahan drop kar do.'
+      : 'Har scene ka prompt paste karo, aur <b>us scene ke characters ki reference image bhi Gemini me attach karo</b>.'}</p>
+    ${beatSteps}
+  </div>
+
+  <div class="card">
+    <h3 style="margin:0 0 4px">3️⃣ Video render</h3>
+    <p class="hint" style="margin:0 0 14px">Captions, zoom, music, metadata — sab automatic.</p>
+
+    <div class="label">Awaaz</div>
+    ${d.voiceover
+      ? `<div class="okbox" style="margin-bottom:6px">
+           🎙️ <b>Aapki apni awaaz use hogi</b> — ${esc(d.voiceover.name)} (${d.voiceover.seconds}s)
+         </div>`
+      : `<div class="warnbox" style="margin-bottom:6px">
+           🤖 <b>System ki awaaz (robot jaisi) use hogi</b><br>
+           Apni awaaz chahiye to ElevenLabs se MP3 banakar
+           <code>voiceover\${esc(d.video_id)}.mp3</code> naam se save karo,
+           phir ↻ refresh dabao.
+         </div>`}
+    <p class="hint" style="margin:0 0 14px">
+      ${d.outro ? '🎬 Outro clip bhi end me lagegi (assets/outro.mp4)' : 'Outro nahi hai — assets/outro.mp4 daaloge to har video ke end me lag jayegi'}
+    </p>
+    ${allDone
+      ? `<div class="okbox" style="margin-bottom:14px">Saari images ready hain. Ab render kar sakte ho.</div>`
+      : `<div class="warnbox" style="margin-bottom:14px">Pehle upar ki ${remaining} image${remaining>1?'s':''} complete karo.</div>`}
+    <div class="row">
+      <button class="primary" id="renderbtn" ${allDone?'':'disabled'}>▶ Render video</button>
+      ${d.rendered ? `<span class="hint">pichhli video: ${esc(d.output_path)}</span>` : ''}
+    </div>
+    <div id="renderout" style="margin-top:14px">${d.rendered ? videoHtml(d) : ''}</div>
+  </div>
+
+  ${publishHtml(d)}`;
+
+  wireSteps();
+  wirePublish(d);
+  const cs = $('#copyscript');
+  if(cs) cs.onclick = async () => {
+    await navigator.clipboard.writeText(d.beats.map(b => b.text.trim()).join(' '));
+    toast('Narration copy ho gaya');
+  };
+  const cm = $('#changemode');
+  if(cm) cm.onclick = async () => {
+    await fetch('/api/set_mode', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({video_id: current.video_id, mode: 'reset'})
+    });
+    showScript(current.video_id);
+  };
+  $('#renderbtn').onclick = startRender;
+  // open the first unfinished step so the next action is always visible
+  const firstOpen = view.querySelector('.step:not(.done)');
+  if(firstOpen) firstOpen.classList.add('open');
+}
+
+function publishHtml(d){
+  const yt = [d.yt_title, '', d.yt_description].join('\n').trim();
+  return `<div class="card">
+    <h3 style="margin:0 0 4px">4️⃣ Upload karo</h3>
+    <p class="hint" style="margin:0 0 14px">Copy karke seedha paste kar do — file kholne ki zaroorat nahi.</p>
+
+    <div class="row" style="margin-bottom:8px">
+      <b style="font-size:13.5px">▶️ YouTube</b>
+    </div>
+    <div class="label">Title</div>
+    <pre class="prompt" id="yttitle" style="max-height:none">${esc(d.yt_title || d.title)}</pre>
+    <div class="label">Description</div>
+    <pre class="prompt" id="ytdesc">${esc(d.yt_description || '')}</pre>
+    <div class="row" style="margin-top:10px">
+      <button id="copyyt_t">📋 Title copy</button>
+      <button id="copyyt_d">📋 Description copy</button>
+    </div>
+
+    <div style="margin-top:22px;padding-top:18px;border-top:1px solid var(--line)">
+      <div class="row" style="margin-bottom:8px">
+        <b style="font-size:13.5px">📸 Instagram</b>
+        ${d.ig_caption ? '' : '<span class="chip">abhi nahi hai</span>'}
+      </div>
+      ${d.ig_caption
+        ? `<div class="label">Caption</div>
+           <pre class="prompt" id="igcap">${esc(d.ig_caption)}</pre>
+           <div class="row" style="margin-top:10px">
+             <button class="primary" id="copyig">📋 Instagram caption copy</button>
+           </div>
+           <p class="hint" style="margin:10px 0 0">
+             Pehli line hi feed me dikhti hai — baaki "…more" ke peeche jaata hai.
+             Grid me cover center se crop hota hai, to neeche wale captions nahi dikhenge.
+           </p>`
+        : `<p class="hint" style="margin:0">Is script me Instagram caption nahi hai.
+             Claude se bolo — wo script JSON me <code>ig_caption</code> jod dega.</p>`}
+    </div>
+  </div>`;
+}
+
+function wirePublish(d){
+  const copy = (id, text, msg) => {
+    const el = $(id);
+    if(el) el.onclick = async () => {
+      await navigator.clipboard.writeText(text);
+      toast(msg);
+    };
+  };
+  copy('#copyyt_t', d.yt_title || d.title, 'Title copy ho gaya');
+  copy('#copyyt_d', d.yt_description || '', 'Description copy ho gayi');
+  copy('#copyig', d.ig_caption || '', 'Instagram caption copy ho gaya');
+}
+
+function stepHtml(o){
+  const refHint = o.refs && o.refs.length
+    ? `<div class="label">Gemini me ye reference image(s) attach karo</div>
+       <div class="row">${o.refs.map(r=>`
+         <div class="thumb" style="align-items:center;gap:8px">
+           <img src="/api/image?id=${current.video_id}&kind=character&key=${r.id}" style="width:54px" onerror="this.style.display='none'">
+           <span class="hint">${esc(r.name||r.id)}</span>
+         </div>`).join('')}</div>`
+    : '';
+  return `<div class="step ${o.done?'done':''}" data-kind="${o.kind}" data-key="${o.key}" data-accept="${o.accept||'image'}">
+    <div class="stephead">
+      <div class="num">${o.done?'✓':o.n}</div>
+      <div style="flex:1">
+        <div class="t">${esc(o.title)}</div>
+        <div class="s">${esc(o.sub)}</div>
+      </div>
+      <div class="hint">▾</div>
+    </div>
+    <div class="stepbody">
+      ${o.narration ? `<div class="label">Narration (jo awaaz bolegi)</div>
+        <div style="background:#0c0e12;border:1px solid var(--line);border-radius:8px;padding:10px 12px">${esc(o.narration)}</div>`:''}
+      ${o.note ? `<p class="hint" style="margin:12px 0 0">${esc(o.note)}</p>`:''}
+      ${refHint}
+      <div class="label">Prompt — copy karke Gemini me paste karo</div>
+      <pre class="prompt">${esc(o.prompt)}</pre>
+      <div class="row" style="margin-top:10px">
+        <button class="copy">📋 Prompt copy</button>
+        ${o.accept === 'video'
+          ? '<a href="https://labs.google/flow" target="_blank"><button class="ghost">↗ Flow kholo</button></a>'
+          : '<a href="https://gemini.google.com" target="_blank"><button class="ghost">↗ Gemini kholo</button></a>'}
+      </div>
+      <div class="label">${o.accept === 'video' ? 'Clip yahan wapas daalo' : 'Image yahan wapas daalo'}</div>
+      <div class="imgslot"></div>
+      ${o.motionPrompt ? `
+        <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--line)">
+          <div class="row">
+            <b style="font-size:13px">✨ Motion clip</b>
+            <span class="chip">optional</span>
+            <span class="chip">Flow / Veo</span>
+            ${o.motionDone ? '<span class="chip" style="color:var(--ok)">lag chuki hai</span>' : ''}
+          </div>
+          <p class="hint" style="margin:8px 0 0">
+            Pehle upar wali image banao. Phir <a href="https://labs.google/flow" target="_blank">Flow</a>
+            me us image ko <b>first frame</b> ki tarah daal kar animate karo, clip download karke
+            yahan drop kar do. Render me ye clip image ki jagah use hogi (zoom ki jagah asli motion).
+            <br>Credits bachane ke liye: sirf hook aur twist wale beats pe motion lagao.
+          </p>
+          <div class="label">Motion prompt (Flow me paste karo)</div>
+          <pre class="prompt motionprompt">${esc(o.motionPrompt)}</pre>
+          <div class="row" style="margin-top:10px">
+            <button class="copymotion">📋 Motion prompt copy</button>
+            <a href="https://labs.google/flow" target="_blank"><button class="ghost">↗ Flow kholo</button></a>
+          </div>
+          <div class="label">Clip yahan daalo</div>
+          <div class="motionslot"></div>
+        </div>` : ''}
+    </div>
+  </div>`;
+}
+
+function motionSlotHtml(key, done){
+  if(done){
+    return `<div class="thumb">
+      <video src="/api/motion?id=${current.video_id}&key=${key}&t=${Date.now()}" controls muted style="width:150px"></video>
+      <div>
+        <div class="okbox" style="margin-bottom:10px">✅ Motion clip lag gayi</div>
+        <button class="dropmotion ghost">🗑 Hatao (wapas still use hogi)</button>
+      </div></div>`;
+  }
+  return `<div class="drop mdrop">
+    <div style="font-size:20px">🎞️</div>
+    <div><b>Flow ki clip yahan drag karo</b> (mp4)</div>
+    <div class="hint" style="margin-top:4px">Na daalo to is beat pe Ken Burns zoom chalega</div>
+  </div>`;
+}
+
+function slotHtml(kind, key, done){
+  const isVideo = kind === 'motion';
+  if(done){
+    const preview = isVideo
+      ? `<video src="/api/motion?id=${current.video_id}&key=${key}&t=${Date.now()}" controls muted style="width:150px"></video>`
+      : `<img src="/api/image?id=${current.video_id}&kind=${kind}&key=${key}&t=${Date.now()}">`;
+    return `<div class="thumb">${preview}
+      <div>
+        <div class="okbox" style="margin-bottom:10px">✅ Save ho ${isVideo ? 'gayi' : 'gayi'}</div>
+        <button class="replace ghost">↻ Badlo</button>
+      </div></div>`;
+  }
+  return `<div class="drop">
+    <div style="font-size:22px">${isVideo ? '🎞️' : '⬇️'}</div>
+    <div><b>${isVideo ? 'Flow ki clip (mp4)' : 'Image'} yahan drag karo</b>, ya click karke choose karo</div>
+    <div class="hint" style="margin-top:4px">${isVideo
+      ? 'Veo ki 8 sec clip apne aap trim ho jayegi'
+      : 'Ctrl+V se paste bhi kar sakte ho (is step pe click karke)'}</div>
+  </div>`;
+}
+
+function wireSteps(){
+  view.querySelectorAll('.step').forEach(step => {
+    const kind = step.dataset.kind, key = step.dataset.key;
+    const slot = step.querySelector('.imgslot');
+    slot.innerHTML = slotHtml(kind, key, step.classList.contains('done'));
+
+    step.querySelector('.stephead').onclick = () => step.classList.toggle('open');
+    step.querySelector('.copy').onclick = async e => {
+      e.stopPropagation();
+      await navigator.clipboard.writeText(step.querySelector('.prompt').textContent);
+      toast('Prompt copy ho gaya');
+    };
+    bindSlot(step, slot, kind, key);
+
+    const mslot = step.querySelector('.motionslot');
+    if(mslot){
+      mslot.innerHTML = motionSlotHtml(key, step.dataset.motion === '1');
+      step.querySelector('.copymotion').onclick = async e => {
+        e.stopPropagation();
+        await navigator.clipboard.writeText(step.querySelector('.motionprompt').textContent);
+        toast('Motion prompt copy ho gaya');
+      };
+      bindMotionSlot(step, mslot, key);
+    }
+  });
+}
+
+function bindSlot(step, slot, kind, key){
+  const drop = slot.querySelector('.drop');
+  const replace = slot.querySelector('.replace');
+
+  if(replace) replace.onclick = () => {
+    slot.innerHTML = slotHtml(kind, key, false);
+    bindSlot(step, slot, kind, key);
+  };
+
+  if(drop){
+    const pick = () => {
+      const inp = document.createElement('input');
+      const isVideo = kind === 'motion';
+      inp.type = 'file'; inp.accept = isVideo ? 'video/*' : 'image/*';
+      inp.onchange = () => inp.files[0] && upload(inp.files[0], kind, key, step, slot);
+      inp.click();
+    };
+    drop.onclick = pick;
+    drop.ondragover = e => { e.preventDefault(); drop.classList.add('over'); };
+    drop.ondragleave = () => drop.classList.remove('over');
+    drop.ondrop = e => {
+      e.preventDefault(); drop.classList.remove('over');
+      const f = e.dataTransfer.files[0];
+      if(f) upload(f, kind, key, step, slot);
+    };
+    // paste support: whichever step is open receives the pasted image
+    step.onpaste = e => {
+      const item = [...e.clipboardData.items].find(i => i.type.startsWith('image/'));
+      if(item) upload(item.getAsFile(), kind, key, step, slot);
+    };
+    step.tabIndex = 0;
+  }
+}
+
+function bindMotionSlot(step, slot, key){
+  const drop = slot.querySelector('.mdrop');
+  const remove = slot.querySelector('.dropmotion');
+
+  if(remove) remove.onclick = async () => {
+    await fetch('/api/delete_image', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({video_id: current.video_id, kind:'motion', key})
+    });
+    toast('Motion clip hata di');
+    showScript(current.video_id);
+  };
+
+  if(drop){
+    const pick = () => {
+      const inp = document.createElement('input');
+      inp.type = 'file'; inp.accept = 'video/*';
+      inp.onchange = () => inp.files[0] && upload(inp.files[0], 'motion', key, step, slot);
+      inp.click();
+    };
+    drop.onclick = pick;
+    drop.ondragover = e => { e.preventDefault(); drop.classList.add('over'); };
+    drop.ondragleave = () => drop.classList.remove('over');
+    drop.ondrop = e => {
+      e.preventDefault(); drop.classList.remove('over');
+      const f = e.dataTransfer.files[0];
+      if(f) upload(f, 'motion', key, step, slot);
+    };
+  }
+}
+
+async function upload(file, kind, key, step, slot){
+  slot.innerHTML = '<p class="hint">Save ho rahi hai…</p>';
+  const data = await new Promise(res => {
+    const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(file);
+  });
+  const res = await (await fetch('/api/upload', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({video_id: current.video_id, kind, key, data})
+  })).json();
+
+  if(!res.ok){ slot.innerHTML = `<div class="warnbox">Save fail: ${esc(res.error||'')}</div>`; return; }
+  toast('Image save ho gayi ✓');
+  showScript(current.video_id);   // refresh so progress + next step update
+}
+
+// ---------- render ----------
+function videoHtml(d){
+  return `<div class="thumb">
+    <video src="/api/video?id=${d.video_id}&t=${Date.now()}" controls></video>
+    <div>
+      <div class="okbox" style="margin-bottom:10px">✅ Video ready</div>
+      <div class="label">File</div>
+      <div class="hint" style="word-break:break-all">${esc(d.output_path)}</div>
+      ${d.metadata ? `<div class="label">YouTube metadata</div>
+        <pre class="log" style="max-height:160px">${esc(d.metadata)}</pre>`:''}
+      <p class="hint" style="margin-top:10px">Video dekho, theek lage to YouTube pe upload kar do.</p>
+    </div></div>`;
+}
+
+// Maps the pipeline's stdout markers onto a percentage, so the bar
+// reflects real work done rather than a timer guess.
+function renderProgress(log){
+  let pct = 2, label = 'shuru ho raha hai…';
+  for(const line of log){
+    if(line.includes('[1/6]')){ pct = 5;  label = 'Awaaz (voiceover) ban rahi hai'; }
+    else if(line.includes('[2/6]')){ pct = 10; label = 'Character references check ho rahe hain'; }
+    else if(line.includes('[3/6]')){ pct = 14; label = 'Scenes check ho rahe hain'; }
+    else if(line.includes('[4/6]')){ pct = 18; label = 'Captions ban rahe hain'; }
+    else if(line.includes('[5/6]')){ pct = 20; label = 'Video render shuru ho gaya'; }
+    else if(line.startsWith('CLIP ')){
+      const m = line.match(/CLIP (\d+)\/(\d+)/);
+      if(m){
+        const i = +m[1], n = +m[2];
+        pct = 20 + Math.round(45 * (i - 1) / n);
+        label = 'Scene ' + i + '/' + n + ' ka clip ban raha hai';
+      }
+    }
+    else if(line === 'XFADE'){ pct = 68; label = 'Scenes jod rahe hain (crossfade)'; }
+    else if(line === 'CAPTIONS'){ pct = 78; label = 'Captions video pe lag rahe hain'; }
+    else if(line === 'AUDIO'){ pct = 88; label = 'Awaaz aur music mix ho raha hai'; }
+    else if(line.includes('[6/6]')){ pct = 94; label = 'Title/description likha ja raha hai'; }
+    else if(line.startsWith('DONE')){ pct = 100; label = 'Ho gaya!'; }
+  }
+  return {pct, label};
+}
+
+async function startRender(){
+  const btn = $('#renderbtn');
+  btn.disabled = true; btn.textContent = '⏳ Render ho raha hai…';
+  $('#renderout').innerHTML =
+    '<div class="pstep"><b id="plabel">shuru ho raha hai…</b>' +
+    '<span class="el"><span id="ppct">0%</span> · <span id="pel">0:00</span></span></div>' +
+    '<div class="pbar"><i id="pfill" style="width:2%"></i></div>' +
+    '<details style="margin-top:10px">' +
+    '<summary class="hint" style="cursor:pointer">technical log dekho</summary>' +
+    '<pre class="log" id="logbox" style="margin-top:8px">…</pre></details>';
+
+  const started = Date.now();
+  await fetch('/api/render', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({video_id: current.video_id, script_path: current.script_path})
+  });
+
+  clearInterval(pollTimer);
+  pollTimer = setInterval(async () => {
+    const j = await (await fetch('/api/render_status?id='+encodeURIComponent(current.video_id))).json();
+    const p = renderProgress(j.log);
+
+    const el = Math.floor((Date.now() - started)/1000);
+    const mm = Math.floor(el/60), ss = String(el%60).padStart(2,'0');
+    if($('#pfill'))  $('#pfill').style.width = p.pct + '%';
+    if($('#ppct'))   $('#ppct').textContent = p.pct + '%';
+    if($('#plabel')) $('#plabel').textContent = p.label;
+    if($('#pel'))    $('#pel').textContent = mm + ':' + ss;
+
+    const box = $('#logbox');
+    if(box){ box.textContent = j.log.join('\n') || 'chal raha hai…'; box.scrollTop = box.scrollHeight; }
+
+    if(!j.running && j.returncode !== null){
+      clearInterval(pollTimer);
+      btn.disabled = false; btn.textContent = '▶ Render video';
+      if(j.returncode === 0){ toast('Video ban gayi 🎉'); showScript(current.video_id); }
+      else toast('Render fail hua — log dekho');
+    }
+  }, 700);
+}
+
+$('#backbtn').onclick = showList;
+$('#refresh').onclick = () => current ? showScript(current.video_id) : showList();
+showList();
+</script>
+</body>
+</html>

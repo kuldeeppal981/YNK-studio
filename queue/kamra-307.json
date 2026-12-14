@@ -1,0 +1,469 @@
+{
+  "video_id": "kamra-307",
+  "title": "Kamra Number 307",
+  "niche": "horror",
+  "aspect": "9:16",
+  "style": "Dark cinematic 2D illustration, hand-drawn graphic-novel aesthetic with clean confident linework, deep navy blue and desaturated grey base with black shadows and one dark red accent where it matters, lit by flickering tube lights, dim tungsten bulbs and cold blue moonlight through rain, heavy atmosphere, thin haze in the air, subtle film grain, restrained and unsettling rather than gory. Vertical 9:16 composition with real depth - clear foreground, middle ground and background - subject centred with clear headroom for captions at the bottom third. No text, no numbers, no letters, no watermark, no logos anywhere in the image.",
+  "characters": [
+    {
+      "id": "aarav",
+      "name": "Aarav",
+      "description": "An Indian man of about twenty five, slim build, messy black hair falling over his forehead, tired dark eyes with shadows under them, medium brown skin, a charcoal grey hoodie worn open over a dark t-shirt, dark trousers, worn trainers"
+    },
+    {
+      "id": "budha",
+      "name": "Receptionist",
+      "description": "An elderly Indian man of about sixty eight, very thin face with sunken cheeks and hollow eyes that rarely blink, thin grey hair combed flat, deeply wrinkled skin, a shapeless old brown sweater over a faded shirt, utterly expressionless"
+    },
+    {
+      "id": "double",
+      "name": "Mirror Double",
+      "description": "Visually identical to Aarav in every detail - same messy black hair, same tired eyes, same charcoal grey hoodie and dark trousers - but his face carries a small still smile that never reaches his eyes, and he holds himself a fraction too upright"
+    }
+  ],
+  "beats": [
+    {
+      "text": "रात के दो बजे। हाईवे पर तेज़ बारिश, और दूर तक सिर्फ़ एक होटल की रोशनी।",
+      "scene": "A long empty highway at night receding away from the camera, heavy rain slanting through the dark, and far ahead a single weak hotel sign glowing through the fog",
+      "characters": [],
+      "camera": "push",
+      "palette": "deep navy and black, one sickly yellow sign in the distance"
+    },
+    {
+      "text": "आरव की गाड़ी वहीं रुकी। उसे बस एक रात काटनी थी।",
+      "scene": "A small car pulled up on the wet gravel outside the hotel porch, headlights still on cutting through the rain, a young man stepping out with a bag over his shoulder",
+      "characters": [
+        "aarav"
+      ],
+      "camera": "pan_r",
+      "palette": "cold blue rain with warm headlight beams cutting across it"
+    },
+    {
+      "text": "रिसेप्शन पर एक बूढ़ा आदमी बैठा था। वो पलकें झपकाए बिना उसे देखता रहा।",
+      "scene": "A dusty hotel reception in a tall frame, a flickering tube light overhead, an elderly man sitting motionless behind the desk looking directly ahead, brass keys hanging on a board behind him",
+      "characters": [
+        "budha"
+      ],
+      "camera": "push",
+      "palette": "sickly green-grey tube light, deep shadow in the corners"
+    },
+    {
+      "text": "उसने रजिस्टर खोला, और बिना कुछ पूछे एक चाबी आगे बढ़ा दी। कमरा नंबर तीन सौ सात।",
+      "scene": "Close on the desk from the side, an old register being opened by thin wrinkled hands and a brass key sliding across the worn wood toward a younger hand",
+      "characters": [
+        "budha",
+        "aarav"
+      ],
+      "camera": "pan_l",
+      "palette": "dim tungsten pool of light on the desk, everything beyond it dark"
+    },
+    {
+      "text": "फिर धीरे से बोला—रात दो बजे के बाद आईने में मत देखना।",
+      "scene": "A slow close view of the old man's face lit from below by the desk lamp, his eyes fixed and unblinking, his mouth barely moving as he speaks",
+      "characters": [
+        "budha"
+      ],
+      "camera": "push",
+      "palette": "harsh underlight on his face, black shadow filling the rest of the frame"
+    },
+    {
+      "text": "आरव हँस दिया। बूढ़े के चेहरे पर कोई भाव नहीं आया।",
+      "scene": "A tall two shot of the reception, the young man half smiling and shaking his head as he picks up the key, the old man behind him completely still and watching",
+      "characters": [
+        "aarav",
+        "budha"
+      ],
+      "camera": "pull",
+      "palette": "flickering green-grey light, the two figures far apart in the frame"
+    },
+    {
+      "text": "कमरा तीन सौ सात। दीवारों से वॉलपेपर उखड़ा हुआ, और छत का पंखा टेढ़ा घूम रहा था।",
+      "scene": "A tall view of an old hotel room looking across it, peeling wallpaper, a rusted ceiling fan turning unevenly, a single bed, rain running down a window",
+      "characters": [],
+      "camera": "pan_r",
+      "palette": "dim tungsten bulb, deep navy shadow, damp and colourless"
+    },
+    {
+      "text": "और कमरे की एक पूरी दीवार पर एक बड़ा पुराना आईना लगा था।",
+      "scene": "The same room continuing the pan to settle on a tall antique mirror covering most of one wall, its frame dark and ornate, the room reflected dimly in it",
+      "characters": [],
+      "camera": "pan_r",
+      "palette": "dim tungsten, the mirror slightly darker than the room it reflects"
+    },
+    {
+      "text": "आरव ने बैग फेंका, घड़ी देखी। दो बजकर सत्रह मिनट।",
+      "scene": "A bag dropped on the bed in the foreground and beyond it an old wall clock reading seventeen minutes past two, the hands caught mid frame",
+      "characters": [],
+      "camera": "push",
+      "palette": "dim tungsten with cold blue window light from the left"
+    },
+    {
+      "text": "तभी बाथरूम से पानी टपकने की आवाज़ आई। वो उठकर अंदर गया।",
+      "scene": "A narrow bathroom doorway seen from the dark bedroom, a thin band of pale light spilling out of it across the floor, the rest of the room black",
+      "characters": [],
+      "camera": "push",
+      "palette": "cold pale bathroom light against warm dark bedroom"
+    },
+    {
+      "text": "नल बंद था। फिर भी एक-एक बूँद गिर रही थी।",
+      "scene": "Close on an old brass tap, firmly closed, with a single drop of water hanging from its mouth and the stained basin below it",
+      "characters": [],
+      "camera": "push",
+      "palette": "cold fluorescent white, rust and stain, almost no colour"
+    },
+    {
+      "text": "और भाप से ढके आईने पर, जैसे किसी उँगली से, तीन शब्द लिखे जा रहे थे।",
+      "scene": "A fogged bathroom mirror seen straight on in a tall frame, invisible finger strokes appearing across the condensation as if being written in real time",
+      "characters": [],
+      "camera": "push",
+      "palette": "cold white light on fog, the clear strokes darker than the glass"
+    },
+    {
+      "text": "पीछे मत देखना।",
+      "scene": "Tight close on the fogged mirror where the writing has just finished, the clear wet strokes catching the light, nothing visible behind them",
+      "characters": [],
+      "camera": "push",
+      "palette": "cold white on grey fog, one faint dark red tinge at the edge"
+    },
+    {
+      "text": "आरव पीछे मुड़ा। वहाँ कोई नहीं था। सिर्फ़ खुला हुआ दरवाज़ा।",
+      "scene": "The empty bathroom doorway shown in a wide static frame with the dark bedroom beyond it, absolutely nothing in the opening, held and still",
+      "characters": [],
+      "camera": "push",
+      "palette": "black doorway, cold light at its edges, nothing to see"
+    },
+    {
+      "text": "वो वापस बिस्तर पर आया। और तभी उसका फ़ोन वाइब्रेट हुआ।",
+      "scene": "The young man sitting on the edge of the bed in a tall frame with the mirror standing behind him, his lit phone screen the only bright thing",
+      "characters": [
+        "aarav"
+      ],
+      "camera": "pull",
+      "palette": "dark room, one harsh cold phone glow on his face"
+    },
+    {
+      "text": "अनजान नंबर से एक मैसेज था। आईने में देखो।",
+      "scene": "Close on the phone held in both hands, the screen bright and the rest of the frame swallowed in darkness, his thumbs motionless",
+      "characters": [],
+      "camera": "push",
+      "palette": "cold blue screen light, pure black around it"
+    },
+    {
+      "text": "उसने लिखा—कौन हो तुम? जवाब तुरंत आया।",
+      "scene": "The same phone close up, the screen showing a reply arriving, the glow flickering slightly across the fingers holding it",
+      "characters": [],
+      "camera": "push",
+      "palette": "cold blue screen light, black surround"
+    },
+    {
+      "text": "मैं वही हूँ, जो तुम्हारे पीछे खड़ा है।",
+      "scene": "A tall frame of the young man frozen with the phone in his hands, and behind him the tall mirror rising behind him, dark and waiting",
+      "characters": [
+        "aarav"
+      ],
+      "camera": "pull",
+      "palette": "deep navy dark, one cold glow on him, the mirror blacker still"
+    },
+    {
+      "text": "आरव ने धीरे-धीरे गर्दन घुमाई। आईने में उसका अपना चेहरा था।",
+      "scene": "The young man turning his head slowly toward the mirror, seen from behind over his shoulder so both he and his reflection are in frame",
+      "characters": [
+        "aarav"
+      ],
+      "camera": "push",
+      "palette": "dim tungsten and cold blue, the reflection a shade duller than him"
+    },
+    {
+      "text": "लेकिन वो डरा हुआ था, और आईने वाला चेहरा मुस्कुरा रहा था।",
+      "scene": "A split composition, the real frightened face above and the reflection below wearing a small still smile, the two faces otherwise identical",
+      "characters": [
+        "aarav",
+        "double"
+      ],
+      "camera": "push",
+      "palette": "identical lighting on both faces, the smile the only difference"
+    },
+    {
+      "text": "और फिर उसके होंठ हिले, बिना किसी आवाज़ के—आख़िर तुम वापस आ ही गए।",
+      "scene": "Tight close on the reflection alone inside the mirror frame, its lips caught mid word, its eyes fixed forward, the glass edge visible",
+      "characters": [
+        "double"
+      ],
+      "camera": "push",
+      "palette": "cold mirror light, a faint dark red bloom deep in the glass"
+    },
+    {
+      "text": "आरव भागकर नीचे रिसेप्शन पहुँचा। बूढ़ा वहीं बैठा था, वैसे ही।",
+      "scene": "A tall reception frame, the young man bursting into it dripping and breathless, the old man unmoved behind the desk",
+      "characters": [
+        "aarav",
+        "budha"
+      ],
+      "camera": "pan_l",
+      "palette": "flickering green-grey tube light, cold and unwelcoming"
+    },
+    {
+      "text": "बूढ़े ने बिना कुछ कहे एक पुरानी अख़बार की कतरन निकाली।",
+      "scene": "Thin wrinkled hands unfolding a yellowed newspaper clipping on the desk under the lamp, the paper worn soft at the creases",
+      "characters": [
+        "budha"
+      ],
+      "camera": "push",
+      "palette": "warm lamp on yellowed paper, everything else dark"
+    },
+    {
+      "text": "पाँच साल पुरानी ख़बर। इसी होटल के कमरा तीन सौ सात में एक रहस्यमय मौत।",
+      "scene": "Close on the clipping showing a grainy photograph of a hotel room and a dark headline block rendered as unreadable printed texture, not legible words",
+      "characters": [],
+      "camera": "push",
+      "palette": "sepia yellowed newsprint, grey halftone grain"
+    },
+    {
+      "text": "और उस ख़बर में लगी तस्वीर में—वही चेहरा था। वही कपड़े।",
+      "scene": "Tighter on the photograph in the clipping where the face is clearly the same young man in the same charcoal hoodie, printed in rough newspaper halftone",
+      "characters": [
+        "aarav"
+      ],
+      "camera": "push",
+      "palette": "sepia newsprint, the face unmistakable through the grain"
+    },
+    {
+      "text": "आरव फुसफुसाया—लेकिन मैं तो अभी यहाँ आया हूँ।",
+      "scene": "Close on the young man's face lit by the desk lamp, his eyes wide and wet, his mouth barely open, looking down at the paper",
+      "characters": [
+        "aarav"
+      ],
+      "camera": "push",
+      "palette": "warm lamp underlight on a terrified face, black behind"
+    },
+    {
+      "text": "बूढ़े ने उसकी तरफ़ देखा तक नहीं। बोला—हर साल तुम इसी रात यहाँ आते हो।",
+      "scene": "The old man in profile facing forward, not turning, his expression entirely flat, the young man blurred and shaking in the foreground",
+      "characters": [
+        "budha",
+        "aarav"
+      ],
+      "camera": "push",
+      "palette": "flat green-grey light, utterly without warmth"
+    },
+    {
+      "text": "उसी पल पूरे होटल की बत्तियाँ बुझ गईं।",
+      "scene": "The reception in near total darkness, only the faint blue of rain light at the windows, shapes barely readable in the black",
+      "characters": [],
+      "camera": "pull",
+      "palette": "almost pure black with cold blue window light only"
+    },
+    {
+      "text": "और अँधेरे में एक फुसफुसाहट आई—आरव, अब मेरी बारी है बाहर आने की।",
+      "scene": "Total darkness in a tall frame with only the vaguest suggestion of the mirror's ornate frame catching a thread of blue light",
+      "characters": [],
+      "camera": "push",
+      "palette": "black on black, one thin cold highlight"
+    },
+    {
+      "text": "आरव मुड़ा। उसका हमशक्ल अब आईने के बाहर, कमरे में खड़ा था।",
+      "scene": "A tall room frame where the identical double now stands on the carpet outside the mirror, and inside the glass behind him the real young man stands with his palms pressed to the surface",
+      "characters": [
+        "double",
+        "aarav"
+      ],
+      "camera": "pull",
+      "palette": "cold blue from the glass, the room itself lightless"
+    },
+    {
+      "text": "कौन अंदर गया और कौन बाहर रहा, ये फ़र्क अब मिट चुका था।",
+      "scene": "Tight on the mirror surface where one palm presses from inside the glass and one hand rests on the frame from outside, both hands identical",
+      "characters": [],
+      "camera": "push",
+      "palette": "cold glass blue, one faint dark red seam in the reflection"
+    },
+    {
+      "text": "अगली सुबह एक नया मेहमान आया। बूढ़े ने वही चाबी आगे बढ़ा दी।",
+      "scene": "The reception in thin grey morning light, a different traveller with a suitcase at the desk, the same brass key sliding toward him across the wood",
+      "characters": [
+        "budha"
+      ],
+      "camera": "pan_l",
+      "palette": "pale grey dawn, flat and ordinary, almost reassuring"
+    },
+    {
+      "text": "और वही बात दोहराई—रात दो बजे के बाद आईने में मत देखना।",
+      "scene": "The old man's face again lit from below, identical framing to the very first warning, the same flat unblinking expression",
+      "characters": [
+        "budha"
+      ],
+      "camera": "push",
+      "palette": "harsh underlight, black surround, exactly as before"
+    },
+    {
+      "text": "नया मेहमान आईने के सामने खड़ा था। और काँच के अंदर आरव चिल्ला रहा था।",
+      "scene": "A tall room frame with the new guest standing calmly before the mirror, and inside the glass the trapped young man hammering both fists against the surface, his mouth open",
+      "characters": [
+        "aarav"
+      ],
+      "camera": "push",
+      "palette": "warm ordinary daylight outside the glass, cold blue inside it"
+    },
+    {
+      "text": "भाग जाओ! वो मैं नहीं हूँ! लेकिन बाहर कोई आवाज़ नहीं पहुँची।",
+      "scene": "Tight on the trapped face pressed against the inside of the glass mid scream, and the guest's calm shoulder visible outside, completely unreacting",
+      "characters": [
+        "aarav"
+      ],
+      "camera": "push",
+      "palette": "cold blue behind the glass, flat daylight in front of it"
+    },
+    {
+      "text": "कैमरा अब काँच के उस पार जाता है। और वहाँ आरव अकेला नहीं है।",
+      "scene": "Moving through the mirror surface into a vast dark space beyond, the ripple of the glass passing the lens, darkness opening out ahead",
+      "characters": [],
+      "camera": "push",
+      "palette": "deep black with the faintest cold blue depth"
+    },
+    {
+      "text": "अँधेरे में दर्जनों लोग खड़े थे। थके हुए, पीले चेहरे। सब एक जैसे चुप।",
+      "scene": "A tall frame of dozens of pale exhausted figures standing motionless in deep darkness at different distances, all facing away, no floor or walls visible",
+      "characters": [],
+      "camera": "pull",
+      "palette": "pale faces floating in near black, cold and colourless"
+    },
+    {
+      "text": "सब धीरे-धीरे उसकी तरफ़ मुड़े, और एक साथ फुसफुसाए—अब तुम्हारी बारी है।",
+      "scene": "The same crowd now all turned toward the camera, their faces lifted together, and far behind them one more shadow shifting position in the dark",
+      "characters": [],
+      "camera": "push",
+      "palette": "pale faces against black, one dark red glow deep behind the crowd"
+    }
+  ],
+  "sfx": [
+    {
+      "beat": 1,
+      "effect": "gust",
+      "gain": 0.9
+    },
+    {
+      "beat": 3,
+      "effect": "roomtone",
+      "gain": 0.8
+    },
+    {
+      "beat": 5,
+      "effect": "subdrop",
+      "gain": 0.7,
+      "offset": -0.5
+    },
+    {
+      "beat": 7,
+      "effect": "roomtone",
+      "gain": 0.7
+    },
+    {
+      "beat": 10,
+      "effect": "steps",
+      "gain": 0.7
+    },
+    {
+      "beat": 11,
+      "effect": "ice",
+      "gain": 0.7
+    },
+    {
+      "beat": 12,
+      "effect": "riser",
+      "gain": 0.8,
+      "offset": -2.2
+    },
+    {
+      "beat": 13,
+      "effect": "sting",
+      "gain": 1.0
+    },
+    {
+      "beat": 14,
+      "effect": "breath",
+      "gain": 0.8
+    },
+    {
+      "beat": 15,
+      "effect": "notify",
+      "gain": 0.8
+    },
+    {
+      "beat": 18,
+      "effect": "subdrop",
+      "gain": 0.9
+    },
+    {
+      "beat": 20,
+      "effect": "sting",
+      "gain": 0.9
+    },
+    {
+      "beat": 21,
+      "effect": "whisper",
+      "gain": 0.9
+    },
+    {
+      "beat": 25,
+      "effect": "riser",
+      "gain": 0.8,
+      "offset": -2.2
+    },
+    {
+      "beat": 27,
+      "effect": "sting",
+      "gain": 1.0
+    },
+    {
+      "beat": 28,
+      "effect": "subdrop",
+      "gain": 1.0
+    },
+    {
+      "beat": 29,
+      "effect": "whisper",
+      "gain": 1.0
+    },
+    {
+      "beat": 30,
+      "effect": "glass",
+      "gain": 1.0
+    },
+    {
+      "beat": 31,
+      "effect": "heartslow",
+      "gain": 0.8
+    },
+    {
+      "beat": 35,
+      "effect": "glass",
+      "gain": 0.7
+    },
+    {
+      "beat": 36,
+      "effect": "subdrop",
+      "gain": 0.8,
+      "offset": -1.0
+    },
+    {
+      "beat": 37,
+      "effect": "breath",
+      "gain": 0.9
+    },
+    {
+      "beat": 38,
+      "effect": "sting",
+      "gain": 1.0
+    }
+  ],
+  "yt_title": "कमरा नंबर 307 - एक हॉरर कहानी | You Never Knew",
+  "yt_description": "Raat ke 2 baje, highway par tez barish. Aarav ko bas ek raat kaatni thi.\n\nReception par baithe budhe aadmi ne bina kuch poochhe ek chaabi aage badha di - kamra number 307. Aur dheere se kaha:\n\n\"Raat do baje ke baad aaine me mat dekhna.\"\n\nAarav hans diya.\n\nFir bathroom me band nal se paani tapakne laga. Bhaap se dhake aaine par teen shabd likhe gaye - PEECHHE MAT DEKHNA.\n\nFir ek anjaan number se message aaya. Aur jab Aarav ne aaine me dekha, uska apna chehra muskura raha tha.\n\nReception par budhe ne paanch saal purani akhbaar ki katran nikali - isi hotel ke kamra 307 me ek rahasyamay maut. Aur us tasveer me wahi chehra tha. Wahi kapde.\n\n\"Lekin main to abhi yahan aaya hoon!\"\n\n\"Har saal tum isi raat yahan aate ho.\"\n\nEk 2D illustrated Hindi horror kahani.\n\n#horror #hindihorror #horrorstory #darkstory #youneverknew #2danimation #scarystory",
+  "ig_caption": "\"Raat do baje ke baad aaine me mat dekhna.\"\n\nAarav hans diya.\n\nKamra number 307. Ukhda hua wallpaper. Tedha ghoomta pankha. Aur ek deewar par pura ek purana aaina.\n\n2:17 AM.\n\nBand nal se paani tapak raha tha. Aur bhaap se dhake aaine par, kisi ungli se, teen shabd likhe ja rahe the:\n\nPEECHHE MAT DEKHNA.\n\nFir ek message aaya — \"aaine me dekho.\"\n\nUsne likha — \"kaun ho tum?\"\n\n\"Main wahi hoon, jo tumhare peechhe khada hai.\"\n\nWo dara hua tha. Aaine wala chehra muskura raha tha.\n\nAur reception par rakhi 5 saal purani katran me — wahi chehra tha. Wahi kapde.\n\n\"Har saal tum isi raat yahan aate ho.\"\n.\n.\n.\n#horror #hindihorror #horrorstory #scarystory #youneverknew",
+  "hashtags": [
+    "#horror",
+    "#hindihorror",
+    "#horrorstory",
+    "#scarystory",
+    "#youneverknew"
+  ]
+}

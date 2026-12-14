@@ -1,0 +1,186 @@
+{
+  "video_id": "khula-darwaza",
+  "title": "Khula Darwaza - Pinjra Kahan Hai",
+  "niche": "facts",
+  "aspect": "9:16",
+  "style": "Warm cinematic 2D illustration, an old Indian room at the edge of a forest, aged wooden shutters and a dusty stone floor, thick afternoon sunlight falling in slanted shafts with dust turning slowly inside them, deep amber and faded sage green, soft shadow, gentle film grain, quiet and still. Painterly but with clean confident linework. Vertical 9:16 composition, subject centred with clear headroom for captions at the bottom third. No text, no numbers, no letters, no watermark, no logos anywhere in the image.",
+  "characters": [
+    {
+      "id": "chidiya",
+      "name": "Chidiya",
+      "description": "A small songbird the size of a sparrow, dusty slate-blue feathers with a pale cream breast and a short dark beak, one wing carrying a worn bare patch where the feathers never grew back, small black eyes"
+    },
+    {
+      "id": "shikari",
+      "name": "Shikari",
+      "description": "A lean Indian hunter in his forties, weathered sun-darkened face, short beard going grey at the chin, a faded olive kurta with the sleeves rolled up, a cloth bag slung across his chest, calm unhurried movements"
+    }
+  ],
+  "beats": [
+    {
+      "text": "एक छोटी सी कहानी है। लेकिन सुनकर लगता है जैसे ये हम सबकी अपनी कहानी हो।",
+      "scene": "A still old room with an iron birdcage standing on a wooden table, thick afternoon light slanting through a shuttered window, dust drifting slowly through the beam",
+      "characters": [],
+      "camera": "push",
+      "palette": "warm amber dust light, deep soft shadow, quiet and old"
+    },
+    {
+      "text": "जंगल के किनारे एक शिकारी रहता था। उसने एक चिड़िया को लोहे के पिंजरे में बंद कर रखा था।",
+      "scene": "A lean hunter setting an iron cage down on the table, a small slate-blue bird inside it, the forest visible as green shade through the window behind him",
+      "characters": ["shikari", "chidiya"],
+      "camera": "pull",
+      "palette": "warm amber interior, cool green forest light at the window"
+    },
+    {
+      "text": "शुरू में वो बहुत फड़फड़ाई। जाल तोड़ने की कोशिश की। लेकिन लोहा बहुत मज़बूत था।",
+      "scene": "The small bird beating its wings hard against the iron bars from inside, loose feathers flying, the cage not moving at all",
+      "characters": ["chidiya"],
+      "camera": "push",
+      "palette": "warm amber with hard dark bars cutting across the light"
+    },
+    {
+      "text": "उसके पर छिल गए। थककर वो एक कोने में बैठ गई।",
+      "scene": "The bird settled in the far corner of the cage floor with its head low, a few loose feathers lying beside it, its worn wing visible",
+      "characters": ["chidiya"],
+      "camera": "push",
+      "palette": "warm light fading toward the corner, the bird in soft shadow"
+    },
+    {
+      "text": "शिकारी रोज़ आता। थोड़ा दाना देता, थोड़ा पानी देता। और कहता—",
+      "scene": "The hunter's hand reaching through a small opening to set down grain and a shallow dish of water, the bird watching without moving",
+      "characters": ["shikari", "chidiya"],
+      "camera": "pan_r",
+      "palette": "warm amber, the hand lit and the bird in half shadow"
+    },
+    {
+      "text": "देख, बाहर जाएगी तो दूसरे जानवर मार देंगे। तेरे लिए बस यही जगह सेफ़ है।",
+      "scene": "The hunter crouched to the cage's level speaking gently to the bird, his face kind and unhurried, the forest dark and dense beyond the window behind him",
+      "characters": ["shikari"],
+      "camera": "push",
+      "palette": "warm face light, the forest outside noticeably darker and colder"
+    },
+    {
+      "text": "यहाँ कम से कम खाना तो मिल रहा है।",
+      "scene": "Close on the small pile of grain inside the cage, neat and sufficient, the bird's feet just visible at the edge of the frame",
+      "characters": [],
+      "camera": "push",
+      "palette": "warm narrow pool of light on the grain, everything else dim"
+    },
+    {
+      "text": "ऐसे ही दो साल बीत गए। एक दिन शिकारी ने पिंजरे का दरवाज़ा पूरा खोल दिया, और चला गया।",
+      "scene": "The hunter swinging the small cage door fully open and walking out of frame, the open doorway of the cage left clearly visible, nothing blocking it",
+      "characters": ["shikari"],
+      "camera": "pull",
+      "palette": "warm amber, the open cage door catching the brightest light in the frame"
+    },
+    {
+      "text": "खिड़की भी खुली थी। आसमान बिलकुल साफ़ था।",
+      "scene": "The shuttered window now standing wide open with clear bright sky beyond it, the light reaching much further into the room than before",
+      "characters": [],
+      "camera": "push",
+      "palette": "cool bright open sky against the warm dim interior"
+    },
+    {
+      "text": "पूरा दिन बीत गया। लेकिन चिड़िया ने एक बार भी उड़ने की कोशिश नहीं की।",
+      "scene": "The same room shown as the light shifts from high afternoon to low evening across the floor, the bird in exactly the same corner the whole time, the cage door still open",
+      "characters": ["chidiya"],
+      "camera": "pan_l",
+      "palette": "amber light sliding low across the floor as the hours pass"
+    },
+    {
+      "text": "शाम को शिकारी वापस आया। चिड़िया वहीं बैठी थी।",
+      "scene": "The hunter standing in the doorway in low evening light looking across at the cage, the bird still in its corner, the small door still hanging open",
+      "characters": ["shikari", "chidiya"],
+      "camera": "push",
+      "palette": "deep evening amber, long shadows across the floor"
+    },
+    {
+      "text": "उसका दोस्त साथ था। उसने पूछा—दरवाज़ा खुला था, ये उड़ी क्यों नहीं?",
+      "scene": "Two men standing together before the cage in evening light, one gesturing at the open cage door with an open palm, both looking at the bird",
+      "characters": ["shikari"],
+      "camera": "pan_r",
+      "palette": "warm lamp and last daylight mixed, soft and close"
+    },
+    {
+      "text": "शिकारी मुस्कुराकर बोला—क्योंकि अब पिंजरा लोहे का नहीं रहा।",
+      "scene": "Close on the hunter's face with a small knowing smile, the cage bars faintly reflected in his eyes, the room soft behind him",
+      "characters": ["shikari"],
+      "camera": "push",
+      "palette": "warm close lamp light on his face, deep shadow around"
+    },
+    {
+      "text": "अब पिंजरा उसके दिमाग़ में बन चुका है।",
+      "scene": "The bird alone in the open cage, and the shadows of the bars falling across the floor outside the cage as well, stretching far beyond it",
+      "characters": ["chidiya"],
+      "camera": "pull",
+      "palette": "warm light casting long bar shadows that reach past the cage"
+    },
+    {
+      "text": "हम इंसान भी बिलकुल ऐसे ही होते हैं।",
+      "scene": "A person's silhouette seated motionless before a wide open window at dusk, seen from behind, the whole sky visible in front of them",
+      "characters": [],
+      "camera": "pull",
+      "palette": "dark silhouette against pale dusk sky, almost no colour"
+    },
+    {
+      "text": "कोई पुराना रिश्ता, कोई ज़हरीला दोस्त, या कोई पुरानी नाकामी हमें इतना डरा देती है—",
+      "scene": "The same seated silhouette with faint bar-like shadows falling across them and the floor, cast by nothing visible in the frame",
+      "characters": [],
+      "camera": "push",
+      "palette": "cold dusk blue with faint shadow bars, still and heavy"
+    },
+    {
+      "text": "कि जब रास्ता पूरा खुला होता है, तब भी हम वहीं रुके रह जाते हैं।",
+      "scene": "A wide open door at the far side of a dim room with daylight pouring through it, and the seated figure in the foreground not turning toward it",
+      "characters": [],
+      "camera": "push",
+      "palette": "bright daylight at the far door, dim cold foreground"
+    },
+    {
+      "text": "और खुद से कहते रहते हैं कि हमारे पास कोई ऑप्शन ही नहीं है।",
+      "scene": "Close on the seated figure's hands resting still in their lap, completely at rest, the lit doorway visible far out of focus behind them",
+      "characters": [],
+      "camera": "push",
+      "palette": "dim cold foreground, one warm blur of light far behind"
+    },
+    {
+      "text": "तुम्हारा दरवाज़ा कब का खुल चुका है।",
+      "scene": "The cage shown alone in warm morning light with its small door standing fully open, the cage empty, nothing inside it at all",
+      "characters": [],
+      "camera": "push",
+      "palette": "clean warm morning light, hopeful, the first bright frame in a while"
+    },
+    {
+      "text": "पर तुम अभी तक किस डर में बैठे हो? नीचे कमेंट में बताओ।",
+      "scene": "A wide open sky seen through the open window with a single small bird flying away into it, already far off and getting smaller",
+      "characters": ["chidiya"],
+      "camera": "pull",
+      "palette": "wide bright open sky, warm and free, nothing confining in frame"
+    }
+  ],
+  "sfx": [
+    {"beat": 1, "effect": "roomtone", "gain": 0.8},
+    {"beat": 3, "effect": "wings", "gain": 1.0},
+    {"beat": 4, "effect": "heartslow", "gain": 0.6},
+    {"beat": 7, "effect": "roomtone", "gain": 0.7},
+    {"beat": 8, "effect": "door", "gain": 0.8},
+    {"beat": 9, "effect": "gust", "gain": 0.7},
+    {"beat": 10, "effect": "roomtone", "gain": 0.7},
+    {"beat": 13, "effect": "drone", "gain": 0.6},
+    {"beat": 14, "effect": "subdrop", "gain": 0.7},
+    {"beat": 15, "effect": "breath", "gain": 0.6},
+    {"beat": 17, "effect": "drone", "gain": 0.6},
+    {"beat": 19, "effect": "riser", "gain": 0.6, "offset": -2.2},
+    {"beat": 20, "effect": "wings", "gain": 0.9}
+  ],
+  "yt_title": "Darwaza khula tha - fir wo udi kyun nahi?",
+  "yt_description": "Jungle ke kinare ek shikari rehta tha. Usne ek chidiya ko lohe ke pinjre me band kar rakha tha.\n\nShuru me wo bahut fadfadayi. Jaal todne ki koshish ki. Lekin loha bahut mazboot tha. Uske par chhil gaye, aur thak kar wo ek kone me baith gayi.\n\nShikari roz aata. Thoda daana deta, thoda paani deta. Aur kehta - \"bahar jaayegi to doosre jaanwar maar denge. Tere liye bas yahi jagah safe hai.\"\n\nAise hi do saal beet gaye.\n\nEk din shikari ne pinjre ka darwaza poora khol diya aur chala gaya. Khidki bhi khuli thi. Aasman bilkul saaf tha.\n\nPoora din beeta. Lekin chidiya ne ek baar bhi udne ki koshish nahi ki.\n\nShaam ko uske dost ne poocha - \"darwaza khula tha, ye udi kyun nahi?\"\n\nShikari muskura kar bola:\n\n\"Kyunki ab pinjra lohe ka nahi raha. Ab pinjra uske dimaag me ban chuka hai.\"\n\nHum insaan bhi bilkul aise hi hote hain. Koi purana rishta, koi zehrila dost, ya koi purani nakami hume itna dara deti hai ki jab rasta poora khula hota hai, tab bhi hum wahin ruke reh jaate hain.\n\nTumhara darwaza kab ka khul chuka hai. Par tum abhi tak kis darr me baithe ho?\n\nComment me batao\n\n#shorts #motivation #mindset #hindi #psychology #selfgrowth #story",
+  "ig_caption": "Darwaza khula tha. Fir wo udi kyun nahi?\n\nEk shikari ne chidiya ko lohe ke pinjre me band kar rakha tha.\n\nShuru me wo bahut fadfadayi. Par loha mazboot tha. Par chhil gaye. Thak kar wo kone me baith gayi.\n\nShikari roz kehta — \"bahar khatra hai. Yahan kam se kam khana to mil raha hai.\"\n\nDo saal beet gaye.\n\nEk din usne pinjre ka darwaza poora khol diya aur chala gaya. Khidki bhi khuli thi. Aasman saaf tha.\n\nPoora din beeta.\nChidiya ne ek baar bhi udne ki koshish nahi ki.\n\nDost ne poocha — \"darwaza khula tha, ye udi kyun nahi?\"\n\n\"Kyunki ab pinjra lohe ka nahi raha.\nAb pinjra uske dimaag me ban chuka hai.\"\n\nKoi purana rishta. Koi zehrila dost. Koi purani nakami.\n\nRasta khula hota hai — fir bhi hum wahin baithe rehte hain. Aur khud se kehte hain ki option hi nahi hai.\n\nTumhara darwaza kab ka khul chuka hai.\n.\n.\n.\n#motivation #mindset #hindi #psychology #reelsindia",
+  "hashtags": [
+    "#shorts",
+    "#motivation",
+    "#mindset",
+    "#psychology",
+    "#hindi"
+  ]
+}

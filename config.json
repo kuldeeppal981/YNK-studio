@@ -1,0 +1,63 @@
+{
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "crf": 17,
+    "preset": "medium"
+  },
+  "voice": {
+    "name": "hi-IN-MadhurNeural",
+    "rate": "+8%",
+    "pitch": "+0Hz",
+    "volume": "+0%"
+  },
+  "captions": {
+    "font": "Nirmala UI",
+    "size": 86,
+    "words_per_caption": 3,
+    "primary_color": "&H00FFFFFF",
+    "highlight_color": "&H0000E5FF",
+    "outline_color": "&H00000000",
+    "outline": 6,
+    "shadow": 3,
+    "margin_v": 520
+  },
+  "music": {
+    "enabled": true,
+    "volume": 0.1,
+    "fade_out": 1.5,
+    "scene_volume": 0.55
+  },
+  "visuals": {
+    "source": "pexels",
+    "prefer": "video",
+    "zoom_still_seconds": 5.0,
+    "transition": "fade",
+    "transition_duration": 0.35,
+    "motion_crop_bottom_percent": 7,
+    "sharpen_motion": true
+  },
+  "pipeline": {
+    "padding_start": 0.35,
+    "padding_end": 0.9,
+    "max_duration": 59.0
+  },
+  "images": {
+    "crop_bottom_percent": 9,
+    "_comment": "Gemini apni images ke neeche apna logo lagata hai - upload hote hi itna hissa kaat diya jaata hai"
+  },
+  "ui": {
+    "show_motion": false,
+    "_comment": "true karne pe har scene me Flow/Veo motion-clip wala section wapas dikhne lagega"
+  },
+  "watermark": {
+    "enabled": true,
+    "file": "brand/lockup.png",
+    "width": 210,
+    "opacity": 0.55,
+    "position": "top-left",
+    "margin": 46,
+    "_positions": "top-left | top-right | top-center | bottom-left | bottom-right"
+  }
+}

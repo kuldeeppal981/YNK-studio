@@ -1,0 +1,139 @@
+{
+  "video_id": "kuldhara",
+  "title": "Kuldhara - Wo Gaon Jo Ek Raat Me Khaali Ho Gaya",
+  "niche": "mystery",
+  "style": "Dark cinematic 2D illustration, moonlit Rajasthani desert night, pale sandstone ruins and flat-roofed houses against a deep indigo sky, cold blue moonlight as the base with exactly one warm amber accent per scene - a lantern, a lamp, a fire - blowing dust catching the light, long hard shadows, high contrast, subtle film grain, still and ominous. Painterly but with clean confident linework. Vertical 9:16 composition, subject centred with clear headroom for captions at the bottom third. No text, no numbers, no letters, no watermark, no logos anywhere in the image.",
+  "characters": [
+    {
+      "id": "salim",
+      "name": "Salim Singh",
+      "description": "A powerful Rajasthani nobleman in his fifties, heavy build, oiled curling moustache, hard unblinking eyes, a deep maroon brocade angarkha with gold trim, a jewelled turban with a feather, rings on every finger, lit from below by lamplight so his face carries hard shadows"
+    },
+    {
+      "id": "ladki",
+      "name": "Mukhiya ki Beti",
+      "description": "A young Rajasthani village girl of about seventeen, simple ochre and faded red odhni covering her head, silver bangles, kohl-lined frightened eyes, a quiet dignified face, usually lit by a single small lamp in the dark"
+    }
+  ],
+  "beats": [
+    {
+      "text": "राजस्थान के रेगिस्तान में एक गाँव है जहाँ दो सौ साल से कोई नहीं रहता। और कहते हैं, कोई रह भी नहीं सकता।",
+      "scene": "Slow aerial drift forward over a deserted village of roofless sandstone houses stretching into moonlit desert, camera gliding low across empty lanes, dust blowing through them, not one light in any window, deep indigo sky",
+      "characters": []
+    },
+    {
+      "text": "जैसलमेर से अठारह किलोमीटर दूर। नाम, कुलधरा। आज खंडहर है, लेकिन कभी ये इलाके का सबसे अमीर गाँव था।",
+      "scene": "Camera moving slowly down a narrow stone lane between crumbling houses, moonlight cutting a hard diagonal across the path, black empty doorways passing on both sides, dust hanging in the air",
+      "characters": []
+    },
+    {
+      "text": "तेरहवीं सदी में पालीवाल ब्राह्मणों ने इसे बसाया था। आसपास चौरासी गाँव। मिलाकर हज़ारों लोग।",
+      "scene": "The same village alive centuries earlier at dusk, camera pushing through a busy lane as warm amber lamps flicker on one by one in the windows, silhouetted villagers passing, smoke curling from rooftops",
+      "characters": []
+    },
+    {
+      "text": "सबसे हैरान करने वाली बात ये थी कि इन्होंने रेगिस्तान के बीच ज़मीन से पानी निकालना सीख लिया था।",
+      "scene": "Villagers in silhouette drawing water from a deep stone stepwell at golden hour, full pots lifted and balanced on heads one after another, the sunken steps descending into shadow below them",
+      "characters": []
+    },
+    {
+      "text": "जहाँ बाकी लोग प्यासे मरते थे, वहाँ इनके खेत हरे थे। ये अमीर थे, और ये खुश थे।",
+      "scene": "Camera rising slowly over green cultivated fields walled in the middle of open desert at golden hour, crops swaying, the village rooftops visible beyond, endless dunes stretching past the walls",
+      "characters": []
+    },
+    {
+      "text": "फिर आया सलीम सिंह। जैसलमेर का दीवान। ताक़तवर, और उतना ही ज़ालिम।",
+      "scene": "Slow push in on a heavy-set Rajasthani nobleman in maroon brocade standing at a palace window above the desert, lit from below by one oil lamp whose flame wavers, half his face swallowed in hard shadow as he turns his head",
+      "characters": [
+        "salim"
+      ]
+    },
+    {
+      "text": "कहते हैं एक दिन गाँव जाते हुए उसकी नज़र मुखिया की बेटी पर पड़ी। और वहीं से सब बदल गया।",
+      "scene": "A young village girl in an ochre odhni walking through a sunlit lane with a water pot, she slows and glances back; far behind her at the end of the lane a dark palanquin and armed silhouettes stand watching, dust drifting between them",
+      "characters": [
+        "ladki"
+      ]
+    },
+    {
+      "text": "उसने गाँव में फ़रमान भेजा। लड़की मुझे चाहिए। नहीं दी, तो पूरा गाँव इसकी कीमत चुकाएगा।",
+      "scene": "A rolled royal decree with a red wax seal placed down on a worn wooden table, a single lamp flame beside it bending, two weathered village hands coming into frame and stopping just short of touching it",
+      "characters": []
+    },
+    {
+      "text": "मुखिया के पास सोचने के लिए सिर्फ़ एक रात थी। बेटी देनी थी, या गाँव।",
+      "scene": "An old village elder silhouetted alone on a rooftop at night facing a huge moon, shoulders slowly sinking, the sleeping village spread below him, one lamp burning and flickering beside him",
+      "characters": []
+    },
+    {
+      "text": "उस रात चुपचाप चौरासी गाँवों के बुज़ुर्ग एक जगह जमा हुए। किसी को कानों-कान ख़बर नहीं हुई।",
+      "scene": "A ring of elderly men seated on the ground around one central fire in a night courtyard, flames rising and throwing their long shadows out across the walls, heads bowed, one man slowly shaking his head",
+      "characters": []
+    },
+    {
+      "text": "और सुबह होने से पहले, सब जा चुके थे। हज़ारों लोग। एक ही रात में। बिना आवाज़ किए।",
+      "scene": "A long line of hundreds of silhouetted figures carrying bundles walking steadily away into moonlit desert, seen from high behind, the dark empty village shrinking as they move further across the dunes",
+      "characters": []
+    },
+    {
+      "text": "पीछे वो सब छोड़ गए। दरवाज़े खुले, थाली में खाना रखा, और बच्चों के खिलौने ज़मीन पर पड़े।",
+      "scene": "Camera drifting slowly through an abandoned house interior at first light, past a half-eaten meal and an overturned stool, settling on a child's cloth doll on the floor as grey dawn light creeps across it",
+      "characters": []
+    },
+    {
+      "text": "किसी ने उन्हें जाते नहीं देखा। आज तक किसी को नहीं पता वो कहाँ गए। बस एक बात पीछे छूट गई।",
+      "scene": "An empty village square at dawn seen in one slow turn, every door standing open, washing still hanging on a line and moving in the wind, absolutely no one anywhere in the frame",
+      "characters": []
+    },
+    {
+      "text": "जाते-जाते वो एक शाप दे गए थे। इस ज़मीन पर आज के बाद कभी कोई बस नहीं पाएगा।",
+      "scene": "A dark silhouetted hand slowly raised towards the empty village under moonlight, a cold blue glow spreading outward across the sand away from it, dust lifting and swirling in widening rings",
+      "characters": []
+    },
+    {
+      "text": "लेकिन इतिहासकार कुछ और कहते हैं। उनके मुताबिक ये एक रात की बात थी ही नहीं।",
+      "scene": "An old handwritten land record book being opened under a warm reading lamp, a hand turning brittle pages of faded columns, a magnifying glass sliding across the figures, the rest of the room in darkness",
+      "characters": []
+    },
+    {
+      "text": "उन सालों में भयानक सूखा पड़ा था। और कहा जाता है कि भूकंप से ज़मीन का पानी और नीचे चला गया।",
+      "scene": "Camera moving slowly across a cracked dry riverbed in harsh daylight towards an empty stone stepwell standing bone dry, heat haze shimmering, a lone dead tree, wind lifting dust off the broken earth",
+      "characters": []
+    },
+    {
+      "text": "ऊपर से सलीम सिंह का टैक्स इतना भारी था कि खेती करना ही बेकार हो गया था।",
+      "scene": "A farmer's hands slowly tipping a small sack of grain onto a tax collector's brass scale while an armed guard stands over him, harsh cold light, the farmer's face never shown, the scale tipping down",
+      "characters": []
+    },
+    {
+      "text": "तो लोग एक रात में नहीं, कई सालों में धीरे-धीरे निकलते गए। शायद कोई शाप था ही नहीं। बस ज़ुल्म था।",
+      "scene": "A village lane at night where lit windows go dark one after another receding into the distance, small family groups stepping out and walking away at different moments, each further off and dimmer than the last",
+      "characters": []
+    },
+    {
+      "text": "पर एक सवाल आज भी बाकी है। दो सौ साल हो गए, और वो ज़मीन आज भी खाली ही पड़ी है।",
+      "scene": "Slow aerial pull back from the ruined village at night, surrounded by endless dark desert, a modern highway with car headlights sliding past far away, the village itself staying completely black",
+      "characters": []
+    },
+    {
+      "text": "सरकार ने इसे टूरिस्ट जगह बना दिया है। लोग दिन में आते हैं, तस्वीरें लेते हैं, और शाम ढलने से पहले लौट जाते हैं।",
+      "scene": "An iron gate at the village entrance at dusk, the last visitors walking away towards their vehicles, a guard beginning to swing the gate shut, the ruins behind it already sinking into darkness",
+      "characters": []
+    },
+    {
+      "text": "आज तक वहाँ कोई रात नहीं रुकता। आपको क्या लगता है, शाप था या सिर्फ़ इंसानों का ज़ुल्म? नीचे कमेंट में बताओ।",
+      "scene": "Slow push towards a single empty doorway of a ruined house, pitch black inside, moonlight falling across the threshold, dust drifting through the opening, the darkness swallowing more of the frame as the camera closes in",
+      "characters": []
+    }
+  ],
+  "yt_title": "Kuldhara - wo gaon jo ek raat me khaali ho gaya, aur 200 saal se khaali hai",
+  "yt_description": "Jaisalmer se 18 km door ek gaon hai jahan 200 saal se koi nahi rehta.\n\n13vi sadi me Paliwal Brahmanon ne ise basaya tha. Aas paas 84 gaon, hazaron log. Registan ke beech inhone zameen se paani nikalna seekh liya tha.\n\nFir aaya Salim Singh - Jaisalmer ka diwan. Kehte hain uski nazar gaon ke mukhiya ki beti par padi. Farmaan bheja - ladki mujhe chahiye, nahi di to pura gaon keemat chukayega.\n\nUs raat 84 gaon ke buzurg jama hue. Aur subah hone se pehle sab ja chuke the. Jaate jaate ek shaap de gaye - is zameen par kabhi koi nahi bas payega.\n\nPar itihaaskaar kuch aur kehte hain. Sukha pada tha, bhukamp se paani neeche chala gaya tha, aur tax itna bhaari tha ki kheti bekaar ho gayi. Log ek raat me nahi, kaee saalon me nikalte gaye.\n\nShayad shaap nahi tha. Bas zulm tha.\n\nPar sawaal aaj bhi baaki hai - 200 saal se zameen khaali kyun hai?\n\nAapko kya lagta hai? Comment me batao 👇\n\n#shorts #kuldhara #rajasthan #hindi #mystery #history #hauntedplaces #india",
+  "ig_caption": "Jaisalmer se 18 km door ek gaon hai jahan 200 saal se koi nahi rehta.\n\n13vi sadi me Paliwal Brahmanon ne ise basaya. 84 gaon. Hazaron log. Registan ke beech paani nikalne wale.\n\nFir aaya Salim Singh — Jaisalmer ka diwan.\n\nKehte hain uski nazar mukhiya ki beti par padi. Farmaan aaya — ladki do, warna pura gaon bhugtega.\n\nUs raat 84 gaon ke buzurg jama hue.\nAur subah hone se pehle — sab ja chuke the.\nHazaron log. Ek raat me. Bina awaaz.\n\nJaate jaate shaap de gaye: is zameen par kabhi koi nahi bas payega.\n\nPar itihaaskaar kehte hain ye ek raat ki baat thi hi nahi. Sukha. Bhukamp. Aur aisa tax ki kheti bekaar ho gayi. Log saalon me nikalte gaye.\n\nShayad shaap nahi — zulm tha.\n\nPhir bhi 200 saal se wo zameen khaali hai. Aur aaj bhi wahan koi raat nahi rukta.\n\nAapko kya lagta hai? 👇\n.\n.\n.\n#kuldhara #rajasthan #mystery #hindi #reelsindia",
+  "hashtags": [
+    "#shorts",
+    "#kuldhara",
+    "#rajasthan",
+    "#mystery",
+    "#history"
+  ]
+}

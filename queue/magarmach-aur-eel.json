@@ -1,0 +1,178 @@
+{
+  "video_id": "magarmach-aur-eel",
+  "title": "Magarmach Aur Electric Eel",
+  "niche": "psychology",
+  "aspect": "9:16",
+  "style": "Cinematic 2D illustrated realism with soft cel shading and confident linework, dramatic and tense rather than cartoonish. The underwater sequence is murky river green lit by broken shafts of surface light, with silt hanging in the water. Human faces are never shown - people are seen from behind, in silhouette, cropped at the shoulders, or as hands alone. Animals are drawn in full detail and allowed real menace. Vertical 9:16 composition with the subject centred and clear room at the bottom third for captions. No text, no numbers, no letters, no logos, no watermark anywhere in the image.",
+  "characters": [
+    {
+      "id": "magarmach",
+      "name": "Magarmach",
+      "description": "A large dark olive caiman with heavy armoured scales, a broad blunt snout, yellow slitted eyes and visible jagged teeth"
+    },
+    {
+      "id": "eel",
+      "name": "Electric Eel",
+      "description": "A long thick electric eel, dark grey brown above and dull orange along the throat, smooth skinned and snake like, over two metres long"
+    },
+    {
+      "id": "insaan",
+      "name": "Insaan",
+      "description": "A young Indian man of about thirty, seen only from behind or in silhouette with his face never visible, average build, short dark hair, a plain dark shirt"
+    }
+  ],
+  "beats": [
+    {
+      "text": "इस वीडियो को ध्यान से देखो।",
+      "scene": "A murky river surface seen from just below the waterline, broken shafts of sunlight cutting down into green darkness, silt drifting",
+      "characters": [],
+      "camera": "push",
+      "palette": "murky river green, cold broken light from above"
+    },
+    {
+      "text": "पानी के अंदर एक मगरमच्छ ने एक लंबी इलेक्ट्रिक ईल को अपने जबड़ों में दबोच लिया।",
+      "scene": "A large caiman underwater with a long thick electric eel clamped sideways in its jaws, the eel's body curling, silt exploding around them",
+      "characters": ["magarmach", "eel"],
+      "camera": "push",
+      "palette": "deep green water, pale underbelly, churned brown silt"
+    },
+    {
+      "text": "उसे लगा ये बस एक और शिकार है।",
+      "scene": "Close on the caiman's yellow slitted eye underwater, calm and unbothered, the eel blurred in the foreground",
+      "characters": ["magarmach"],
+      "camera": "push",
+      "palette": "dark water with one cold highlight on the eye"
+    },
+    {
+      "text": "लेकिन अगले ही पल आठ सौ वोल्ट का करंट उसके शरीर में फट पड़ा।",
+      "scene": "The eel's body flaring with electric discharge underwater, jagged blue white light radiating outward through the murk, the caiman lit from inside the water",
+      "characters": ["magarmach", "eel"],
+      "camera": "push",
+      "palette": "violent blue white electricity against deep green"
+    },
+    {
+      "text": "पानी उबलने लगा, उसका पूरा शरीर अकड़ गया।",
+      "scene": "The water around the pair erupting in bubbles, the caiman's limbs rigid and splayed, its body locked stiff mid water",
+      "characters": ["magarmach"],
+      "camera": "push",
+      "palette": "boiling silver bubbles over electric blue"
+    },
+    {
+      "text": "लेकिन वो मौत को पकड़ कर बैठा रहा।",
+      "scene": "Very close on the caiman's clenched jaws still locked shut around the eel, teeth sunk deep, nothing loosening",
+      "characters": ["magarmach", "eel"],
+      "camera": "push",
+      "palette": "dim green with hard rim light on wet teeth"
+    },
+    {
+      "text": "आख़िर में ईल का शरीर टूट गया, और मगरमच्छ अंदर से जलकर काला पड़ चुका था।",
+      "scene": "The eel's body limp and broken, the caiman motionless beside it, its scales darkened and scorched looking, both suspended in still water",
+      "characters": ["magarmach", "eel"],
+      "camera": "pull",
+      "palette": "lifeless grey green, all light gone flat"
+    },
+    {
+      "text": "दोनों लाशें धीरे-धीरे कीचड़ में डूब गईं।",
+      "scene": "Both bodies settling slowly onto the dark silted riverbed, clouds of mud rising around them, seen from a distance",
+      "characters": ["magarmach", "eel"],
+      "camera": "pull",
+      "palette": "near black riverbed, brown silt, almost no light"
+    },
+    {
+      "text": "साइकोलॉजी में इसे एस्केलेशन ऑफ़ कमिटमेंट से समझा जा सकता है।",
+      "scene": "A single hand gripping a thick rope so tightly the knuckles have gone white, dark background, nothing else in frame",
+      "characters": [],
+      "camera": "push",
+      "palette": "deep charcoal with one warm rim light on the hand"
+    },
+    {
+      "text": "जब हमें पता चल जाता है कि हम गलत दिशा में जा रहे हैं,",
+      "scene": "A young man seen from behind standing on a road at dusk, facing a direction where the road clearly narrows into nothing",
+      "characters": ["insaan"],
+      "camera": "push",
+      "palette": "fading dusk blue, the way ahead darker than behind"
+    },
+    {
+      "text": "फिर भी हम सिर्फ़ इसलिए पीछे नहीं हटते क्योंकि हमने पहले ही बहुत कुछ इन्वेस्ट कर दिया होता है।",
+      "scene": "The same figure seen from behind still walking forward, a very long trail of footprints stretching far behind him into the distance",
+      "characters": ["insaan"],
+      "camera": "pull",
+      "palette": "cold ground, the long trail catching the last light"
+    },
+    {
+      "text": "मगरमच्छ को ईल ने नहीं मारा था।",
+      "scene": "The dead caiman alone on the riverbed, the eel's body out of frame, silt settling over its scales",
+      "characters": ["magarmach"],
+      "camera": "push",
+      "palette": "still dark water, muted and quiet"
+    },
+    {
+      "text": "उसे मारा था अपनी गलत पकड़ को न छोड़ने की ज़िद ने।",
+      "scene": "Extreme close on the caiman's jaws, still clamped shut even in death, the teeth locked together",
+      "characters": ["magarmach"],
+      "camera": "push",
+      "palette": "cold green black with one hard highlight"
+    },
+    {
+      "text": "लेकिन इंसान मगरमच्छ नहीं है।",
+      "scene": "The same tightly gripping human hand from before, seen in the same framing, but the fingers beginning to loosen",
+      "characters": [],
+      "camera": "push",
+      "palette": "charcoal warming very slightly"
+    },
+    {
+      "text": "इंसान की सबसे बड़ी ताकत ये है कि वो अपनी गलत पकड़ पहचान कर खुद अपने हाथ खोल सकता है।",
+      "scene": "An open human palm with the rope fallen away from it, the hand relaxed and still, warm light across it",
+      "characters": [],
+      "camera": "push",
+      "palette": "warm amber light on an open hand, dark behind"
+    },
+    {
+      "text": "हर लड़ाई जीतने के लिए नहीं लड़ी जाती।",
+      "scene": "The rope lying coiled and abandoned on the ground, seen from above, nobody holding it",
+      "characters": [],
+      "camera": "pull",
+      "palette": "neutral ground, soft even light"
+    },
+    {
+      "text": "कुछ लड़ाइयाँ छोड़नी पड़ती हैं, ताकि आप खुद को न हारें।",
+      "scene": "A young man seen from behind turning away from the narrowing road and facing an open field instead, his shoulders lowered and easy",
+      "characters": ["insaan"],
+      "camera": "pull",
+      "palette": "first warm light returning, open and wide"
+    },
+    {
+      "text": "अगर आप भी खुद को हर लड़ाई के ऊपर चुनते हैं, तो कमेंट में लिखें: I choose myself.",
+      "scene": "The same man walking away across the open field at sunrise seen from behind, the road and the rope far behind him",
+      "characters": ["insaan"],
+      "camera": "pull",
+      "palette": "sunrise gold across an open field, hopeful"
+    },
+    {
+      "text": "और ऐसे ही powerful mind lessons के लिए मुझे फॉलो करें।",
+      "scene": "The open field at sunrise with the figure now small and far away, the sky filling most of the frame",
+      "characters": ["insaan"],
+      "camera": "pull",
+      "palette": "wide warm sky, calm and clear"
+    }
+  ],
+  "sfx": [
+    {"beat": 1, "effect": "roomtone", "gain": 0.7},
+    {"beat": 2, "effect": "whoosh", "gain": 0.7},
+    {"beat": 4, "effect": "sting", "gain": 0.9},
+    {"beat": 5, "effect": "riser", "gain": 0.7},
+    {"beat": 6, "effect": "heartslow", "gain": 0.7},
+    {"beat": 7, "effect": "subdrop", "gain": 0.8},
+    {"beat": 8, "effect": "drone", "gain": 0.6},
+    {"beat": 9, "effect": "bell", "gain": 0.6},
+    {"beat": 11, "effect": "steps", "gain": 0.5},
+    {"beat": 13, "effect": "sting", "gain": 0.6},
+    {"beat": 15, "effect": "breath", "gain": 0.6},
+    {"beat": 17, "effect": "gust", "gain": 0.5},
+    {"beat": 18, "effect": "riser", "gain": 0.5, "offset": -2.0}
+  ],
+  "yt_title": "Magarmach aur electric eel",
+  "yt_description": "Ek magarmach ne electric eel ko jabdon mein daboch liya. Agle hi pal 800 volt ka current uske shareer mein phat pada.\n\nWo ek second mein muh khol sakta tha. Usne nahi khola.\n\nPsychology mein ise escalation of commitment kehte hain.\n\n#psychology #hindi #mindset #motivation",
+  "ig_caption": "Magarmach ko eel ne nahi mara tha.\n\nUse mara tha apni galat pakad ko na chhodne ki zid ne.\n\nLekin insaan magarmach nahi hai - wo khud apne haath khol sakta hai.\n\n👇 Tum abhi kis cheez ko sirf isliye pakde ho ki bahut waqt de diya?\n.\n.\n.\n#psychology #hindi #mindset #reelsindia",
+  "hashtags": ["#shorts", "#psychology", "#hindi", "#mindset", "#motivation"]
+}

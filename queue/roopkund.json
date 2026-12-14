@@ -1,0 +1,235 @@
+{
+  "video_id": "roopkund",
+  "title": "Roopkund - Kankaal Jheel Ka Sach",
+  "niche": "mystery",
+  "style": "Dark cinematic 2D illustration, high Himalayan glacial landscape, bone-white snow and slate grey rock under a vast pale freezing sky, cold ice-blue as the base tone with exactly one warm amber accent per scene - a lantern, a torch, a low patch of sun - thin freezing mist drifting low over the ground, long hard shadows, high contrast, subtle film grain, still and ominous. Painterly but with clean confident linework. Vertical 9:16 composition, subject centred with clear headroom for captions at the bottom third. No text, no numbers, no letters, no watermark, no logos anywhere in the image.",
+  "characters": [
+    {
+      "id": "ranger",
+      "name": "Forest Ranger",
+      "description": "A lean Indian forest ranger in his forties from the nineteen forties, heavy olive wool coat with the collar turned up against the cold, a worn peaked cap, leather gloves, a canvas satchel across his chest, a weathered sunburnt face with a thick moustache and tired watchful eyes, usually lit by one small lantern against the snow"
+    }
+  ],
+  "beats": [
+    {
+      "text": "पाँच हज़ार मीटर की ऊँचाई पर एक जमी हुई झील है। जब बर्फ़ पिघलती है, उसमें से कंकाल निकलते हैं।",
+      "scene": "Slow aerial drift down toward a small frozen lake ringed by grey rock high in the Himalayas, pale ice breaking at its edges, scattered bone-white shapes visible just under the surface, vast empty sky above",
+      "characters": []
+    },
+    {
+      "text": "सैकड़ों कंकाल। और आज तक कोई पक्के तौर पर नहीं बता पाया कि ये लोग वहाँ पहुँचे कैसे।",
+      "scene": "Camera moving low across a shoreline of snow and loose grey rock where dozens of human skeletons lie half buried in ice, thin freezing mist drifting between them, no living thing anywhere",
+      "characters": []
+    },
+    {
+      "text": "बात उन्नीस सौ बयालीस की है। एक फ़ॉरेस्ट रेंजर गश्त करते हुए वहाँ पहुँचा।",
+      "scene": "A nineteen forties Indian forest ranger in a heavy olive coat climbing the last stretch of a snow slope with a lantern in one hand, his breath clouding, the ridge line pale behind him",
+      "characters": [
+        "ranger"
+      ]
+    },
+    {
+      "text": "उसने पहले सोचा ये किसी जानवर की हड्डियाँ हैं। फिर उसने एक खोपड़ी उठाई।",
+      "scene": "The ranger crouched in the snow with his lantern set down beside him, lifting a pale human skull in both gloved hands and staring at it, warm lamplight on his face against the cold blue ground",
+      "characters": [
+        "ranger"
+      ]
+    },
+    {
+      "text": "वो इंसान की थी। और उसके आसपास, बर्फ़ में, और भी सैकड़ों पड़ी थीं।",
+      "scene": "Camera pulling slowly back and upward from the kneeling ranger to reveal the whole shoreline around him littered with hundreds of bones and skulls in the snow, his lantern a single warm point in all that grey",
+      "characters": [
+        "ranger"
+      ]
+    },
+    {
+      "text": "उस वक़्त विश्व युद्ध चल रहा था। शक हुआ ये जापानी सैनिक हैं। पर हड्डियाँ सदियों पुरानी निकलीं।",
+      "scene": "An old wooden desk in a dim office at night, a lantern beside a spread military map and a single bone laid on a cloth, two silhouetted officers leaning over it, everything else swallowed in shadow",
+      "characters": []
+    },
+    {
+      "text": "झील का नाम है रूपकुंड। उत्तराखंड में—न गाँव, न रास्ता, सिर्फ़ बर्फ़ और पतली हवा।",
+      "scene": "A wide still shot of the lake from a high ridge, endless snow peaks receding in every direction, no road, no building, no path anywhere in the frame, cold pale light",
+      "characters": []
+    },
+    {
+      "text": "तो सबसे पहला सवाल यही था। इतने सारे लोग उस ऊँचाई पर, एक साथ, मरे कैसे?",
+      "scene": "Camera pushing slowly in on a single skull resting on grey rock with snow around it, its empty eye sockets facing the lens, mist curling slowly past it",
+      "characters": []
+    },
+    {
+      "text": "खोपड़ियों पर चोट के निशान मिले। और सब निशान एक ही तरफ़ से थे—ऊपर से।",
+      "scene": "A gloved hand turning a skull slowly under a bright examination lamp, a rounded dent clearly visible on the top of the cranium, the rest of the room in darkness",
+      "characters": []
+    },
+    {
+      "text": "हाथों पर नहीं, पीठ पर नहीं। सिर्फ़ सिर और कंधों के ऊपरी हिस्से पर।",
+      "scene": "Several bones laid out in a row on a dark cloth under one overhead lamp, the light falling only on the skulls and shoulder bones while the lower bones stay in shadow",
+      "characters": []
+    },
+    {
+      "text": "दो हज़ार चार में एक रिसर्च टीम ने इसका जवाब दिया। उनके मुताबिक ये ओले थे।",
+      "scene": "A dark sky above the lake with heavy low cloud, the first white hailstones beginning to fall through the frame and strike the frozen surface, small bursts of ice where they land",
+      "characters": []
+    },
+    {
+      "text": "क्रिकेट की गेंद जितने बड़े ओले। खुले में, बचने के लिए कोई जगह नहीं।",
+      "scene": "Silhouetted figures on an open snow slope crouching with their arms over their heads as large hailstones hammer down around them, no rock or shelter anywhere in the frame",
+      "characters": []
+    },
+    {
+      "text": "कहानी पूरी लग रही थी। सब मान भी गए। लेकिन एक बात छूट गई थी।",
+      "scene": "The lake lying perfectly still and silent after the storm, hailstones scattered white across the ice, everything calm and settled, one amber shaft of late sun across the far ridge",
+      "characters": []
+    },
+    {
+      "text": "वो रिसर्च कभी किसी जर्नल में ठीक से छपी ही नहीं थी।",
+      "scene": "A thick research folder lying closed on a desk in a dark archive room, a thin band of light falling across it, rows of unlit shelves receding behind it",
+      "characters": []
+    },
+    {
+      "text": "और दो हज़ार उन्नीस में एक डीएनए स्टडी आई, जिसने पूरी कहानी तोड़ दी।",
+      "scene": "A modern laboratory at night lit cold blue, a bone fragment held in a clamp under glass, one amber indicator glowing on the instrument beside it",
+      "characters": []
+    },
+    {
+      "text": "अड़तीस कंकालों का डीएनए पढ़ा गया। और जो निकला, उसकी किसी को उम्मीद नहीं थी।",
+      "scene": "A scientist in silhouette standing before a large glowing screen of pale data columns in a dark lab, their shoulders dropping as they stare at it",
+      "characters": []
+    },
+    {
+      "text": "ये एक ग्रुप था ही नहीं। ये तीन अलग-अलग ग्रुप थे।",
+      "scene": "Three separate clusters of silhouetted figures standing far apart from one another on the same snowfield, wide gaps of empty white between the groups, cold flat light",
+      "characters": []
+    },
+    {
+      "text": "पहला ग्रुप—तेईस लोग, साउथ एशियाई डीएनए, लगभग आठ सौ ईस्वी के। पर वो भी एक साथ नहीं मरे।",
+      "scene": "A group of silhouetted travellers in old Indian hill clothing walking a high snow trail in single file, the furthest ones fading into mist, one lantern burning at the front of the line",
+      "characters": []
+    },
+    {
+      "text": "अलग-अलग मौकों पर। यानी ये जगह एक बार नहीं, कई बार मौत देख चुकी थी।",
+      "scene": "The same stretch of shoreline shown with bones lying at clearly different depths in the ice, some near the surface and some far below, layered one under another",
+      "characters": []
+    },
+    {
+      "text": "तीसरा ग्रुप सिर्फ़ एक आदमी था, जिसका डीएनए साउथ ईस्ट एशिया से मिलता था।",
+      "scene": "One lone silhouetted figure standing far out on the open snowfield, very small in a very wide frame, the whole landscape empty around him",
+      "characters": []
+    },
+    {
+      "text": "और दूसरा ग्रुप? वही इस पूरी कहानी का सबसे अजीब हिस्सा है।",
+      "scene": "Slow push toward a cluster of skulls half sunk in blue ice, lit from below so the ice glows faintly around them, everything above in deep shadow",
+      "characters": []
+    },
+    {
+      "text": "चौदह लोग। जिनका डीएनए सबसे ज़्यादा मिलता है आज के ग्रीस और क्रीट के लोगों से।",
+      "scene": "A sunlit Mediterranean coastline with white stone buildings and a blue sea, warm and bright, drawn in the same painted style but in completely opposite colours to the snow",
+      "characters": []
+    },
+    {
+      "text": "भूमध्य सागर। हिमालय से हज़ारों किलोमीटर दूर, एक बिलकुल अलग दुनिया।",
+      "scene": "An old parchment map lit by one lantern, a hand drawing a long line with a finger from a warm coastline across a huge span of land toward a cluster of mountains",
+      "characters": []
+    },
+    {
+      "text": "और वो आठ सौ ईस्वी में नहीं मरे। वो मरे लगभग अठारह सौ में। एक हज़ार साल बाद।",
+      "scene": "Two distant groups of silhouetted figures on the same snow slope, one faded and ghostly far behind the other, a wide gulf of empty white snow separating them",
+      "characters": []
+    },
+    {
+      "text": "यानी ओले वाली कहानी, चाहे सच हो, सबको एक साथ नहीं मार सकती थी।",
+      "scene": "Hailstones falling over only one half of the frame while the other half stays perfectly still and clear, the line between them sharp down the middle of the snowfield",
+      "characters": []
+    },
+    {
+      "text": "अब असली सवाल ये है। चौदह भूमध्यसागरीय लोग उस पहाड़ पर कर क्या रहे थे?",
+      "scene": "Fourteen silhouetted figures standing in a loose group on the high snowfield facing away from the camera toward the frozen lake, their backs to us, utterly still",
+      "characters": []
+    },
+    {
+      "text": "किसी रिकॉर्ड में उनका ज़िक्र नहीं है। न कोई व्यापारी दल, न सेना, न कोई यात्रा।",
+      "scene": "An archive room of tall shelves filled with old ledgers, one open book on a stand under a lamp showing blank empty pages, dust hanging in the light",
+      "characters": []
+    },
+    {
+      "text": "वो वहाँ पहुँचे, और फिर कभी वापस नहीं गए। आज तक कोई नहीं जानता क्यों।",
+      "scene": "A line of footprints in fresh snow leading toward the frozen lake and simply stopping at its edge, with no prints returning, cold flat light over everything",
+      "characters": []
+    },
+    {
+      "text": "आपको क्या लगता है—वो कौन थे, और उस बर्फ़ में क्या ढूँढ रहे थे? नीचे बताओ।",
+      "scene": "Slow push in on the frozen lake surface at dusk, pale shapes of bones just visible beneath the ice, the last amber light draining off the peaks as darkness closes in",
+      "characters": []
+    }
+  ],
+  "yt_title": "Roopkund - 500 kankaal, 1000 saal ka fark, aur ek sawaal jiska jawab aaj tak nahi",
+  "yt_description": "Uttarakhand me 5,029 meter ki unchai par ek jami hui jheel hai. Jab baraf pighalti hai, usme se sainkadon insaani kankaal nikal aate hain.\n\n1942 me ek forest ranger wahan pahuncha. Pehle laga jaanwaron ki haddiyan hain. Fir usne ek khopdi uthayi.\n\nVishwa yudh ka zamana tha - shak hua Japani sainik hain. Par haddiyan sadiyon purani nikli.\n\nKhopdiyon par chot ke nishan the, aur sab ek hi taraf se - upar se. 2004 me ek team ne kaha ye ole the. Cricket ki gend jitne bade ole, khule me, bachne ki koi jagah nahi.\n\nKahani poori lag rahi thi.\n\nFir 2019 me ek DNA study aayi. 38 kankaalon ka DNA padha gaya - aur pata chala ye ek group the hi nahi. Teen alag alag group the.\n\n23 log South Asian DNA ke, lagbhag 800 CE ke - aur wo bhi ek saath nahi mare.\nEk akela aadmi, South East Asia se.\nAur 14 log - jinka DNA sabse zyada milta hai aaj ke Greece aur Crete ke logon se.\n\nAur wo 800 CE me nahi, lagbhag 1800 me mare. Ek hazaar saal baad.\n\nKisi record me unka zikr nahi hai. Na vyapari dal, na sena, na koi yatra.\n\nWo wahan pahunche, aur fir kabhi wapas nahi gaye.\n\nAapko kya lagta hai? Comment me batao\n\n#shorts #roopkund #skeletonlake #uttarakhand #mystery #hindi #history #himalaya",
+  "ig_caption": "5,029 meter upar ek jami hui jheel. Baraf pighalti hai to kankaal nikal aate hain.\n\n1942 — ek forest ranger wahan pahuncha. Pehle laga jaanwar ki haddiyan hain. Fir usne ek khopdi uthayi.\n\nKhopdiyon par chot — sab upar se. Haath par nahi, peeth par nahi. Sirf sir par.\n\n2004: \"ole the.\" Cricket ki gend jitne. Khule me, bachne ki jagah nahi.\n\nKahani poori lag rahi thi.\n\nFir 2019 me DNA study aayi.\n\n38 kankaal padhe gaye. Ye ek group the hi nahi — teen the.\n\n23 log: South Asian, ~800 CE. Wo bhi ek saath nahi mare.\n1 akela aadmi: South East Asia se.\nAur 14 log: DNA sabse zyada milta hai Greece aur Crete se.\n\nBhumadhya Sagar. Himalaya se hazaron km door.\n\nAur wo 800 CE me nahi — lagbhag 1800 me mare. 1000 saal baad.\n\nKisi record me zikr nahi. Na vyapari, na sena, na yatra.\n\nWo wahan pahunche. Aur fir kabhi wapas nahi gaye.\n\nWo kaun the?\n.\n.\n.\n#roopkund #skeletonlake #uttarakhand #mystery #reelsindia",
+  "hashtags": [
+    "#shorts",
+    "#roopkund",
+    "#skeletonlake",
+    "#mystery",
+    "#uttarakhand"
+  ],
+  "sfx": [
+    {
+      "beat": 1,
+      "effect": "gust",
+      "gain": 0.9
+    },
+    {
+      "beat": 4,
+      "effect": "heartbeat",
+      "gain": 0.8
+    },
+    {
+      "beat": 5,
+      "effect": "drone",
+      "gain": 0.7
+    },
+    {
+      "beat": 11,
+      "effect": "ice",
+      "gain": 0.9
+    },
+    {
+      "beat": 13,
+      "effect": "riser",
+      "gain": 0.8,
+      "offset": -2.2
+    },
+    {
+      "beat": 14,
+      "effect": "boom",
+      "gain": 1.0
+    },
+    {
+      "beat": 17,
+      "effect": "boom",
+      "gain": 0.9
+    },
+    {
+      "beat": 21,
+      "effect": "riser",
+      "gain": 0.9,
+      "offset": -2.2
+    },
+    {
+      "beat": 22,
+      "effect": "boom",
+      "gain": 1.0
+    },
+    {
+      "beat": 24,
+      "effect": "drone",
+      "gain": 0.7
+    },
+    {
+      "beat": 28,
+      "effect": "gust",
+      "gain": 0.8
+    }
+  ]
+}

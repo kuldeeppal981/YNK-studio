@@ -1,0 +1,282 @@
+{
+  "video_id": "khire-wala-bandar",
+  "title": "Khire Wala Bandar",
+  "niche": "psychology",
+  "aspect": "9:16",
+  "style": "Clean 2D illustrated storytelling, soft cel shading with confident linework, cinematic and warm rather than cartoonish. Human faces are never shown - people are seen from behind, in silhouette, cropped at the shoulders, or as hands alone, so the emotion is carried by posture, hands and screens. Animals are drawn expressively and are allowed full faces. Lighting is motivated and simple: one warm source, one cold screen. Vertical 9:16 composition with the subject centred and clear room at the bottom third for captions. No text, no numbers, no letters, no logos, no watermark anywhere in the image.",
+  "characters": [
+    {
+      "id": "bandar",
+      "name": "Bandar",
+      "description": "A small capuchin monkey with a cream coloured face, dark brown fur on its head and back, lighter fur on the chest, thin expressive hands, bright alert eyes"
+    },
+    {
+      "id": "aadmi",
+      "name": "Aadmi",
+      "description": "A young Indian man of about twenty eight, seen only from behind or in silhouette with his face never visible, average build, short dark hair, a plain grey t-shirt and dark jeans"
+    }
+  ],
+  "beats": [
+    {
+      "text": "एक बंदर ने खीरा उठाया और सीधा साइंटिस्ट के मुँह पर दे मारा।",
+      "scene": "A capuchin monkey mid throw with its arm thrust through the cage bars and a slice of cucumber flying through the air towards the camera, its body tense and furious",
+      "characters": [
+        "bandar"
+      ],
+      "camera": "push",
+      "palette": "sharp white lab light, hard shadows, violent energy"
+    },
+    {
+      "text": "ये बंदर भूखा नहीं था।",
+      "scene": "The thrown cucumber slice lying alone on the pale laboratory floor, perfectly fresh and untouched",
+      "characters": [],
+      "camera": "pull",
+      "palette": "flat cold floor light, the green still fresh"
+    },
+    {
+      "text": "दस सेकंड पहले वही बंदर वही खीरा मज़े से खा रहा था।",
+      "scene": "The same monkey moments earlier sitting calmly in its cage holding the cucumber in both hands and eating it, visibly content",
+      "characters": [
+        "bandar"
+      ],
+      "camera": "push",
+      "palette": "warm light on fur, fresh pale green cucumber"
+    },
+    {
+      "text": "बीच में बस एक चीज़ हुई थी। उसने बगल वाले केज में देख लिया।",
+      "scene": "The monkey turning its head sharply to look sideways, the neighbouring cage soft in the background",
+      "characters": [
+        "bandar"
+      ],
+      "camera": "pan_r",
+      "palette": "warm foreground, cooler background"
+    },
+    {
+      "text": "बात दो हज़ार तीन की है।",
+      "scene": "A clean bright research laboratory seen straight on, two identical wire cages standing side by side on a steel table",
+      "characters": [],
+      "camera": "push",
+      "palette": "clinical white and steel, flat even daylight"
+    },
+    {
+      "text": "दो बंदरों के केज साथ-साथ रखे, और दोनों से एक ही छोटा सा काम करवाया।",
+      "scene": "A small monkey hand passing a little pebble through the bars into a researcher's open palm, close and warm",
+      "characters": [],
+      "camera": "push",
+      "palette": "warm skin tones against cool steel bars"
+    },
+    {
+      "text": "पहले बंदर को रिवॉर्ड में खीरा मिला, और वो खुश होकर खाने लगा।",
+      "scene": "A researcher's hand placing a slice of cucumber into the first cage, the monkey reaching for it eagerly",
+      "characters": [
+        "bandar"
+      ],
+      "camera": "push",
+      "palette": "warm even light, pale green against steel"
+    },
+    {
+      "text": "दूसरे को उसी काम के लिए अंगूर मिला।",
+      "scene": "A researcher's hand placing a single glossy purple grape into the second cage, the gesture identical to before",
+      "characters": [],
+      "camera": "push",
+      "palette": "same light, one vivid spot of purple"
+    },
+    {
+      "text": "बस इतना फ़र्क। अंगूर स्वीट है, खीरा नहीं।",
+      "scene": "A close split view on a steel table of one pale cucumber slice on the left and one glossy purple grape on the right, nothing else in frame",
+      "characters": [],
+      "camera": "push",
+      "palette": "cool steel, dull green against vivid purple"
+    },
+    {
+      "text": "बंदर ने अपने हाथ का वही खीरा देखा, और उसके हाथ रुक गए।",
+      "scene": "Very close on the monkey's hands holding the half eaten cucumber, the hands gone completely still, fingers tightening",
+      "characters": [
+        "bandar"
+      ],
+      "camera": "push",
+      "palette": "warm light draining towards grey"
+    },
+    {
+      "text": "खीरा वही था। भूख भी वही थी।",
+      "scene": "The half eaten cucumber held still in the monkey's hands, seen very close, entirely unchanged and ordinary",
+      "characters": [
+        "bandar"
+      ],
+      "camera": "push",
+      "palette": "neutral flat light, nothing dramatic"
+    },
+    {
+      "text": "फ़र्क बस ये पड़ा कि अब उसे पता चल गया कि बगल में कुछ बेहतर है।",
+      "scene": "The two cages seen from a distance with the narrow empty gap between them running down the centre of the frame",
+      "characters": [],
+      "camera": "pull",
+      "palette": "cool symmetrical light, the gap darkest"
+    },
+    {
+      "text": "साइकोलॉजी में इसे इनइक्वालिटी अवर्ज़न बोलते हैं।",
+      "scene": "The two cages still side by side, now lit only from one side so one cage is bright and the other falls into shadow",
+      "characters": [],
+      "camera": "push",
+      "palette": "split lighting, warm against cold"
+    },
+    {
+      "text": "हम ये नहीं देखते कि अपने पास कितना है। हम गैप देखते हैं।",
+      "scene": "A young man standing at a window at night seen from behind, the lit windows of a taller building opposite filling the view",
+      "characters": [
+        "aadmi"
+      ],
+      "camera": "push",
+      "palette": "dark room, many small warm windows across the gap"
+    },
+    {
+      "text": "तुम्हारी सैलरी कल भी उतनी थी, आज भी उतनी ही है।",
+      "scene": "A phone held in a dark room showing a plain banking balance screen, the glow on the fingers",
+      "characters": [],
+      "camera": "push",
+      "palette": "cold screen blue in a near black room"
+    },
+    {
+      "text": "फिर भी कल रात एक पोस्ट देखकर तुम्हारी नींद उड़ गई।",
+      "scene": "A young man lying awake on his back in bed at night seen from above, the lit phone resting on his chest",
+      "characters": [
+        "aadmi"
+      ],
+      "camera": "pull",
+      "palette": "deep blue night, one small cold glow"
+    },
+    {
+      "text": "फिर स्कूल का वो एवरेज सा लड़का दिखा, जो आज तुमसे कई गुना कमा रहा है।",
+      "scene": "A hand holding a phone above a plate of simple home cooked food, the screen showing an expensive car and a glass office tower",
+      "characters": [],
+      "camera": "push",
+      "palette": "warm room invaded by cold screen light"
+    },
+    {
+      "text": "रिलेशनशिप भी मस्त चल रही थी, जब तक किसी की फोटो सामने नहीं आई।",
+      "scene": "A phone screen showing a happy couple's photograph, held by a single hand in an otherwise empty dim room",
+      "characters": [],
+      "camera": "push",
+      "palette": "bright warm photo inside a cold dark frame"
+    },
+    {
+      "text": "तुम्हारी लाइफ में कुछ बुरा नहीं हुआ। बस कंपैरिज़न आ गया।",
+      "scene": "The same kitchen table seen from the same angle as the dinner shot, the food untouched and gone cold, the chair pushed back and empty",
+      "characters": [],
+      "camera": "pull",
+      "palette": "the same warm room now looking grey and still"
+    },
+    {
+      "text": "जो कंपैरिज़न बोलता है \"मैं कम हूँ\", वो तुमसे कुछ छीन लेता है।",
+      "scene": "A small figure seen from behind standing at the foot of an enormous shadow stretching far above him, his shoulders dropped",
+      "characters": [
+        "aadmi"
+      ],
+      "camera": "pull",
+      "palette": "heavy blue shadow swallowing a small warm figure"
+    },
+    {
+      "text": "जो कंपैरिज़न पूछता है \"उसने अलग क्या किया\", वो तुम्हें कुछ देकर जाता है।",
+      "scene": "The same figure seen from behind at a desk with a notebook open and a pen in hand, one warm lamp lighting the page",
+      "characters": [
+        "aadmi"
+      ],
+      "camera": "push",
+      "palette": "focused warm pool of light in a calm dark room"
+    },
+    {
+      "text": "सीखो उनसे, पूरा सीखो। पर अपनी खुशी की चाबी उनके हाथ में मत दो।",
+      "scene": "A young man standing on a rooftop at dawn seen from behind, the city spread out below, his phone face down on the parapet beside him",
+      "characters": [
+        "aadmi"
+      ],
+      "camera": "pull",
+      "palette": "soft dawn gold and pale blue, open and calm"
+    },
+    {
+      "text": "आख़िरी बार किसकी पोस्ट देखकर तुम्हारा मूड खराब हुआ था? नीचे बताओ।",
+      "scene": "Close on the phone lying face down on the stone parapet with morning light falling across it",
+      "characters": [],
+      "camera": "push",
+      "palette": "warm morning light on cool stone"
+    }
+  ],
+  "sfx": [
+    {
+      "beat": 1,
+      "effect": "sting",
+      "gain": 0.9
+    },
+    {
+      "beat": 2,
+      "effect": "subdrop",
+      "gain": 0.7
+    },
+    {
+      "beat": 4,
+      "effect": "whoosh",
+      "gain": 0.5
+    },
+    {
+      "beat": 5,
+      "effect": "roomtone",
+      "gain": 0.6
+    },
+    {
+      "beat": 10,
+      "effect": "heartslow",
+      "gain": 0.7
+    },
+    {
+      "beat": 12,
+      "effect": "drone",
+      "gain": 0.6
+    },
+    {
+      "beat": 13,
+      "effect": "bell",
+      "gain": 0.6
+    },
+    {
+      "beat": 15,
+      "effect": "roomtone",
+      "gain": 0.7
+    },
+    {
+      "beat": 16,
+      "effect": "notify",
+      "gain": 0.8
+    },
+    {
+      "beat": 17,
+      "effect": "notify",
+      "gain": 0.6
+    },
+    {
+      "beat": 19,
+      "effect": "breath",
+      "gain": 0.6
+    },
+    {
+      "beat": 21,
+      "effect": "riser",
+      "gain": 0.5,
+      "offset": -2.0
+    },
+    {
+      "beat": 22,
+      "effect": "gust",
+      "gain": 0.5
+    }
+  ],
+  "yt_title": "Khire wala bandar",
+  "yt_description": "Ek bandar khush hokar kheera kha raha tha. Phir usne dekha ki bagal wale ko usi kaam ke badle angoor mila hai.\n\nKheera kharab nahi hua tha. Bas tulna aa gayi thi.\n\nSaikologi mein ise inequality aversion kehte hain - aur ye sirf bandaron ke saath nahi hota.\n\n#psychology #hindi #relatable #mindset",
+  "ig_caption": "Kheera kharab nahi hua tha.\nBas bagal wale ko angoor mil gaya tha.\n\nHum ye nahi naapte ki hamare paas kitna hai.\nHum faasla naapte hain.\n\n👇 Aakhri baar kiski post dekhkar tumhara din kharab hua tha?\n.\n.\n.\n#psychology #hindi #relatable #mindset #reelsindia",
+  "hashtags": [
+    "#shorts",
+    "#psychology",
+    "#hindi",
+    "#relatable",
+    "#mindset"
+  ]
+}

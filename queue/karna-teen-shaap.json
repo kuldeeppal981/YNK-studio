@@ -1,0 +1,906 @@
+{
+  "video_id": "karna-teen-shaap",
+  "title": "Karna Ke Teen Shaap",
+  "niche": "mystery",
+  "aspect": "16:9",
+  "style": "Epic painterly 2D illustration in the spirit of classical Indian miniature and mural art, but cinematic - deep saturated earth colours, ochre and terracotta, deep indigo night, gold leaf warmth where the divine touches the frame, strong directional light and long shadows, fine linework, visible brush texture, subtle film grain. Ancient India: river ghats, forest ashrams, chariots, armour, open battlefields. Dignified and reverent, never cartoonish and never gory. Horizontal 16:9 composition with real depth, subject placed with clear headroom for captions along the lower edge. No text, no numbers, no letters, no watermark, no logos anywhere in the image.",
+  "characters": [
+    {
+      "id": "karna",
+      "name": "Karna",
+      "description": "A tall warrior with sun-bronzed skin, broad shoulders, long dark hair tied back, a short beard, steady calm eyes carrying old hurt, golden armour fused to his chest like part of his body and golden earrings, a deep crimson and gold dhoti, a great bow always near him"
+    },
+    {
+      "id": "parshuram",
+      "name": "Parshuram",
+      "description": "An ancient sage-warrior, matted hair piled high and streaked white, a long white beard, fierce deep-set eyes, a bare weathered torso with ash marks, a simple saffron cloth, an axe never far from his hand"
+    },
+    {
+      "id": "kunti",
+      "name": "Kunti",
+      "description": "A woman of noble bearing, first shown at sixteen and later in her fifties, long dark hair, a dignified sorrowful face, pale cream and deep red garments with modest gold at the throat"
+    }
+  ],
+  "beats": [
+    {
+      "text": "तीन शाप। तीन अलग लोगों से। तीन अलग मोड़ पर। और तीनों एक ही दिन फले।",
+      "scene": "A vast battlefield at dusk seen wide, a single chariot standing still in the middle distance, dust hanging in low golden light",
+      "characters": [],
+      "camera": "push",
+      "palette": "deep gold dusk, long shadows, ochre dust"
+    },
+    {
+      "text": "उस दिन महाभारत का सत्रहवाँ दिन था। और उस दिन जो मरा, उसका अंत जन्म से पहले लिखा जा चुका था।",
+      "scene": "A warrior's great bow lying on churned battlefield earth, a broken chariot wheel half sunk beside it, nothing else in frame",
+      "characters": [],
+      "camera": "pull",
+      "palette": "dusty ochre and iron grey, one warm glint on the bow"
+    },
+    {
+      "text": "कहानी शुरू होती है एक लड़की से, जिसे एक ऋषि ने वरदान दिया था।",
+      "scene": "A young princess kneeling before a travelling sage in a palace courtyard at morning, receiving a blessing with folded hands",
+      "characters": [
+        "kunti"
+      ],
+      "camera": "push",
+      "palette": "soft morning ochre, pale stone, warm cream"
+    },
+    {
+      "text": "कुंती। उसने उत्सुकता में सूर्य का आह्वान किया। और उसे एक पुत्र मिला।",
+      "scene": "The same young woman standing at a high window as overwhelming golden light pours in over her, her hand raised against its brightness",
+      "characters": [
+        "kunti"
+      ],
+      "camera": "push",
+      "palette": "blinding gold light flooding a dim stone room"
+    },
+    {
+      "text": "वो अविवाहित थी। समाज क्या कहता, ये डर उस ममता से बड़ा निकला।",
+      "scene": "The young woman alone in a dark chamber holding a swaddled infant, her face turned away from him toward the door",
+      "characters": [
+        "kunti"
+      ],
+      "camera": "push",
+      "palette": "deep indigo shadow, one small lamp, almost no colour"
+    },
+    {
+      "text": "उसने बच्चे को एक टोकरी में रखा और नदी में बहा दिया।",
+      "scene": "A woven basket drifting out into a wide dark river at night, the small figure of a woman on the ghat steps growing distant behind it",
+      "characters": [],
+      "camera": "pull",
+      "palette": "night indigo water, one warm point of lamplight on the shore"
+    },
+    {
+      "text": "उस बच्चे के शरीर पर जन्म से कवच था, और कानों में कुंडल।",
+      "scene": "Close on the sleeping infant inside the basket, faint golden armour visible across his chest and small gold rings at his ears",
+      "characters": [],
+      "camera": "push",
+      "palette": "dark water around a single pool of gold light"
+    },
+    {
+      "text": "टोकरी बहती रही। और एक रथ चलाने वाले, अधिरथ, ने उसे उठा लिया।",
+      "scene": "A man in simple charioteer's clothes wading knee deep into the river at dawn, lifting the basket out with both arms",
+      "characters": [],
+      "camera": "push",
+      "palette": "pale dawn gold on water, soft and hopeful"
+    },
+    {
+      "text": "उसने उसे अपना बेटा माना। नाम दिया—कर्ण।",
+      "scene": "A modest home interior where the charioteer and his wife look down at the infant laid on a simple cloth, lit by a clay lamp",
+      "characters": [],
+      "camera": "push",
+      "palette": "warm lamp gold, humble earth tones"
+    },
+    {
+      "text": "कर्ण बड़ा हुआ, और धनुष उठाया। लेकिन हर जगह एक ही सवाल पीछा करता रहा।",
+      "scene": "A young man drawing a bow alone in an open field at sunrise, his form perfect, nobody watching him",
+      "characters": [
+        "karna"
+      ],
+      "camera": "pan_r",
+      "palette": "clean sunrise gold across open grass"
+    },
+    {
+      "text": "तू किसका बेटा है?",
+      "scene": "A circle of faces turned toward the camera in judgement, their expressions cold, the viewer standing where the young man stands",
+      "characters": [],
+      "camera": "push",
+      "palette": "harsh flat daylight, unkind and exposing"
+    },
+    {
+      "text": "प्रतियोगिता के मैदान में उसने अर्जुन जैसा ही हर काम कर दिखाया।",
+      "scene": "A great arena of stone tiers packed with spectators, a lone archer at its centre mid release, the arrow streaking across the frame",
+      "characters": [
+        "karna"
+      ],
+      "camera": "pull",
+      "palette": "bright arena daylight, red and ochre banners"
+    },
+    {
+      "text": "लेकिन तालियों की जगह सवाल आया—तेरा खून क्या है? तू तो सूत पुत्र है।",
+      "scene": "The arena gone silent, the archer standing alone at its centre with the crowd risen and pointing, the space around him empty",
+      "characters": [
+        "karna"
+      ],
+      "camera": "pull",
+      "palette": "daylight drained of warmth, dust rising"
+    },
+    {
+      "text": "उसी भीड़ में एक आदमी खड़ा हुआ। दुर्योधन।",
+      "scene": "A richly dressed prince rising from the royal tier with one arm raised, the crowd around him turning to look",
+      "characters": [],
+      "camera": "push",
+      "palette": "deep royal crimson and gold against grey stone"
+    },
+    {
+      "text": "उसने कहा—अगर राजा होना ज़रूरी है, तो आज से ये अंग का राजा है।",
+      "scene": "A crown being lowered onto the archer's head in the middle of the arena, the two men facing each other closely",
+      "characters": [
+        "karna"
+      ],
+      "camera": "push",
+      "palette": "gold crown catching hard light, crimson around it"
+    },
+    {
+      "text": "उस एक पल ने कर्ण को जीवन भर के लिए बाँध दिया। एहसान, जो आख़िर तक नहीं उतरा।",
+      "scene": "The two men clasping forearms, and a fine golden thread drawn around their joined hands binding them together",
+      "characters": [
+        "karna"
+      ],
+      "camera": "push",
+      "palette": "warm gold on skin, everything beyond them in shadow"
+    },
+    {
+      "text": "अब कर्ण को गुरु चाहिए था। लेकिन द्रोण ने मना कर दिया—तू क्षत्रिय नहीं है।",
+      "scene": "A teacher's hall where an older guru turns his back on a standing young man, students seated between them looking down",
+      "characters": [
+        "karna"
+      ],
+      "camera": "pull",
+      "palette": "cool shaded hall, one shaft of light on the rejected figure"
+    },
+    {
+      "text": "फिर वो उस आदमी के पास गया जो दुनिया का सबसे बड़ा धनुर्धर माना जाता था।",
+      "scene": "A lone figure climbing a steep forest path toward a distant hilltop ashram wreathed in mist",
+      "characters": [
+        "karna"
+      ],
+      "camera": "push",
+      "palette": "deep forest green and grey mist, cool and remote"
+    },
+    {
+      "text": "परशुराम। जो सिर्फ़ ब्राह्मणों को सिखाते थे।",
+      "scene": "An ancient sage seated on a tiger skin before a fire at his ashram, his axe planted in the earth beside him",
+      "characters": [
+        "parshuram"
+      ],
+      "camera": "push",
+      "palette": "firelit ochre on a weathered face, deep green dark behind"
+    },
+    {
+      "text": "और कर्ण ने वही कहा जो उसे कहना पड़ा। उसने कहा—मैं ब्राह्मण हूँ।",
+      "scene": "The young man kneeling before the seated sage with folded hands, his eyes lowered, firelight on both their faces",
+      "characters": [
+        "karna",
+        "parshuram"
+      ],
+      "camera": "push",
+      "palette": "firelit gold and deep shadow"
+    },
+    {
+      "text": "सालों तक उसने सीखा। और इतना अच्छा सीखा कि गुरु को उस पर गर्व होने लगा।",
+      "scene": "The two training together in a forest clearing at different seasons shown in one frame, the student growing surer each time",
+      "characters": [
+        "karna",
+        "parshuram"
+      ],
+      "camera": "pan_r",
+      "palette": "green forest light shifting from spring to dry gold"
+    },
+    {
+      "text": "उसने ब्रह्मास्त्र तक सीख लिया—वो विद्या जो गिने-चुने लोगों के पास थी।",
+      "scene": "The sage guiding the young man's hands on a drawn bow as a point of white light gathers at the arrowhead",
+      "characters": [
+        "karna",
+        "parshuram"
+      ],
+      "camera": "push",
+      "palette": "cold white divine light against warm forest gold"
+    },
+    {
+      "text": "एक दोपहर परशुराम उसकी गोद में सिर रखकर सो गए।",
+      "scene": "The old sage asleep with his head resting on the young man's thigh under a large tree, afternoon light dappled over them",
+      "characters": [
+        "karna",
+        "parshuram"
+      ],
+      "camera": "pull",
+      "palette": "warm dappled green gold, utterly peaceful"
+    },
+    {
+      "text": "तभी एक कीड़ा उसकी जाँघ में घुसने लगा। खून बहने लगा।",
+      "scene": "Close on the seated man's thigh where a dark insect has burrowed, a thin line of blood running down his leg",
+      "characters": [],
+      "camera": "push",
+      "palette": "dappled light on skin, one deep red line"
+    },
+    {
+      "text": "कर्ण हिला नहीं। अगर वो हिलता, तो गुरु की नींद टूट जाती।",
+      "scene": "Close on the young man's face, jaw clenched, eyes shut tight, absolutely still",
+      "characters": [
+        "karna"
+      ],
+      "camera": "push",
+      "palette": "dappled gold on a face holding still through pain"
+    },
+    {
+      "text": "फिर खून परशुराम के चेहरे तक पहुँच गया। और वो जाग गए।",
+      "scene": "The old sage's eyes opening, a smear of blood on his cheek, his expression shifting from sleep to understanding",
+      "characters": [
+        "parshuram"
+      ],
+      "camera": "push",
+      "palette": "sudden sharp daylight on a waking face, red mark on skin"
+    },
+    {
+      "text": "उन्होंने देखा और समझ गए। इतना दर्द एक ब्राह्मण नहीं सह सकता।",
+      "scene": "The old sage risen and standing over the seated young man, the forest light gone hard and cold around them",
+      "characters": [
+        "karna",
+        "parshuram"
+      ],
+      "camera": "pull",
+      "palette": "the warm dapple turned to cold hard light"
+    },
+    {
+      "text": "उन्होंने कहा—तूने मुझसे झूठ बोला। मेरी विद्या चोरी से ली।",
+      "scene": "The sage speaking with one hand raised, the young man on his knees before him with his head bowed",
+      "characters": [
+        "karna",
+        "parshuram"
+      ],
+      "camera": "push",
+      "palette": "harsh grey green, no gold left anywhere"
+    },
+    {
+      "text": "और फिर वो शाप आया जो सत्रहवें दिन तक इंतज़ार करने वाला था।",
+      "scene": "A close view of the sage's hand extended in judgement, the air around it rippling as if burnt",
+      "characters": [],
+      "camera": "push",
+      "palette": "colour draining toward ash grey"
+    },
+    {
+      "text": "जिस दिन तुझे इस विद्या की सबसे ज़्यादा ज़रूरत होगी, उस दिन तू इसे भूल जाएगा।",
+      "scene": "The young man alone in the empty clearing after the sage has gone, the white light that once gathered at his arrow now absent",
+      "characters": [
+        "karna"
+      ],
+      "camera": "pull",
+      "palette": "flat colourless forest light, the gold gone"
+    },
+    {
+      "text": "कुछ साल बाद कर्ण एक जंगल में अभ्यास कर रहा था।",
+      "scene": "A warrior practising archery alone at the edge of a wood, arrows planted in the ground beside him",
+      "characters": [
+        "karna"
+      ],
+      "camera": "pan_l",
+      "palette": "warm late afternoon gold through trees"
+    },
+    {
+      "text": "एक बाण चला। और वो किसी जानवर को लगा।",
+      "scene": "An arrow in flight crossing the frame between trees, its target not yet visible",
+      "characters": [],
+      "camera": "pan_r",
+      "palette": "golden forest light, one dark streak across it"
+    },
+    {
+      "text": "वो एक ब्राह्मण की गाय थी। उसकी इकलौती गाय।",
+      "scene": "A cow lying still in forest grass, an old Brahmin kneeling beside her with his hand on her neck",
+      "characters": [],
+      "camera": "push",
+      "palette": "warm grass gold, the scene gone quiet"
+    },
+    {
+      "text": "कर्ण दौड़कर आया। उसने माफ़ी माँगी, और बदले में सब कुछ देने को कहा।",
+      "scene": "The warrior kneeling before the old Brahmin with his hands open and empty, his bow set down on the ground behind him",
+      "characters": [
+        "karna"
+      ],
+      "camera": "push",
+      "palette": "low warm light, two figures close together"
+    },
+    {
+      "text": "सोना, गायें, ज़मीन—जो माँगो। लेकिन उस आदमी ने कुछ नहीं माँगा।",
+      "scene": "The Brahmin standing and turning away from a spread of offered gold and cloth laid on the grass, untouched",
+      "characters": [],
+      "camera": "pull",
+      "palette": "warm gold on the offerings, the man walking into shadow"
+    },
+    {
+      "text": "उसने सिर्फ़ इतना कहा—ये गाय बेबस थी। तू भी बेबस होकर मरेगा।",
+      "scene": "Close on the old Brahmin's face in profile, grief and anger together, not looking at the warrior",
+      "characters": [],
+      "camera": "push",
+      "palette": "cold evening blue arriving over the gold"
+    },
+    {
+      "text": "जिस दिन तू सबसे असहाय होगा, उसी दिन तेरा अंत होगा।",
+      "scene": "The warrior left kneeling alone in the darkening forest, the fallen cow a dim shape behind him",
+      "characters": [
+        "karna"
+      ],
+      "camera": "pull",
+      "palette": "blue dusk swallowing the last warm light"
+    },
+    {
+      "text": "तीसरी बार कहानी एक छोटी सी लड़की से शुरू होती है।",
+      "scene": "A small girl standing on a village path with an empty clay pot tipped over at her feet, a dark stain in the earth",
+      "characters": [],
+      "camera": "push",
+      "palette": "warm dusty village ochre, soft afternoon"
+    },
+    {
+      "text": "उसका घी ज़मीन पर गिर गया था। वो रो रही थी, क्योंकि घर पर डाँट पड़ती।",
+      "scene": "The girl crouched over the spilled patch with both hands pressed to the earth, crying",
+      "characters": [],
+      "camera": "push",
+      "palette": "warm ochre dust, one small figure"
+    },
+    {
+      "text": "कर्ण वहाँ से गुज़र रहा था। उसने कहा—रो मत, मैं तुझे नया घी दिला देता हूँ।",
+      "scene": "The warrior crouched down to the girl's height on the path, speaking gently with one hand toward her",
+      "characters": [
+        "karna"
+      ],
+      "camera": "push",
+      "palette": "warm gold on two figures, tender and ordinary"
+    },
+    {
+      "text": "लड़की बोली—मुझे नया नहीं चाहिए। मुझे वही चाहिए जो माँ ने दिया था।",
+      "scene": "Close on the girl's face looking up, tear streaked and stubborn, refusing",
+      "characters": [],
+      "camera": "push",
+      "palette": "soft warm light on a child's face"
+    },
+    {
+      "text": "और कर्ण ने वो किया जो शायद उसे नहीं करना चाहिए था।",
+      "scene": "The warrior's hands closing around a fistful of wet earth, gripping it hard",
+      "characters": [],
+      "camera": "push",
+      "palette": "dark wet earth in strong hands, light narrowing"
+    },
+    {
+      "text": "उसने मिट्टी को अपनी मुट्ठी में भींच लिया, जब तक घी वापस न निकल आया।",
+      "scene": "Ghee running from between the warrior's clenched fists back into the girl's clay pot held below",
+      "characters": [],
+      "camera": "push",
+      "palette": "pale gold liquid against dark soil"
+    },
+    {
+      "text": "लड़की खुश हो गई। लेकिन उस मिट्टी के नीचे कोई और भी थी।",
+      "scene": "The girl walking away happy with her pot, and the ground where the earth was squeezed shown cracked and disturbed behind her",
+      "characters": [],
+      "camera": "pull",
+      "palette": "warm light ahead, the broken ground in shadow"
+    },
+    {
+      "text": "धरती। जिसने वो दर्द सहा था।",
+      "scene": "A wide low view of the land itself at dusk, cracked and vast, the horizon heavy",
+      "characters": [],
+      "camera": "pull",
+      "palette": "deep earth red under a bruised evening sky"
+    },
+    {
+      "text": "और उसने कहा—जिस दिन तुझे सबसे ज़्यादा ज़रूरत होगी, मैं तेरे रथ का पहिया पकड़ लूँगी।",
+      "scene": "A chariot wheel resting on bare earth with the soil visibly closing around its rim",
+      "characters": [],
+      "camera": "push",
+      "palette": "dark earth gripping iron, last red light"
+    },
+    {
+      "text": "अब तीनों शाप तैयार थे। और तीनों एक ही दिन का इंतज़ार कर रहे थे।",
+      "scene": "Three distant figures standing far apart on an empty plain at dusk, facing the same direction",
+      "characters": [],
+      "camera": "pull",
+      "palette": "flat dusk, three small silhouettes, huge sky"
+    },
+    {
+      "text": "लेकिन उससे पहले, कर्ण से कुछ और भी छीना जाना था।",
+      "scene": "The warrior asleep, the golden armour on his chest catching faint light",
+      "characters": [
+        "karna"
+      ],
+      "camera": "push",
+      "palette": "night blue with gold glinting on armour"
+    },
+    {
+      "text": "इंद्र जानते थे कि जब तक कवच-कुंडल हैं, कर्ण को कोई मार नहीं सकता।",
+      "scene": "A figure of a god standing among clouds looking down at a lit battlefield far below",
+      "characters": [],
+      "camera": "pull",
+      "palette": "cold cloud grey with one warm point far below"
+    },
+    {
+      "text": "और कर्ण का एक नियम था—सुबह सूर्य को जल देने के बाद वो किसी को मना नहीं करता था।",
+      "scene": "The warrior standing waist deep in a river at sunrise, pouring water from his cupped hands toward the sun",
+      "characters": [
+        "karna"
+      ],
+      "camera": "push",
+      "palette": "full sunrise gold on water, reverent"
+    },
+    {
+      "text": "इंद्र ब्राह्मण का रूप लेकर आए। और उन्होंने वही माँगा जो माँगा नहीं जाता।",
+      "scene": "An old Brahmin standing on the riverbank with one hand extended toward the warrior in the water",
+      "characters": [
+        "karna"
+      ],
+      "camera": "push",
+      "palette": "sunrise gold with one figure standing in shadow"
+    },
+    {
+      "text": "सूर्य ने कर्ण को पहले ही चेता दिया था। कर्ण जानता था कि सामने कौन है।",
+      "scene": "The sun itself low on the horizon, enormous, its light falling directly on the warrior's face",
+      "characters": [
+        "karna"
+      ],
+      "camera": "push",
+      "palette": "overwhelming gold, almost white at the centre"
+    },
+    {
+      "text": "फिर भी उसने अपने शरीर से कवच उतारा, और कानों से कुंडल।",
+      "scene": "The warrior pulling the golden armour away from his own chest with both hands, blood at its edges",
+      "characters": [
+        "karna"
+      ],
+      "camera": "push",
+      "palette": "gold leaving skin, red beneath it, morning light hard"
+    },
+    {
+      "text": "क्योंकि जो माँगा गया, वो दिया गया। यही उसकी पहचान थी।",
+      "scene": "The warrior standing bare chested in the river holding out the armour, his face calm",
+      "characters": [
+        "karna"
+      ],
+      "camera": "pull",
+      "palette": "plain morning light on bare skin, the gold now in his hands"
+    },
+    {
+      "text": "इंद्र ने बदले में एक अस्त्र दिया। वासवी शक्ति। लेकिन सिर्फ़ एक बार चलने वाला।",
+      "scene": "A single spear of white fire being placed into the warrior's hands, its light sharp and cold",
+      "characters": [
+        "karna"
+      ],
+      "camera": "push",
+      "palette": "cold white weapon light against warm morning"
+    },
+    {
+      "text": "वो अस्त्र उसने अर्जुन के लिए बचा रखा था। लेकिन युद्ध ने वो मौका नहीं दिया।",
+      "scene": "A night battlefield lit by burning oil, a vast demonic figure wreaking havoc among fleeing soldiers",
+      "characters": [],
+      "camera": "pan_r",
+      "palette": "night battle, orange fire against black"
+    },
+    {
+      "text": "घटोत्कच सेना काट रहा था। और कर्ण को वो अस्त्र उसी रात चलाना पड़ा।",
+      "scene": "The spear of white fire streaking upward across a black sky toward the huge figure",
+      "characters": [],
+      "camera": "up",
+      "palette": "white fire tearing through night black"
+    },
+    {
+      "text": "अगली सुबह कर्ण के पास कवच भी नहीं था, और अस्त्र भी नहीं।",
+      "scene": "The warrior seated alone at dawn in plain armour, the empty place on his chest where the gold used to be",
+      "characters": [
+        "karna"
+      ],
+      "camera": "push",
+      "palette": "pale grey dawn, no gold anywhere in frame"
+    },
+    {
+      "text": "सत्रहवाँ दिन। कर्ण और अर्जुन आमने-सामने।",
+      "scene": "Two chariots facing each other across a wide open battlefield, dust rising between them",
+      "characters": [],
+      "camera": "pull",
+      "palette": "harsh noon light, ochre dust, iron grey"
+    },
+    {
+      "text": "दोनों बराबर थे। और एक पल आया जब कर्ण को सब खत्म करने का मौका मिला।",
+      "scene": "The warrior drawing his great bow fully, his aim steady, the opposing chariot visible far down the field",
+      "characters": [
+        "karna"
+      ],
+      "camera": "push",
+      "palette": "hard noon gold on armour and taut bowstring"
+    },
+    {
+      "text": "उसने ब्रह्मास्त्र के लिए धनुष उठाया।",
+      "scene": "Close on the drawn arrow at full tension, the warrior's lips parting to speak",
+      "characters": [],
+      "camera": "push",
+      "palette": "bright hard light on iron and skin"
+    },
+    {
+      "text": "और उसी पल उसे मंत्र याद नहीं आया।",
+      "scene": "Close on the warrior's face, his eyes searching, the certainty gone out of them",
+      "characters": [
+        "karna"
+      ],
+      "camera": "push",
+      "palette": "light flattening, colour pulling back from his face"
+    },
+    {
+      "text": "जंगल में दी गई वो सज़ा, सालों बाद, ठीक उसी पल पहुँच गई थी।",
+      "scene": "A brief return to the forest clearing with the old sage's hand still raised, drawn faint as a memory over the battlefield",
+      "characters": [],
+      "camera": "push",
+      "palette": "faded green memory bleeding into battlefield ochre"
+    },
+    {
+      "text": "और तभी रथ हिला।",
+      "scene": "A chariot wheel caught mid turn, the earth around it beginning to give way",
+      "characters": [],
+      "camera": "push",
+      "palette": "ochre dust, iron, the ground darkening around the rim"
+    },
+    {
+      "text": "पहिया ज़मीन में धँस गया। धरती ने अपना वादा निभाया।",
+      "scene": "The wheel sunk deep into the earth up to its axle, the soil closed tight around it",
+      "characters": [],
+      "camera": "push",
+      "palette": "dark earth swallowing iron, harsh light above"
+    },
+    {
+      "text": "कर्ण रथ से उतरा। उसने पहिया निकालने की कोशिश की।",
+      "scene": "The warrior down on the ground with both hands under the sunken wheel, straining upward, his bow left behind on the chariot",
+      "characters": [
+        "karna"
+      ],
+      "camera": "pull",
+      "palette": "hard noon light on a bent back and dark soil"
+    },
+    {
+      "text": "और उसी हालत में वो असहाय हो गया। जैसे वो गाय हुई थी।",
+      "scene": "A wide view of the warrior crouched at his wheel, weaponless, the opposing chariot visible far behind him",
+      "characters": [
+        "karna"
+      ],
+      "camera": "pull",
+      "palette": "flat exposing daylight, no cover anywhere"
+    },
+    {
+      "text": "उसने अर्जुन से कहा—रुक जाओ। ये युद्ध का नियम है।",
+      "scene": "The warrior looking up from the ground with one hand raised toward the far chariot, asking",
+      "characters": [
+        "karna"
+      ],
+      "camera": "push",
+      "palette": "hard light on an upturned face and a raised palm"
+    },
+    {
+      "text": "और कृष्ण ने पूछा—नियम उस दिन कहाँ था, जब एक अकेली औरत को भरी सभा में घसीटा गया था?",
+      "scene": "A charioteer figure in profile against bright sky, speaking without turning his head, calm and immovable",
+      "characters": [],
+      "camera": "push",
+      "palette": "backlit silhouette against white sky, no warmth"
+    },
+    {
+      "text": "उस दिन कहाँ था, जब छह लोगों ने मिलकर एक लड़के को घेरकर मारा था?",
+      "scene": "A brief faded memory of several armed figures closing in around one young warrior, drawn like an old mural",
+      "characters": [],
+      "camera": "push",
+      "palette": "faded mural ochre, memory thin and dry"
+    },
+    {
+      "text": "बाण चला। और कर्ण वहीं गिर गया, अपने पहिए के पास।",
+      "scene": "The battlefield from far above, one fallen figure beside a sunken chariot wheel, dust settling around him",
+      "characters": [],
+      "camera": "pull",
+      "palette": "high noon light, vast empty ochre ground"
+    },
+    {
+      "text": "तीन शाप। एक ही दिन। एक के बाद एक, ठीक उसी क्रम में जैसे बुने गए थे।",
+      "scene": "Three faint figures standing over the fallen warrior, drawn as translucent memory, then nothing",
+      "characters": [],
+      "camera": "pull",
+      "palette": "pale ghosted figures over ochre ground"
+    },
+    {
+      "text": "युद्ध के बाद कुंती उस शरीर के पास आई।",
+      "scene": "An older woman in cream and red walking slowly across an emptied battlefield at dusk toward a covered body",
+      "characters": [
+        "kunti"
+      ],
+      "camera": "push",
+      "palette": "grey dusk over a cleared field, one figure walking"
+    },
+    {
+      "text": "और तब पांडवों को पता चला कि जिसे उन्होंने सूत पुत्र कहा था, वो उनका बड़ा भाई था।",
+      "scene": "The woman kneeling beside the body with her hand on its chest, several armoured men standing frozen behind her",
+      "characters": [
+        "kunti"
+      ],
+      "camera": "pull",
+      "palette": "cold dusk blue with one last red line on the horizon"
+    },
+    {
+      "text": "कर्ण ने अपनी पूरी ज़िंदगी एक सवाल का जवाब देने में बिता दी—तू किसका बेटा है?",
+      "scene": "The river from the opening shown again at dusk, empty now, the ghat steps bare",
+      "characters": [],
+      "camera": "pull",
+      "palette": "deep indigo water, the last of the light going"
+    },
+    {
+      "text": "और जवाब उसे उस दिन मिला जिस दिन वो सुन नहीं सकता था।",
+      "scene": "The empty basket from the opening shot resting on the riverbank in the dark, nothing in it",
+      "characters": [],
+      "camera": "push",
+      "palette": "night indigo, one faint reflection on water"
+    },
+    {
+      "text": "आपको क्या लगता है—कर्ण के साथ जो हुआ, वो उसके कर्मों का फल था, या उसके जन्म का?",
+      "scene": "The great bow lying alone on dark battlefield earth under a night sky full of stars",
+      "characters": [],
+      "camera": "pull",
+      "palette": "night indigo and faint starlight, one dark bow"
+    }
+  ],
+  "sfx": [
+    {
+      "beat": 1,
+      "effect": "nagada",
+      "gain": 0.7
+    },
+    {
+      "beat": 2,
+      "effect": "subdrop",
+      "gain": 0.8
+    },
+    {
+      "beat": 4,
+      "effect": "bansuri",
+      "gain": 0.6
+    },
+    {
+      "beat": 6,
+      "effect": "bansuri",
+      "gain": 0.7
+    },
+    {
+      "beat": 8,
+      "effect": "bansuri",
+      "gain": 0.5
+    },
+    {
+      "beat": 11,
+      "effect": "sting",
+      "gain": 0.8
+    },
+    {
+      "beat": 12,
+      "effect": "nagada",
+      "gain": 0.6
+    },
+    {
+      "beat": 13,
+      "effect": "subdrop",
+      "gain": 0.8
+    },
+    {
+      "beat": 15,
+      "effect": "shankh",
+      "gain": 0.7
+    },
+    {
+      "beat": 16,
+      "effect": "drone",
+      "gain": 0.7
+    },
+    {
+      "beat": 17,
+      "effect": "subdrop",
+      "gain": 0.6
+    },
+    {
+      "beat": 19,
+      "effect": "drone",
+      "gain": 0.7
+    },
+    {
+      "beat": 22,
+      "effect": "glass",
+      "gain": 0.6
+    },
+    {
+      "beat": 24,
+      "effect": "heartslow",
+      "gain": 0.8
+    },
+    {
+      "beat": 25,
+      "effect": "breath",
+      "gain": 0.7
+    },
+    {
+      "beat": 26,
+      "effect": "sting",
+      "gain": 0.9
+    },
+    {
+      "beat": 29,
+      "effect": "riser",
+      "gain": 0.8,
+      "offset": -2.2
+    },
+    {
+      "beat": 30,
+      "effect": "subdrop",
+      "gain": 1.0
+    },
+    {
+      "beat": 33,
+      "effect": "roomtone",
+      "gain": 0.7
+    },
+    {
+      "beat": 36,
+      "effect": "riser",
+      "gain": 0.7,
+      "offset": -2.2
+    },
+    {
+      "beat": 37,
+      "effect": "subdrop",
+      "gain": 0.9
+    },
+    {
+      "beat": 38,
+      "effect": "bansuri",
+      "gain": 0.6
+    },
+    {
+      "beat": 42,
+      "effect": "heartslow",
+      "gain": 0.6
+    },
+    {
+      "beat": 44,
+      "effect": "drone",
+      "gain": 0.8
+    },
+    {
+      "beat": 45,
+      "effect": "riser",
+      "gain": 0.7,
+      "offset": -2.2
+    },
+    {
+      "beat": 46,
+      "effect": "subdrop",
+      "gain": 1.0
+    },
+    {
+      "beat": 47,
+      "effect": "drone",
+      "gain": 0.8
+    },
+    {
+      "beat": 50,
+      "effect": "bansuri",
+      "gain": 0.6
+    },
+    {
+      "beat": 53,
+      "effect": "glass",
+      "gain": 0.7
+    },
+    {
+      "beat": 55,
+      "effect": "nagada",
+      "gain": 0.8
+    },
+    {
+      "beat": 56,
+      "effect": "dhol",
+      "gain": 0.9
+    },
+    {
+      "beat": 57,
+      "effect": "subdrop",
+      "gain": 0.7
+    },
+    {
+      "beat": 58,
+      "effect": "shankh",
+      "gain": 0.9
+    },
+    {
+      "beat": 59,
+      "effect": "nagada",
+      "gain": 0.8
+    },
+    {
+      "beat": 61,
+      "effect": "riser",
+      "gain": 0.8,
+      "offset": -2.2
+    },
+    {
+      "beat": 62,
+      "effect": "sting",
+      "gain": 1.0
+    },
+    {
+      "beat": 63,
+      "effect": "whisper",
+      "gain": 0.7
+    },
+    {
+      "beat": 64,
+      "effect": "dhol",
+      "gain": 0.9
+    },
+    {
+      "beat": 65,
+      "effect": "subdrop",
+      "gain": 1.0
+    },
+    {
+      "beat": 66,
+      "effect": "glass",
+      "gain": 0.8
+    },
+    {
+      "beat": 68,
+      "effect": "heartslow",
+      "gain": 0.8
+    },
+    {
+      "beat": 70,
+      "effect": "riser",
+      "gain": 0.9,
+      "offset": -2.2
+    },
+    {
+      "beat": 71,
+      "effect": "sting",
+      "gain": 1.0
+    },
+    {
+      "beat": 72,
+      "effect": "subdrop",
+      "gain": 1.0
+    },
+    {
+      "beat": 73,
+      "effect": "drone",
+      "gain": 0.9
+    },
+    {
+      "beat": 74,
+      "effect": "bansuri",
+      "gain": 0.7
+    },
+    {
+      "beat": 76,
+      "effect": "bansuri",
+      "gain": 0.6
+    },
+    {
+      "beat": 77,
+      "effect": "shankh",
+      "gain": 0.5
+    }
+  ],
+  "yt_title": "Karna ke teen shaap - aur wo din jab teeno ek saath fale",
+  "yt_description": "Teen shaap. Teen alag logon se. Teen alag mod par. Aur teeno ek hi din fale.\n\nMahabharat ke 17ve din jo mara, uska ant uske janm se pehle likha ja chuka tha.\n\nPEHLA SHAAP - Parshuram\nKarna ne unse vidya paane ke liye kaha ki wo Brahmin hai. Ek dopahar jab guru uski god me so rahe the, ek keeda uski jaangh me ghus gaya. Karna hila nahi - kyunki guru ki neend toot jaati. Jab khoon Parshuram ke chehre tak pahuncha, wo jaag gaye aur samajh gaye. Shaap: jis din tujhe is vidya ki sabse zyada zaroorat hogi, us din tu ise bhool jayega.\n\nDUSRA SHAAP - Brahmin ki gaay\nEk baan se uski ikloti gaay mari. Karna ne sona, gaayein, zameen - sab dene ko kaha. Brahmin ne kuch nahi liya. Shaap: ye gaay bebas thi, tu bhi bebas hokar marega.\n\nTEESRA SHAAP - Dharti\nEk ladki ka ghee zameen par gir gaya tha. Karna ne mitti ko mutthi me bheench kar ghee wapas nikala. Dharti ne wo dard saha. Shaap: jis din tujhe sabse zyada zaroorat hogi, main tere rath ka pahiya pakad lungi.\n\nAur 17ve din - mantra yaad nahi aaya, pahiya dhans gaya, aur wo bebas ho gaya. Teeno, ek ke baad ek, theek usi kram me.\n\nYuddh ke baad Kunti us shareer ke paas aayi. Aur tab Pandavon ko pata chala ki jise unhone sut putra kaha tha, wo unka bada bhai tha.\n\nAapko kya lagta hai? Comment me batao\n\n#mahabharat #karna #mythology #hindi #kurukshetra #indianmythology #story",
+  "ig_caption": "Teen shaap. Teen alag logon se. Aur teeno ek hi din fale.\n\n1. Parshuram — \"jis din tujhe is vidya ki sabse zyada zaroorat hogi, us din tu ise bhool jayega.\"\n\n2. Brahmin — \"ye gaay bebas thi. Tu bhi bebas hokar marega.\"\n\n3. Dharti — \"main tere rath ka pahiya pakad lungi.\"\n\n17va din.\n\nUsne Brahmastra ke liye dhanush uthaya — mantra yaad nahi aaya.\nRath hila — pahiya zameen me dhans gaya.\nWo utra pahiya nikalne — aur bebas ho gaya.\n\nTeeno, ek ke baad ek, theek usi kram me jaise bune gaye the.\n\nYuddh ke baad Kunti us shareer ke paas aayi.\nAur tab pata chala — jise sut putra kaha tha, wo bada bhai tha.\n\nKarna ne poori zindagi ek sawaal ka jawab dene me bita di — tu kiska beta hai?\n\nAur jawab us din mila jis din wo sun nahi sakta tha.\n.\n.\n.\n#mahabharat #karna #mythology #hindi #reelsindia",
+  "hashtags": [
+    "#mahabharat",
+    "#karna",
+    "#mythology",
+    "#hindi",
+    "#indianmythology"
+  ]
+}

@@ -1,0 +1,29 @@
+.env
+.venv/
+cache/
+output/
+__pycache__/
+*.pyc
+
+# venvs anywhere
+.venv/
+**/.venv/
+venv/
+
+# third-party ComfyUI install (own repo, venv, models)
+tools/ComfyUI/
+
+# LLM / ML model files
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.onnx
+*.gguf
+*.pkl
+models/
+
+# local tooling
+.playwright-mcp/
+.claude/

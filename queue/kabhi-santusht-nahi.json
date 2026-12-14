@@ -1,0 +1,255 @@
+{
+  "video_id": "kabhi-santusht-nahi",
+  "title": "Wo Ladka Jo Kabhi Santusht Nahi Hua",
+  "niche": "facts",
+  "style": "Premium hand-drawn 2D cartoon illustration, clean confident outlines, flat cel-shaded colour with soft gradient lighting, expressive faces and readable body language, detailed but uncluttered Indian backgrounds - small-town lanes, middle class homes, office floors, parking lots. Cinematic composition with real depth: clear foreground, middle ground and background. Warm, sincere, never cartoonish-silly. Vertical 9:16 composition, subject centred with clear headroom for captions at the bottom third. No text, no numbers, no letters, no watermark, no logos anywhere in the image.",
+  "characters": [
+    {
+      "id": "ladka",
+      "name": "Ladka",
+      "description": "An Indian man in his late twenties, medium build, short neat black hair with a slight wave at the front, warm brown eyes, clean-shaven with a soft jawline, a plain light blue collared shirt with sleeves rolled to the forearm, dark grey trousers, simple brown shoes. In childhood scenes he is the same face at about ten years old - same eyes, same hair, in a red t-shirt and khaki shorts"
+    },
+    {
+      "id": "papa",
+      "name": "Papa",
+      "description": "An Indian man in his late fifties, thin frame, silver-grey hair combed back, deep laugh lines around the eyes, a short white moustache, a cream kurta with the sleeves pushed up, brown sandals, reading glasses usually resting on his head"
+    }
+  ],
+  "beats": [
+    {
+      "text": "आख़िरी बार आप बिना कोई नई चीज़ ख़रीदे कब खुश हुए थे? सोचिए। याद भी है?",
+      "scene": "A man in his late twenties sitting alone on the edge of a bed at dusk, phone face down beside him, staring at nothing, a window of fading light behind him",
+      "characters": ["ladka"],
+      "camera": "push",
+      "palette": "muted evening blue-grey, one weak warm lamp, low contrast"
+    },
+    {
+      "text": "एक लड़के से भी यही सवाल पूछा गया था। और वो चुप रह गया।",
+      "scene": "The same man seen from behind sitting very still, his shoulders dropped, the room around him soft and out of focus",
+      "characters": ["ladka"],
+      "camera": "pull",
+      "palette": "muted evening blue-grey, low contrast"
+    },
+    {
+      "text": "बचपन में उसे लगता था—बस एक साइकिल मिल जाए, फिर मैं सबसे खुश इंसान बन जाऊँगा।",
+      "scene": "A ten year old boy in a red t-shirt pressing his palms and face against a shop window, a bright new bicycle displayed inside, afternoon sun on his back",
+      "characters": ["ladka"],
+      "camera": "push",
+      "palette": "warm golden childhood light, honey and amber, soft green shade"
+    },
+    {
+      "text": "पापा ने मेहनत करके साइकिल दिला दी। वो पूरे दिन उसे चलाता रहा। खुशी का ठिकाना नहीं था।",
+      "scene": "The boy riding the new bicycle fast down a sunlit small-town lane with his arms out wide, dust rising behind the wheels, his father watching from a doorway far behind",
+      "characters": ["ladka", "papa"],
+      "camera": "pan_r",
+      "palette": "warm golden childhood light, honey and amber, bright and cheerful"
+    },
+    {
+      "text": "लेकिन कुछ महीने बाद वही साइकिल उसे नॉर्मल लगने लगी। अब उसे बाइक चाहिए थी।",
+      "scene": "The same bicycle leaning forgotten against a wall gathering dust in a corner, the boy in the background turned away watching a motorcycle pass on the road",
+      "characters": ["ladka"],
+      "camera": "pull",
+      "palette": "golden light draining toward neutral, the warmth fading at the edges"
+    },
+    {
+      "text": "वक़्त बीतता गया। स्कूल खत्म, कॉलेज खत्म, और उसे नौकरी मिल गई।",
+      "scene": "The man now grown, walking into a glass-fronted office building among other commuters in the early morning, a lanyard around his neck",
+      "characters": ["ladka"],
+      "camera": "push",
+      "palette": "cool urban blue-grey, flat morning light, glass and concrete"
+    },
+    {
+      "text": "अब उसने सोचा—बस एक अच्छी सैलरी मिल जाए, फिर लाइफ़ सेट है।",
+      "scene": "The man at a desk in a row of identical desks, leaning back in his chair looking up at the ceiling, screens glowing faintly around him",
+      "characters": ["ladka"],
+      "camera": "up",
+      "palette": "cool office blue-grey, screen glow, no warm light anywhere"
+    },
+    {
+      "text": "सैलरी मिल गई। नए कपड़े, नए जूते, दोस्तों के साथ पार्टियाँ।",
+      "scene": "The man laughing with friends at a lit rooftop table at night, shopping bags by his chair, string lights overhead",
+      "characters": ["ladka"],
+      "camera": "pan_l",
+      "palette": "bright festive night colour, string lights, saturated and lively"
+    },
+    {
+      "text": "लेकिन धीरे-धीरे वो सब भी नॉर्मल हो गया। अब लगता था—मेरी सैलरी तो दोस्तों से कम है।",
+      "scene": "The same rooftop table but emptier and later, the man alone looking at his phone while the lights behind him look dimmer and colder",
+      "characters": ["ladka"],
+      "camera": "push",
+      "palette": "the same scene desaturated, colour drained out of it, cold and tired"
+    },
+    {
+      "text": "उसने पैसे जोड़े। सालों तक काम किया। और एक दिन उसकी ड्रीम कार घर के बाहर खड़ी थी।",
+      "scene": "A new car parked outside a modest Indian house in morning light, the man standing a few steps away just looking at it, keys in his hand",
+      "characters": ["ladka"],
+      "camera": "pull",
+      "palette": "clean bright morning, a brief return of warmth, hopeful"
+    },
+    {
+      "text": "वो कार में बैठा, इंजन स्टार्ट किया, और मुस्कुराया। बोला—भाई, अब तो मज़ा आ गया।",
+      "scene": "Close view of the man in the driver's seat with both hands on the wheel, eyes closed and smiling, warm light across his face through the windscreen",
+      "characters": ["ladka"],
+      "camera": "push",
+      "palette": "warm interior light, golden reflection on the dashboard"
+    },
+    {
+      "text": "लेकिन कुछ महीने बाद, ऑफ़िस की पार्किंग में उसने कलीग की और भी महँगी कार देखी।",
+      "scene": "An office parking level in flat fluorescent light, the man standing beside his own car looking across at a larger more expensive car two bays away",
+      "characters": ["ladka"],
+      "camera": "pan_r",
+      "palette": "flat grey fluorescent parking light, all warmth gone"
+    },
+    {
+      "text": "और पहली बार, अपनी कार उसे छोटी लगने लगी।",
+      "scene": "The man seen small in a wide frame standing between the two cars, his own looking visibly smaller beside the other, shoulders lowered",
+      "characters": ["ladka"],
+      "camera": "pull",
+      "palette": "desaturated grey, deliberately joyless"
+    },
+    {
+      "text": "एक शाम वो अपने पापा के पास बैठा था। पापा ने पूछा—बेटा, खुश है अपनी ज़िंदगी से?",
+      "scene": "A father and his grown son sitting side by side on a verandah step in the evening, two cups of tea between them, the father turned slightly toward him",
+      "characters": ["ladka", "papa"],
+      "camera": "drift",
+      "palette": "warm soft lamp light, gentle amber, calm and close"
+    },
+    {
+      "text": "लड़का हँसकर बोला—हाँ पापा, बस एक बड़ा घर हो जाए, फिर सब परफ़ेक्ट।",
+      "scene": "The son smiling easily with a small shrug, the father listening without expression, the verandah light warm around them both",
+      "characters": ["ladka", "papa"],
+      "camera": "pan_l",
+      "palette": "warm soft lamp light, gentle amber"
+    },
+    {
+      "text": "पापा कुछ देर चुप रहे। फिर बोले—",
+      "scene": "The father in profile looking out into the dark garden, not at his son, his tea gone still in his hands, a long quiet moment",
+      "characters": ["papa"],
+      "camera": "push",
+      "palette": "warm lamp light with deep soft shadow, very still"
+    },
+    {
+      "text": "जब तू छोटा था, तुझे साइकिल चाहिए थी। मिली तो तू खुश था। फिर बाइक। अब कार है।",
+      "scene": "The father speaking gently with one hand lifted, and faint translucent memories of the bicycle, a motorcycle and the car drawn like soft outlines in the air beside him",
+      "characters": ["papa"],
+      "camera": "pan_r",
+      "palette": "warm lamp light, the memory shapes in faded golden outline"
+    },
+    {
+      "text": "लेकिन मुझे बता—आख़िरी बार तू बिना किसी नई चीज़ के कब खुश हुआ था?",
+      "scene": "A close view of the father looking directly at his son, kind and unhurried, the question held in his face, everything else falling away into shadow",
+      "characters": ["papa"],
+      "camera": "push",
+      "palette": "warm lamp light tight on his face, deep shadow all around"
+    },
+    {
+      "text": "लड़का चुप हो गया। उसके पास सैलरी थी, कार थी, अच्छी जॉब थी।",
+      "scene": "The son sitting very still, his smile gone, looking down at the tea in his hands, the father out of focus beside him",
+      "characters": ["ladka"],
+      "camera": "push",
+      "palette": "warm lamp light, but cooling at the edges of the frame"
+    },
+    {
+      "text": "लेकिन पापा के सवाल का जवाब नहीं था।",
+      "scene": "The son's hands holding the cup, completely still, nothing else in the frame",
+      "characters": [],
+      "camera": "push",
+      "palette": "warm but quiet, almost monochrome amber"
+    },
+    {
+      "text": "शायद दिक्कत ये नहीं थी कि उसके पास कम था।",
+      "scene": "The man lying awake that night staring at the ceiling, the room dark, a thin strip of street light across the wall",
+      "characters": ["ladka"],
+      "camera": "up",
+      "palette": "deep night blue, one thin warm strip of street light"
+    },
+    {
+      "text": "शायद दिक्कत ये थी कि जो उसके पास था, उसकी खुशी वो बहुत जल्दी भूल जाता था।",
+      "scene": "The same man in bed, and around him faint translucent outlines of the bicycle, the rooftop lights and the car arranged like fading photographs in the dark",
+      "characters": ["ladka"],
+      "camera": "pull",
+      "palette": "deep night blue with the memories in soft fading warm outline"
+    },
+    {
+      "text": "साइकोलॉजी में इस पैटर्न को हेडोनिक अडैप्टेशन कहते हैं।",
+      "scene": "A simple clean illustration of a person walking steadily on a long treadmill that stretches off to both sides, plain neutral background, no clutter",
+      "characters": [],
+      "camera": "pan_r",
+      "palette": "calm neutral grey-blue, clean and explanatory"
+    },
+    {
+      "text": "नई चीज़ मिलने पर खुशी बढ़ती है। लेकिन वक़्त के साथ वो नॉर्मल लाइफ़ का हिस्सा बन जाती है।",
+      "scene": "A smooth line rising to a bright peak and then settling gently back down to exactly the level it started from, drawn large and simple",
+      "characters": [],
+      "camera": "pan_r",
+      "palette": "calm neutral grey-blue with one warm accent at the peak"
+    },
+    {
+      "text": "फिर दिमाग़ अगले गोल की तरफ़ भागने लगता है। नई सैलरी। नई कार। नया घर।",
+      "scene": "The same rising and settling line repeating three times across the frame, each peak a little further along, each settling back to the same level",
+      "characters": [],
+      "camera": "pan_r",
+      "palette": "calm neutral grey-blue, the warm accents getting fainter each time"
+    },
+    {
+      "text": "गोल रखना ग़लत नहीं है। लेकिन अगर खुशी हमेशा अगले माइलस्टोन पर टिकी रहेगी—",
+      "scene": "A person walking a long road toward a distant marker, and beyond that marker another, and beyond that another, receding to the horizon",
+      "characters": ["ladka"],
+      "camera": "push",
+      "palette": "neutral daylight, the distance hazy and pale"
+    },
+    {
+      "text": "तो हो सकता है आप पूरी ज़िंदगी इंतज़ार करते रह जाएँ।",
+      "scene": "The same road from high above, the figure very small on it, the markers stretching endlessly ahead with no end visible",
+      "characters": ["ladka"],
+      "camera": "up",
+      "palette": "pale washed-out daylight, emptied of colour"
+    },
+    {
+      "text": "आगे बढ़ना ज़रूरी है। लेकिन बढ़ते-बढ़ते ये भूल जाना कि आप कितना आगे आ चुके हो—यही सबसे बड़ा नुक़सान है।",
+      "scene": "The man stopped on the road and turning to look back for the first time, and behind him the whole way he has come is visible stretching far into the distance",
+      "characters": ["ladka"],
+      "camera": "pan_l",
+      "palette": "first light of sunrise arriving from behind him, warm returning"
+    },
+    {
+      "text": "अगली बार जब सोचो, बस ये मिल जाए फिर खुश हो जाऊँगा—एक सेकंड रुकना।",
+      "scene": "The man standing still on the road with his eyes closed and his face lifted slightly, early sun on him, everything around him calm",
+      "characters": ["ladka"],
+      "camera": "push",
+      "palette": "peaceful sunrise tones, warm gold and soft rose, hopeful"
+    },
+    {
+      "text": "और खुद से पूछना—क्या मैं सच में पीछे हूँ, या बस किसी और से अपनी तुलना कर रहा हूँ?",
+      "scene": "The man seen small from behind standing on the open road at sunrise, the long way he has travelled behind him and the open road ahead, both visible at once",
+      "characters": ["ladka"],
+      "camera": "pull",
+      "palette": "peaceful sunrise tones, warm gold and soft rose, wide and open"
+    }
+  ],
+  "sfx": [
+    {"beat": 3, "effect": "bell", "gain": 0.6},
+    {"beat": 4, "effect": "bell", "gain": 0.9},
+    {"beat": 6, "effect": "traffic", "gain": 0.7},
+    {"beat": 7, "effect": "keyboard", "gain": 0.6},
+    {"beat": 8, "effect": "notify", "gain": 0.8},
+    {"beat": 11, "effect": "door", "gain": 0.8},
+    {"beat": 11, "effect": "engine", "gain": 0.7, "offset": 1.2},
+    {"beat": 13, "effect": "boom", "gain": 0.9},
+    {"beat": 16, "effect": "drone", "gain": 0.7},
+    {"beat": 18, "effect": "riser", "gain": 0.8, "offset": -2.2},
+    {"beat": 20, "effect": "boom", "gain": 1.0},
+    {"beat": 28, "effect": "gust", "gain": 0.6},
+    {"beat": 30, "effect": "drone", "gain": 0.6}
+  ],
+  "yt_title": "Wo ladka jo kabhi santusht nahi hua - aur papa ka ek sawaal",
+  "yt_description": "Bachpan me use lagta tha - bas ek cycle mil jaaye, phir main duniya ka sabse khush insaan ban jaunga.\n\nCycle mili. Wo poore din chalata raha. Kuch mahine baad wahi cycle normal lagne lagi.\n\nFir bike chahiye thi. Fir achhi salary. Fir car.\n\nAur jis din dream car ghar ke bahar khadi thi, usne khud se kaha - bhai ab to maza aa gaya.\n\nKuch mahine baad office ki parking me usne colleague ki aur bhi mehengi car dekhi. Aur pehli baar apni car use choti lagne lagi.\n\nFir ek shaam papa ne ek sawaal poocha:\n\n\"Aakhri baar tu bina kisi nayi cheez ke kab khush hua tha?\"\n\nLadka chup ho gaya.\n\nPsychology me is pattern ko Hedonic Adaptation kehte hain. Nayi cheez milne par khushi badhti hai, par waqt ke saath wo normal life ka hissa ban jaati hai - aur dimaag agle goal ki taraf bhagne lagta hai.\n\nGoals rakhna galat nahi hai. Par agar khushi hamesha agle milestone par tiki rahegi, to ho sakta hai aap poori zindagi intezaar karte reh jaayein.\n\nAage badhte badhte ye bhool jaana ki aap kitna aage aa chuke ho - yahi sabse bada nuksan hai.\n\nAapka jawab kya hai? Comment me batao\n\n#shorts #psychology #hedonicadaptation #motivation #hindi #mindset #happiness",
+  "ig_caption": "\"Aakhri baar tu bina kisi nayi cheez ke kab khush hua tha?\"\n\nBachpan me use ek cycle chahiye thi.\nMili. Poore din chalata raha.\nKuch mahine baad wo normal lagne lagi.\n\nFir bike. Fir salary. Fir car.\n\nJis din dream car ghar ke bahar khadi thi, usne kaha — ab to maza aa gaya.\n\nKuch mahine baad parking me colleague ki aur mehengi car dikhi.\nAur pehli baar apni car choti lagne lagi.\n\nFir papa ne wo sawaal poocha.\n\nUske paas salary thi. Car thi. Achhi job thi.\nJawab nahi tha.\n\nPsychology me ise Hedonic Adaptation kehte hain. Nayi cheez khushi deti hai, fir normal ban jaati hai, fir dimaag agle goal par bhagta hai.\n\nGoals galat nahi hain. Par agar khushi hamesha agle milestone par tiki rahegi — to aap poori zindagi intezaar karte reh jaoge.\n\nAage badhte badhte ye bhool jaana ki aap kitna aage aa chuke ho — yahi sabse bada nuksan hai.\n.\n.\n.\n#psychology #mindset #hindi #motivation #reelsindia",
+  "hashtags": [
+    "#shorts",
+    "#psychology",
+    "#mindset",
+    "#motivation",
+    "#hindi"
+  ]
+}
