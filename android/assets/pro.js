@@ -99,7 +99,7 @@ async function inspect(everything){const out=[],seen=[],add=(text,stop)=>out.pus
    const twin=seen.find(s=>s.r.hash.filter((v,k)=>v!==r.hash[k]).length<=5&&s.r.rgb.every((v,k)=>Math.abs(v-r.rgb[k])<18));
    if(twin)add(name+': looks the same as '+twin.name);seen.push({name,r});
    if(it.clip){const black=await blackFrames(it);if(black.length)add(name+': black screen at '+black.join(', '))}}
-  catch(e){add(name+': could not be opened',true)}}
+  catch(e){add(name+': could not be opened ('+Math.round(it.file.size/1024)+' KB, '+((e&&(e.name||e.message))||'unknown error')+'). Remove it and add it again.',true)}}
  const ac=new AudioContext(),sound=async f=>ac.decodeAudioData(await f.arrayBuffer());
  if(picked.voice)try{const b=await sound(picked.voice);if(loud(b).peak<.02)add('Your recording is almost silent.',true);else if(!isLong()&&b.duration>180)add('The voice is '+Math.round(b.duration)+' seconds. Over 180 it is not a Short.')}catch(e){add('Your recording could not be opened.',true)}
  if(picked.music)try{if(loud(await sound(picked.music)).peak<.005)add('The music file is silent.')}catch(e){add('The music file could not be opened.',true)}
@@ -116,6 +116,19 @@ async function preflight(force){say('Checking before export…');const found=awa
 async function runCheck(button,box){if(busy)return;button.disabled=true;box.textContent='Checking…';const found=await inspect(true);box.textContent=found.length?report(found):'No problems found.';button.disabled=false}
 $('qa').onclick=()=>runCheck($('qa'),$('qc'));
 $('pc').onclick=()=>runCheck($('pc'),$('pre'));
+
+// ---- files chosen on the phone
+// Android copies them into the app first; reading them straight from the gallery fails on some phones.
+let lastInput=null;
+document.addEventListener('click',e=>{if(e.target&&e.target.type==='file')lastInput=e.target},true);
+const pickNote=text=>{for(const id of ['bm','vpm'])$(id).textContent=text};
+window.onPicking=n=>pickNote('Reading '+n+' file(s)…');
+window.onPicked=async(list,asked)=>{const input=lastInput;if(!input)return;const data=new DataTransfer();let bad=asked-list.length;
+ for(let i=0;i<list.length;i++){const x=list[i];pickNote('Reading file '+(i+1)+' of '+list.length+'…');
+  try{const r=await fetch(x.url);if(!r.ok)throw 0;const b=await r.blob();if(!b.size)throw 0;data.items.add(new File([b],x.name,{type:x.type,lastModified:x.time||Date.now()+i}))}catch(e){bad++}}
+ const note=bad?bad+' file(s) could not be read from the phone.':'';
+ if(data.files.length){input.files=data.files;input.dispatchEvent(new Event('change'))}
+ if(note)pickNote(note);else if(!data.files.length)pickNote('')};
 
 // ---- project auto-save
 const database=new Promise((res,rej)=>{const r=indexedDB.open('ynk',1);r.onupgradeneeded=()=>r.result.createObjectStore('p');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});

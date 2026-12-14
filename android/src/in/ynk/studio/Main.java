@@ -48,7 +48,7 @@ public class Main extends Activity {
     });
     setContentView(web);
     File[] old = getCacheDir().listFiles();
-    if (old != null) for (File f : old) if (f.getName().startsWith("dl")) f.delete();
+    if (old != null) for (File f : old) if (f.getName().startsWith("dl") || f.getName().startsWith("pk")) f.delete();
     web.setWebViewClient(new WebViewClient() {
       public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
         Uri u = r.getUrl();
@@ -60,6 +60,7 @@ public class Main extends Activity {
           if (p.equals("/pro.js") || p.equals("/vosk.js")) return new WebResourceResponse("text/javascript", "utf-8", getAssets().open(name));
           if (p.equals("/model.tar.gz")) return new WebResourceResponse("application/gzip", null, getAssets().open("model.bin"));
           if (p.startsWith("/fonts/") && name.matches("[a-z0-9-]+\\.woff2")) return new WebResourceResponse("font/woff2", null, getAssets().open("fonts/" + name));
+          if (p.startsWith("/pick/") && name.matches("pk[0-9]+-[0-9]+")) return new WebResourceResponse("application/octet-stream", null, new FileInputStream(new File(getCacheDir(), name)));
           if (p.startsWith("/dl/") && name.matches("dl[0-9]+\\.mp4")) return new WebResourceResponse("video/mp4", null, new FileInputStream(new File(getCacheDir(), name)));
         } catch (IOException e) {}
         return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", new java.util.HashMap<String, String>(), new ByteArrayInputStream(new byte[0]));
@@ -77,7 +78,39 @@ public class Main extends Activity {
       if (c != null) { r = new Uri[c.getItemCount()]; for (int i = 0; i < r.length; i++) r[i] = c.getItemAt(i).getUri(); }
       else if (d.getData() != null) r = new Uri[]{d.getData()};
     }
-    picker.onReceiveValue(r); picker = null;
+    picker.onReceiveValue(null); picker = null;
+    if (r != null) importFiles(r);
+  }
+
+  int picks;
+
+  void importFiles(final Uri[] uris) {
+    js("window.onPicking(" + uris.length + ")");
+    new Thread() { public void run() {
+      org.json.JSONArray list = new org.json.JSONArray();
+      for (Uri u : uris) {
+        try {
+          org.json.JSONObject o = new org.json.JSONObject();
+          String name = null;
+          long time = 0;
+          try {
+            android.database.Cursor c = getContentResolver().query(u, null, null, null, null);
+            if (c != null && c.moveToFirst()) {
+              int n = c.getColumnIndex("_display_name"), m = c.getColumnIndex("last_modified"), s = c.getColumnIndex("date_modified");
+              if (n >= 0) name = c.getString(n);
+              if (m >= 0) time = c.getLong(m); else if (s >= 0) time = c.getLong(s) * 1000;
+            }
+            if (c != null) c.close();
+          } catch (Exception e) {}
+          String type = getContentResolver().getType(u);
+          String key = "pk" + (++picks) + "-" + System.currentTimeMillis();
+          Main.copy(getContentResolver().openInputStream(u), new FileOutputStream(new File(getCacheDir(), key)));
+          o.put("url", "pick/" + key); o.put("name", name == null ? key : name); o.put("type", type == null ? "" : type); o.put("time", time);
+          list.put(o);
+        } catch (Exception e) {}
+      }
+      js("window.onPicked(" + list.toString() + "," + uris.length + ")");
+    } }.start();
   }
 
   public void onBackPressed() {
