@@ -77,9 +77,17 @@ function tick(){
  if(page==='home')paintHome();
  if(page==='visuals'){const missing=paintVisuals();if(missing){note=missing+(missing>1?' scenes still need':' scene still needs')+' a visual';tone='warn'}}
  if(page==='make'){paintSummary();const bad=paintChecklist();note=sayText||(bad?bad+(bad>1?' things need':' thing needs')+' attention':'Everything looks ready');tone=sayText?'':bad?'warn':'ok'}
- const next=NEXT[page];$('bgo').textContent=page==='make'?'Make video':next?next[1]:'Next';$('bgo').disabled=!!busy;
+ const next=NEXT[page];$('bgo').textContent=page==='make'?(doneId!=null?'Share video':'Make video'):next?next[1]:'Next';$('bgo').disabled=!!busy;
  $('bst').textContent=note;$('bst').className=tone;}
-$('bgo').onclick=()=>{if(busy)return;if(page==='make')$('make').click();else if(NEXT[page])go(NEXT[page][0])};
+let doneId=null;
+window.onSaved=()=>{let all=[];try{all=JSON.parse(App.history())}catch(e){}
+ const last=all.sort((x,y)=>y.date-x.date)[0];if(!last||last.id==null)return;doneId=last.id;$('done').hidden=false;setTimeout(()=>$('done').scrollIntoView({block:'center',behavior:'smooth'}),150);tick()};
+const clearDone=()=>{doneId=null;$('done').hidden=true;tick()};
+window.onMakeStart=clearDone;
+$('dwatch').onclick=()=>{if(doneId!=null)App.viewVideo(doneId)};
+$('dshare').onclick=()=>{if(doneId!=null)App.shareVideo(doneId)};
+$('dall').onclick=()=>go('history');$('dagain').onclick=clearDone;
+$('bgo').onclick=()=>{if(busy)return;if(page==='make'){if(doneId!=null)App.shareVideo(doneId);else $('make').click()}else if(NEXT[page])go(NEXT[page][0])};
 setInterval(()=>{if(!document.hidden)tick()},900);
 
 // ---- buttons that open screens

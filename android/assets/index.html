@@ -61,6 +61,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}summary::af
 .crow button{width:auto;min-width:44px;min-height:44px;margin:0;border:0;background:none;color:var(--acc);padding:0 6px;font-size:14px}
 #bar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 16px calc(14px + env(safe-area-inset-bottom));z-index:5}#bari{max-width:520px;margin:auto}
 #bst{display:flex;justify-content:center;align-items:center;gap:6px;font-size:13px;font-weight:600;line-height:18px;margin-bottom:8px;color:var(--mut);text-align:center}#bst:empty{display:none}#bst.warn{color:var(--warn)}#bst.ok{color:var(--ok)}
+#done{border:1px solid var(--ok);background:var(--okbg);border-radius:14px;padding:12px;margin-top:12px}#done b{color:var(--ok);font-size:16px}#done p{margin:4px 0 8px;color:var(--ink)}#done .grid2 button,#done>button{margin-top:0}#done>button{margin-top:8px}
 #bgo{height:52px;margin:0;border-radius:14px;font-size:16px}
 .row{display:flex;gap:6px;align-items:center;border-top:1px solid var(--line);padding:6px 0}.row img,.row video{width:44px;height:78px;margin:0;object-fit:cover;border-radius:6px}
 .row span{flex:1;min-width:0;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row button{width:40px;margin:0;padding:8px}.row input{width:70px}
@@ -141,7 +142,8 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}summary::af
 <section data-page="make" hidden><div class="sum"><img id="msimg" class="pth" alt=""><span class="tx"><b id="mst"></b><span class="d" id="msm"></span></span></div>
 <p class="msg" id="status" role="status"></p>
 <canvas id="c" width="720" height="1280" hidden></canvas><video id="out" controls playsinline hidden></video>
-<button id="save" class="pri" hidden>Save to gallery</button></section>
+<button id="save" class="pri" hidden>Save to gallery</button>
+<div id="done" hidden><b>✓ Video saved to your phone</b><p>You can find it in your Gallery, in the Movies/YNK folder. It is also in My videos.</p><div class="grid2"><button type="button" id="dwatch">Watch</button><button type="button" id="dshare" class="pri">Share</button></div><button type="button" id="dall">My videos</button><button type="button" id="dagain">Make it again</button></div></section>
 <h2 class="sech" data-page="make" hidden>Before you make it</h2>
 <section data-page="make" hidden class="flush"><div id="chk"></div></section>
 <section data-page="make" hidden><details id="vbox"><summary>Voice and music</summary><p>Leave empty to use your phone's free Hindi voice, or choose your own recording.</p><input type="file" id="voice" accept="audio/*"><p id="vn"></p><button type="button" id="vx" hidden>Remove recording</button>
@@ -448,7 +450,7 @@ async function make(force){
  if(!window.MediaRecorder||!c.captureStream){say('Please update Android System WebView from the Play Store.');return false}
  busy=true;$('make').disabled=true;
  if(!await preflight(force)){busy=false;$('make').disabled=false;return false}
- blob=null;$('save').hidden=true;$('out').hidden=true;say('Preparing…');
+ blob=null;$('save').hidden=true;$('out').hidden=true;if(window.onMakeStart)onMakeStart();say('Preparing…');
  const ac=new AudioContext(),media=[];let outro=null,total=0;
  try{
   await ac.resume();live=null;
@@ -566,7 +568,7 @@ $('save').onclick=async()=>{$('save').disabled=true;say('Saving…');
  const slug=String((info()||{}).video_id||'video').replace(/[^a-z0-9]+/gi,'-').slice(0,40);
  let ok=App.begin('ynk_'+slug+'_'+Date.now()+'.'+ext,blob.type);
  for(let o=0;ok&&o<blob.size;o+=393216){const url=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(blob.slice(o,o+393216))});ok=App.chunk(url.slice(url.indexOf(',')+1))}
- ok=App.end(ok)&&ok;say(ok?'Saved in Gallery, Movies/YNK. See My videos below.':'Could not save. Check free space.');$('save').disabled=false;$('save').hidden=ok;showHistory()};
+ ok=App.end(ok)&&ok;say(ok?'Saved in Gallery, Movies/YNK.':'Could not save. Check free space.');$('save').disabled=false;$('save').hidden=ok;showHistory();if(ok&&window.onSaved)onSaved()};
 function showHistory(){let all=[];try{all=JSON.parse(App.history())}catch(e){}
  $('hist').textContent='';$('hm').textContent=all.length?all.length+' saved video(s).':'No saved videos yet.';
  for(const v of all){const row=document.createElement('div');row.className='row';
