@@ -313,7 +313,7 @@ public class Main extends Activity {
         try { r.setDataSource(tmp.getAbsolutePath()); String d = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION); if (d != null) newMs = Integer.parseInt(d); } finally { r.release(); }
         if (newMs <= duration()) { tmp.delete(); return false; }
         OutputStream o = getContentResolver().openOutputStream(saved, "wt");
-        copy(new FileInputStream(tmp), o);
+        Main.copy(new FileInputStream(tmp), o);
         tmp.delete();
         return true;
       } catch (Throwable e) {
