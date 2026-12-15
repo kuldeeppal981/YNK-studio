@@ -85,6 +85,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}summary::af
 <button type="button" class="rowl" data-go="history"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4-2.5z"/></svg><b>Saved videos</b><span class="d" id="hcount"></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
 <button type="button" class="rowl" data-go="thumb"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg><b>Thumbnail</b><span class="d">Image with big text</span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
 <button type="button" class="rowl" id="newp"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><b>New project</b><span class="d">Clears the current work. It is saved automatically.</span></button>
+<p class="d" style="text-align:center;margin:18px 0 0;color:#8a857a;font-size:13px">Version 4.5</p>
 </div>
 
 <section data-page="quick" hidden><h2>Topic</h2>
@@ -469,7 +470,7 @@ async function make(force){
   if($('outro').checked&&!looping){const b64=App.asset('outro.mp4');if(b64){const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
     outro=await openVideo(URL.createObjectURL(new Blob([u],{type:'video/mp4'})),0);wire(ac.createMediaElementSource(outro),1)}}
   await loadFont(+$('size').value);
-  const dur=v.duration;total=dur+(outro?outro.duration:0);let timed=null,note='';
+  const dur=v.duration;total=dur+(outro?outro.duration:0);window.wantSecs=total;let timed=null,note='';
   if($('listen').checked){const r=await exactTimes(v,beats||[text],spans,!!voice);if(r){timed=r.times;spans=r.spans}else note=' Caption timing was estimated.'}
   const scenes=plan(byScene(media,beats),beats,dur,spans),groups=captions(beats||[text],dur,spans,timed);
   if(beats&&media.length<=beats.length){const moving=d.beats.filter(b=>b.text);scenes.forEach((sc,i)=>sc.motion=moving[i]&&moving[i].motion)}
@@ -568,7 +569,11 @@ $('save').onclick=async()=>{$('save').disabled=true;say('Saving…');
  const slug=String((info()||{}).video_id||'video').replace(/[^a-z0-9]+/gi,'-').slice(0,40);
  let ok=App.begin('ynk_'+slug+'_'+Date.now()+'.'+ext,blob.type);
  for(let o=0;ok&&o<blob.size;o+=393216){const url=await new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(blob.slice(o,o+393216))});ok=App.chunk(url.slice(url.indexOf(',')+1))}
- ok=App.end(ok)&&ok;say(ok?'Saved in Gallery, Movies/YNK.':'Could not save. Check free space.');$('save').disabled=false;$('save').hidden=ok;showHistory();if(ok&&window.onSaved)onSaved()};
+ ok=App.end(ok)&&ok;let len='';
+ if(ok&&blob.type.startsWith('video/')){try{let ms=App.duration();const want=(window.wantSecs||0)*1000;
+  if(ms>0&&want&&ms<want-3000){say('Fixing the video length…');if(App.remux())ms=App.duration()}
+  if(ms>0)len=' Length '+Math.round(ms/1000)+' s'+(want&&ms<want-3000?' (expected '+Math.round(want/1000)+' s, please tell me)':'')+'.'}catch(e){}}
+ say(ok?'Saved in Gallery, Movies/YNK.'+len:'Could not save. Check free space.');$('save').disabled=false;$('save').hidden=ok;showHistory();if(ok&&window.onSaved)onSaved()};
 function showHistory(){let all=[];try{all=JSON.parse(App.history())}catch(e){}
  $('hist').textContent='';$('hm').textContent=all.length?all.length+' saved video(s).':'No saved videos yet.';
  for(const v of all){const row=document.createElement('div');row.className='row';

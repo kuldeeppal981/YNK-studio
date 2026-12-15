@@ -1,6 +1,7 @@
 package in.ynk.studio;
 import android.app.Activity;
 import android.content.*;
+import android.media.*;
 import android.net.Uri;
 import android.os.*;
 import android.provider.MediaStore;
@@ -268,6 +269,59 @@ public class Main extends Activity {
     }
     @JavascriptInterface public boolean chunk(String b64) {
       try { out.write(Base64.decode(b64, Base64.DEFAULT)); return true; } catch (Exception e) { return false; }
+    }
+    // Length of the saved video as the phone itself reads it, in milliseconds (-1 if unknown).
+    @JavascriptInterface public int duration() {
+      MediaMetadataRetriever r = new MediaMetadataRetriever();
+      try {
+        r.setDataSource(Main.this, saved);
+        String d = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION);
+        return d == null ? -1 : Integer.parseInt(d);
+      } catch (Throwable e) { return -1; }
+      finally { try { r.release(); } catch (Throwable e) {} }
+    }
+    // Rewrites the saved video as a normal MP4 with the full length. The old file is replaced only if the new one is longer.
+    @JavascriptInterface public boolean remux() {
+      File tmp = new File(getCacheDir(), "remux.mp4");
+      MediaExtractor ex = new MediaExtractor();
+      MediaMuxer mux = null; boolean started = false;
+      try {
+        tmp.delete();
+        ex.setDataSource(Main.this, saved, null);
+        mux = new MediaMuxer(tmp.getAbsolutePath(), MediaMuxer.OutputFormat.MUXER_OUTPUT_MPEG_4);
+        int n = ex.getTrackCount(); int[] map = new int[n];
+        for (int i = 0; i < n; i++) {
+          MediaFormat f = ex.getTrackFormat(i); String m = f.getString(MediaFormat.KEY_MIME);
+          if (m != null && (m.startsWith("video/") || m.startsWith("audio/"))) { map[i] = mux.addTrack(f); ex.selectTrack(i); } else map[i] = -1;
+        }
+        mux.start(); started = true;
+        java.nio.ByteBuffer buf = java.nio.ByteBuffer.allocate(4 * 1024 * 1024);
+        MediaCodec.BufferInfo info = new MediaCodec.BufferInfo();
+        while (true) {
+          buf.clear();
+          int size = ex.readSampleData(buf, 0);
+          if (size < 0) break;
+          int t = ex.getSampleTrackIndex();
+          if (t >= 0 && map[t] >= 0) {
+            info.set(0, size, ex.getSampleTime(), (ex.getSampleFlags() & MediaExtractor.SAMPLE_FLAG_SYNC) != 0 ? 1 : 0);
+            mux.writeSampleData(map[t], buf, info);
+          }
+          ex.advance();
+        }
+        mux.stop(); started = false; mux.release(); mux = null; ex.release();
+        MediaMetadataRetriever r = new MediaMetadataRetriever(); int newMs = -1;
+        try { r.setDataSource(tmp.getAbsolutePath()); String d = r.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION); if (d != null) newMs = Integer.parseInt(d); } finally { r.release(); }
+        if (newMs <= duration()) { tmp.delete(); return false; }
+        OutputStream o = getContentResolver().openOutputStream(saved, "wt");
+        copy(new FileInputStream(tmp), o);
+        tmp.delete();
+        return true;
+      } catch (Throwable e) {
+        try { if (mux != null) { if (started) mux.stop(); mux.release(); } } catch (Throwable x) {}
+        try { ex.release(); } catch (Throwable x) {}
+        tmp.delete();
+        return false;
+      }
     }
     @JavascriptInterface public boolean end(boolean ok) {
       try {
