@@ -57,7 +57,7 @@ function paintChecklist(){const rows=checkRows(),html=rows.map((r,i)=>'<div clas
  return rows.filter(r=>!r.ok).length}
 function paintSummary(){const {d,n}=sceneCount(),first=items.find(x=>!x.clip);
  $('mst').textContent=(d&&(d.title||d.yt_title))||$('atopic').value.trim()||$('topic').value.trim()||'Your video';
- $('msm').textContent=(isLong()?'Long 16:9':'Short 9:16')+' · '+styleName()+(narration()?' · about '+Math.max(5,Math.round(narration().split(/\s+/).filter(Boolean).length/2.25))+' s':'');
+ $('msm').textContent=(isLong()?'Long 16:9':'Short 9:16')+' · '+styleName()+({video:' · Video clips',mix:' · Mixed'}[vtype()]||'')+(narration()?' · about '+Math.max(5,Math.round(narration().split(/\s+/).filter(Boolean).length/2.25))+' s':'');
  const src=first?first.url:'demo/'+$('vstyle').value+'.jpg';if($('msimg').getAttribute('src')!==src)$('msimg').src=src}
 
 // ---- home
@@ -126,5 +126,10 @@ $('zip').onchange=async()=>{const file=$('zip').files[0];$('zip').value='';if(!f
   items=made.map(m=>({file:m.file,url:URL.createObjectURL(m.file),clip:isClip(m.file),start:0,scene:m.scene}));items.sort((x,y)=>(x.scene??999)-(y.scene??999));
   list();renderScenes();
   const placed=items.filter(x=>x.scene!=null).length;
-  say2(placed+' of '+items.length+' pictures placed on scenes'+(named?' by the number in the file name':'')+'.'+(extra?' '+extra+' extra version(s) were skipped.':'')+(!named?' File names had no scene numbers, so they were placed in the order they were created. Check each scene.':'')+(n&&placed<n?' '+(n-placed)+' scene(s) are still empty.':''));
+  say2((items.filter(x=>x.clip).length>12?'More than 12 video clips may fail on a phone. ':'')+placed+' of '+items.length+' pictures placed on scenes'+(named?' by the number in the file name':'')+'.'+(extra?' '+extra+' extra version(s) were skipped.':'')+(!named?' File names had no scene numbers, so they were placed in the order they were created. Check each scene.':'')+(n&&placed<n?' '+(n-placed)+' scene(s) are still empty.':''));
  }catch(e){say2(e.message||'Could not read this ZIP.')}};
+
+// ---- visual type hint
+const VTIPS={image:'',video:'Each scene is a video clip, so about 6 clips for a 45 second Short. Free Flow gives 50 credits a day and a clip costs 10 (check Flow for the current cost), so it can take a couple of days. Generate the script again after changing this.',mix:'Only the hook and the twist are videos, so it fits the free daily credits better. Generate the script again after changing this.'};
+const paintVtip=()=>$('vtip').textContent=VTIPS[vtype()]||'';
+$('vtype').addEventListener('change',paintVtip);paintVtip();

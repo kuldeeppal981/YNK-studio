@@ -92,6 +92,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}summary::af
 <label>How different?<select id="twist"><option value="light">A little different</option><option value="strong" selected>Very different</option></select></label>
 <p>A little: same flow, new words. Very: new examples and a new angle. The app keeps the flow and facts, but writes every line again in your own words. Never post it unchanged. Check the facts first.</p></div></section>
 <section data-page="quick script" hidden><h2>Video options</h2>
+<label>Visuals<select id="vtype"><option value="image">Static images</option><option value="video">Motion video clips</option><option value="mix">Mix: video for hook and twist, images for the rest</option></select></label><p id="vtip"></p>
 <label>Format<select id="fmt"><option value="short">Short (9:16, 720×1280)</option><option value="long">Long (16:9, 1280×720)</option></select></label>
 <label>Duration<select id="len"></select></label>
 <label>Niche<select id="niche"><option>Mystery</option><option>Horror</option><option>Psychology</option><option>Facts</option><option>Motivation</option><option>Technology</option><option>Comedy</option></select></label>
@@ -273,7 +274,7 @@ Rules:
 - First beat is a hook, then suspense, then a twist. The last beat asks a question and says subscribe.
 - "text" holds only the spoken lines: no labels or emoji.
 - Keep "characters" empty.
-- Visual style: ${styleText()}. Write every "scene" to suit this style.${story()[2]?'\n- Story format: '+story()[2]+(story()[3]?' In every "scene": '+story()[3]:''):''}
+- Visual style: ${styleText()}. Write every "scene" to suit this style.${motionRules()}${story()[2]?'\n- Story format: '+story()[2]+(story()[3]?' In every "scene": '+story()[3]:''):''}
 - If it is a made-up story, say clearly that it is a story.${$('loop').checked&&!long?'\n- Loop: end the last line mid-thought so it leads straight back into the first line. No goodbye.':''}
 - Do not present false claims or guesses as facts.${remakeOn()?'\n'+remakeRules():''}`}
 const remakeOn=()=>remake&&page==='quick'&&$('viral').value.trim().length>20;
@@ -301,8 +302,13 @@ let items=[],live=null;
 $('flow').onclick=()=>{if(!App.openFlow())$('vpm').textContent='Could not open the browser. Open labs.google/fx/tools/flow yourself.'};
 const beatsNow=()=>{const d=info();return d&&Array.isArray(d.beats)?d:null};
 function store(d){$('script').value=JSON.stringify(d,null,1);$('script').oninput()}
-function scenePrompt(d,beat,i){const prev=$('cont').checked&&i>0&&d.beats[i-1].scene;
- return 'Art style: '+styleText()+'. '+(story()[3]?story()[3]+' ':'')+(prev?'For continuity only, do not repeat it: the previous shot was "'+prev+'". Keep the same style, lighting and color mood. Now show: ':'')+beat.scene+(d.character_look?'. Same main character in every scene: '+d.character_look:'')+'. '+(isLong()?'Horizontal 16:9':'Vertical 9:16')+', slow camera movement.'+noText()}
+const vtype=()=>$('vtype').value;
+function kindOf(d,i){const b=d.beats[i]||{};if(vtype()==='video')return 'video';if(vtype()==='mix')return b.kind==='video'||b.kind==='image'?b.kind:(i===0?'video':'image');return 'image'}
+const CAMERA={in:'slow push-in',out:'slow pull-out',left:'slow pan left',right:'slow pan right',shake:'light handheld shake',still:'locked camera'};
+const clipSecs=b=>{const w=String(b.text||'').split(/\s+/).filter(Boolean).length/2.25;return w<=4.5?4:w<=6.5?6:8};
+function scenePrompt(d,beat,i){const prev=$('cont').checked&&i>0&&d.beats[i-1].scene,video=kindOf(d,i)==='video';
+ return (video?'Video clip, '+clipSecs(beat)+' seconds. ':'')+'Art style: '+styleText()+'. '+(story()[3]?story()[3]+' ':'')+(prev?'For continuity only, do not repeat it: the previous shot was "'+prev+'". Keep the same style, lighting and color mood. Now show: ':'')+beat.scene+(d.character_look?'. Same main character in every scene: '+d.character_look:'')+'. '+(isLong()?'Horizontal 16:9':'Vertical 9:16')+(video?'. One continuous shot with smooth natural motion and '+(CAMERA[beat.motion]||'a slow cinematic camera movement')+'. No cuts.':', slow camera movement.')+noText()}
+const motionRules=()=>{const t=vtype();return t==='image'?'':'\n- Each beat\'s narration must take 6 to 8 seconds to say (about 14 to 18 words), because each video clip is at most 8 seconds.\n- '+(t==='video'?'Every "scene" is one continuous moving shot: say what the subject does and how the camera moves.':'Add "kind" to every beat: "video" for the hook, the twist and at most one more key moment, "image" for all other beats. A "video" scene is one continuous moving shot: say what the subject does and how the camera moves.')};
 function dropItem(i){const at=items.findIndex(x=>x.scene===i);if(at>=0)URL.revokeObjectURL(items.splice(at,1)[0].url)}
 function setItem(i,f){dropItem(i);items.push({file:f,url:URL.createObjectURL(f),clip:isClip(f),start:0,scene:i});items.sort((x,y)=>(x.scene??999)-(y.scene??999));list()}
 function button(label,act){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>{if(!busy)act(b)};return b}
@@ -310,13 +316,13 @@ const openSc=new Set(),PLUS_SVG='<svg width="24" height="24" viewBox="0 0 24 24"
 function renderScenes(){const d=beatsNow(),box=$('scenes');box.textContent='';$('titles').textContent='';$('char').value=(d&&d.character_look)||'';
  if(!d){$('vpm').textContent='No script yet. Write one in Idea, or paste it in Script.';if(window.onScenes)onScenes();return}
  for(const t of d.title_options||[])$('titles').append(button((d.yt_title===t?'✓ ':'')+t,()=>{d.yt_title=t;store(d);renderScenes();$('ym').textContent=App.copy(t)?'Title selected and copied.':'Title selected.'}));
- $('vpm').textContent='Tap a scene to edit it, copy its prompt or add a clip.';
+ $('vpm').textContent={image:'Tap a scene to edit it, copy its prompt or add a clip.',video:'Make each scene as a video in Flow (Text to Video), download them all, then tap Upload Flow ZIP.',mix:'Make VIDEO scenes as videos and IMAGE scenes as pictures in Flow, download them all, then tap Upload Flow ZIP.'}[vtype()];
  d.beats.forEach((beat,i)=>{const has=items.find(x=>x.scene===i),card=document.createElement('div');card.className='sc';
   const head=document.createElement('button');head.type='button';head.className='schead';
   let th;if(has){th=document.createElement(has.clip?'video':'img');th.src=has.url+(has.clip?'#t=0.1':'');if(has.clip){th.muted=true;th.preload='metadata'}th.className='thumb'}else{th=document.createElement('span');th.className='empty';th.innerHTML=PLUS_SVG}
   const txt=document.createElement('span');txt.className='sctext';txt.textContent=beat.scene||beat.text||'';
   const pill=document.createElement('span');pill.className='pill '+(has?'ok':'warn');pill.textContent=has?'Ready':'Add visual';
-  const lab=document.createElement('span');lab.textContent='Scene '+(i+1);
+  const lab=document.createElement('span');lab.textContent='Scene '+(i+1)+(vtype()!=='image'?' · '+(kindOf(d,i)==='video'?'Video':'Image'):'');
   const row=document.createElement('span');row.className='sr';row.append(lab,pill);
   const tx=document.createElement('span');tx.className='tx';tx.append(row,txt);head.append(th,tx);
   const panel=document.createElement('div');panel.className='scpanel';panel.hidden=!openSc.has(i);head.setAttribute('aria-expanded',String(openSc.has(i)));
@@ -324,6 +330,7 @@ function renderScenes(){const d=beatsNow(),box=$('scenes');box.textContent='';$(
   const field=(label,key)=>{const l=document.createElement('label'),t=document.createElement('textarea');t.rows=3;t.value=beat[key]||'';t.oninput=()=>{beat[key]=t.value;store(d);if(key==='scene')txt.textContent=t.value};l.append(label,t);return l};
   const mo=document.createElement('select');for(const [v,t] of [['','Auto'],['in','Zoom in'],['out','Zoom out'],['left','Pan left'],['right','Pan right'],['shake','Shake'],['still','Still']])mo.append(new Option(t,v));mo.value=beat.motion||'';mo.onchange=()=>{beat.motion=mo.value;store(d)};
   const ml=document.createElement('label');ml.append('Camera motion',mo);
+  const kl=document.createElement('label'),ks=document.createElement('select');ks.append(new Option('Image','image'),new Option('Video clip','video'));ks.value=kindOf(d,i);ks.onchange=()=>{beat.kind=ks.value;store(d);renderScenes()};kl.append('Visual type',ks);
   const st=document.createElement('p');st.textContent=has?'✓ Added: '+has.file.name:'No clip added yet.';
   const inp=document.createElement('input');inp.type='file';inp.accept='image/*,video/*';inp.hidden=true;inp.onchange=()=>{const f=inp.files[0];if(f&&!busy){setItem(i,f);renderScenes()}};
   const up=document.createElement('label');up.className='btnl';up.append('Add clip or photo',inp);
@@ -340,7 +347,7 @@ function renderScenes(){const d=beatsNow(),box=$('scenes');box.textContent='';$(
     b.disabled=true;st.textContent='Searching…';
     try{const q=beat.search||String(beat.scene).split(' ').slice(0,5).join(' '),f=await stockClip(q)||await stockClip(q.split(' ')[0]);if(f&&!busy){setItem(i,f);renderScenes()}else st.textContent='No clip found.'}
     catch(e){st.textContent=e.message}b.disabled=false}),up);
-  panel.append(field('Narration','text'),field('Visual prompt','scene'),grid,st,ml,tools);card.append(head,panel);box.append(card)});
+  panel.append(field('Narration','text'),field('Visual prompt','scene'),grid,st,ml);if(vtype()==='mix')panel.append(kl);panel.append(tools);card.append(head,panel);box.append(card)});
  if(window.onScenes)onScenes()}
 $('vp').onclick=renderScenes;$('char').oninput=()=>{const d=beatsNow();if(d){d.character_look=$('char').value.trim();store(d)}};$('script').onchange=()=>{if(!busy)renderScenes()};
 $('bulk').onchange=()=>{if(busy)return;const files=[...$('bulk').files];if(!files.length)return;
@@ -351,9 +358,12 @@ $('bulk').onchange=()=>{if(busy)return;const files=[...$('bulk').files];if(!file
  items=files.map((f,i)=>({file:f,url:URL.createObjectURL(f),clip:isClip(f),start:0,scene:files.length<=n?i:undefined}));
  $('bulk').value='';list();renderScenes();
  $('bm').textContent=files.length+' files added in '+(numbered?'number':'download')+' order'+(n?' for '+n+' scenes':'')+'. Check the list under Photos / video clips.'+(items.filter(x=>x.clip).length>12?' More than 12 video clips may fail on a phone.':'')};
-$('va').onclick=()=>{const d=info(),beats=(d&&d.beats||[]).filter(b=>b.scene);
- if(!beats.length){$('vpm').textContent='First paste the JSON in the script box.';return}
- const all='Create these '+beats.length+' scenes one by one, in order, each as a separate '+(isLong()?'horizontal 16:9':'vertical 9:16')+' result. Never combine scenes into one picture. Art style for every scene: '+styleText()+'.'+(story()[3]?' '+story()[3]:'')+noText()+' Keep the same people and places consistent. Name each image file by its scene number with two digits: scene 01, scene 02, scene 03 and so on, so the files stay in order.\n\n'+(d.character_look?'Same main character in every scene: '+d.character_look+'.\n\n':'')+beats.map((b,i)=>'Scene '+(i+1)+': '+b.scene).join('\n');
+$('va').onclick=()=>{const d=info(),list=(d&&d.beats||[]).map((b,i)=>({b,i})).filter(x=>x.b.scene);
+ if(!list.length){$('vpm').textContent='First paste the JSON in the script box.';return}
+ const o=isLong()?'horizontal 16:9':'vertical 9:16',vids=list.filter(x=>kindOf(d,x.i)==='video').length,tagged=vids>0;
+ const head=!vids?'Create these '+list.length+' scenes one by one, in order, each as a separate '+o+' result. Never combine scenes into one picture.':vids===list.length?'Create these '+list.length+' video clips one by one, in order (Text to Video), each as a separate '+o+' video of the length shown. Each is one continuous shot. Never combine scenes into one video.':'Create these '+list.length+' scenes one by one, in order. A scene marked VIDEO is one short '+o+' video clip of the length shown, one continuous shot. A scene marked IMAGE is one still '+o+' picture. Never combine scenes.';
+ const all=head+' Art style for every scene: '+styleText()+'.'+(story()[3]?' '+story()[3]:'')+noText()+' Keep the same people and places consistent. Name each file by its scene number with two digits: scene 01, scene 02, scene 03 and so on, so the files stay in order.\n\n'+(d.character_look?'Same main character in every scene: '+d.character_look+'.\n\n':'')+list.map(x=>{const v=kindOf(d,x.i)==='video';return 'Scene '+(x.i+1)+(tagged?(v?' [VIDEO, '+clipSecs(x.b)+' s]':' [IMAGE]'):'')+': '+x.b.scene+(v?'. Camera: '+(CAMERA[x.b.motion]||'slow cinematic movement')+'.':'')}).join('\n');
+ const beats=list;
  $('vpm').textContent=App.copy(all)?'All '+beats.length+' prompts copied.':'Copy failed'};
 function byScene(media,beats){if(!beats||!items.some(x=>x.scene!=null))return media;
  const spare=media.filter((m,i)=>items[i].scene==null);let last=media[0];

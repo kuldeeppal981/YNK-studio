@@ -177,7 +177,7 @@ $('sp').onclick=()=>{$('dm').textContent=App.copy('Art style: '+styleText()+'. O
 $('vstyle').addEventListener('change',showDemo);$('story').addEventListener('change',showStory);
 
 // ---- remember the settings
-const UI=['story','vstyle','atopic','topic','rate','pitch','pause','trim','hook','q','size','color','trans','look','hookon','moves','depth','sfx','duck','snd','loop','outro','hl','cont','listen','balance','mvol','font','offset'];
+const UI=['vtype','story','vstyle','atopic','topic','rate','pitch','pause','trim','hook','q','size','color','trans','look','hookon','moves','depth','sfx','duck','snd','loop','outro','hl','cont','listen','balance','mvol','font','offset'];
 const showOffset=()=>$('ov').textContent=(+$('offset').value>0?'+':'')+(+$('offset').value).toFixed(2)+' s';
 function saveUi(){try{localStorage.setItem('ui',JSON.stringify(Object.fromEntries(UI.map(id=>[id,isBox(id)?$(id).checked:$(id).value]))))}catch(e){}}
 try{for(const [id,v] of Object.entries(JSON.parse(localStorage.getItem('ui'))||{}))if(UI.includes(id)){if(isBox(id))$(id).checked=v;else $(id).value=v}}catch(e){}
