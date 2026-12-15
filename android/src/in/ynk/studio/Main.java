@@ -57,7 +57,7 @@ public class Main extends Activity {
           String p = u.getPath();
           if (p.equals("/index.html")) return new WebResourceResponse("text/html", "utf-8", getAssets().open("index.html"));
           String name = u.getLastPathSegment();
-          if (p.equals("/pro.js") || p.equals("/vosk.js")) return new WebResourceResponse("text/javascript", "utf-8", getAssets().open(name));
+          if (p.equals("/pro.js") || p.equals("/ui.js") || p.equals("/vosk.js")) return new WebResourceResponse("text/javascript", "utf-8", getAssets().open(name));
           if (p.equals("/model.tar.gz")) return new WebResourceResponse("application/gzip", null, getAssets().open("model.bin"));
           if (p.startsWith("/demo/") && name.matches("[a-z0-9_]+\\.jpg")) return new WebResourceResponse("image/jpeg", null, getAssets().open("demo/" + name));
           if (p.startsWith("/fonts/") && name.matches("[a-z0-9-]+\\.woff2")) return new WebResourceResponse("font/woff2", null, getAssets().open("fonts/" + name));

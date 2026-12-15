@@ -165,7 +165,7 @@ async function showDemo(){const key=demoKey();$('sdesc').textContent='Look: '+st
  try{b=await idb('readonly',s=>s.get(key))}catch(e){}
  if(key!==demoKey())return;
  if(demoUrl)URL.revokeObjectURL(demoUrl);demoUrl=b?URL.createObjectURL(b):'';
- $('demo').src=demoUrl||'demo/'+$('vstyle').value+'.jpg';$('demo').hidden=false;$('dx').hidden=!b}
+ $('demo').src=demoUrl||'demo/'+$('vstyle').value+'.jpg';$('demo').hidden=false;$('dx').hidden=!b;if(window.onDemo)onDemo(key,b)}
 function showStory(){const id=$('story').value;if(id)$('sdemo').src='demo/f_'+id+'.jpg';else $('sdemo').removeAttribute('src');$('sdemo').hidden=!id}
 $('df').onchange=async()=>{const f=$('df').files[0];if(!f)return;const key=demoKey();
  try{const im=await createImageBitmap(f),k=Math.min(1,480/Math.max(im.width,im.height)),o=document.createElement('canvas');o.width=Math.round(im.width*k);o.height=Math.round(im.height*k);o.getContext('2d').drawImage(im,0,0,o.width,o.height);
