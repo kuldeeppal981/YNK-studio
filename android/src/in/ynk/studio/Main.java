@@ -30,6 +30,7 @@ public class Main extends Activity {
     web = new WebView(this);
     WebSettings s = web.getSettings();
     s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true);
+    try { WebSettings.class.getMethod("setForceDark", int.class).invoke(s, 0); } catch (Exception e) { }
     s.setMediaPlaybackRequiresUserGesture(false);
     web.addJavascriptInterface(new Bridge(), "App");
     web.setWebChromeClient(new WebChromeClient() {

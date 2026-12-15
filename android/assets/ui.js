@@ -88,3 +88,43 @@ $('gear').onclick=()=>{go('quick');$('keys').open=true;$('keys').scrollIntoView(
 
 $('keys').open=!$('gkey').value.trim();
 buildGallery();paintGallery();customDemos();savedCount();tick();
+
+// ---- Flow ZIP: reads the downloaded project zip and puts every picture on its scene by the number in its file name.
+async function zipEntries(file){
+ const tailLen=Math.min(file.size,66000),tail=new DataView(await file.slice(file.size-tailLen).arrayBuffer());
+ let e=-1;for(let i=tailLen-22;i>=0;i--)if(tail.getUint32(i,true)===0x06054b50){e=i;break}
+ if(e<0)throw new Error('This is not a ZIP file.');
+ const count=tail.getUint16(e+10,true),size=tail.getUint32(e+12,true),off=tail.getUint32(e+16,true);
+ if(count===0xffff||off===0xffffffff)throw new Error('This ZIP is too big. Download fewer images.');
+ const dir=new DataView(await file.slice(off,off+size).arrayBuffer()),list=[];let p=0;
+ for(let k=0;k<count&&p+46<=size;k++){if(dir.getUint32(p,true)!==0x02014b50)break;
+  const nl=dir.getUint16(p+28,true),el=dir.getUint16(p+30,true),cl=dir.getUint16(p+32,true);
+  list.push({name:new TextDecoder().decode(new Uint8Array(dir.buffer,p+46,nl)),method:dir.getUint16(p+10,true),time:dir.getUint16(p+12,true),date:dir.getUint16(p+14,true),csize:dir.getUint32(p+20,true),lho:dir.getUint32(p+42,true)});
+  p+=46+nl+el+cl}
+ return list}
+async function zipRead(file,e){const h=new DataView(await file.slice(e.lho,e.lho+30).arrayBuffer()),at=e.lho+30+h.getUint16(26,true)+h.getUint16(28,true),raw=file.slice(at,at+e.csize);
+ if(e.method===0)return raw;if(e.method!==8)throw new Error('This ZIP uses a compression the app cannot read.');
+ if(!window.DecompressionStream)throw new Error('Please update Android System WebView from the Play Store.');
+ return new Response(raw.stream().pipeThrough(new DecompressionStream('deflate-raw'))).blob()}
+const MEDIA=/\.(png|jpe?g|webp|gif|mp4|webm|mov|m4v)$/i,TYPES={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',gif:'image/gif',mp4:'video/mp4',webm:'video/webm',mov:'video/quicktime',m4v:'video/mp4'};
+const sceneNo=n=>{const m=n.match(/scene\D{0,3}(\d{1,3})(?!\d)/i)||n.match(/(?:^|\D)(\d{1,3})(?!\d)/);return m?+m[1]:null};
+$('zip').onchange=async()=>{const file=$('zip').files[0];$('zip').value='';if(!file||busy)return;
+ const say2=t=>$('bm').textContent=t;say2('Reading the ZIP…');
+ try{
+  const all=(await zipEntries(file)).filter(e=>MEDIA.test(e.name)&&!/(^|\/)(__MACOSX|\._)/.test(e.name)).map(e=>({...e,base:e.name.split('/').pop(),when:new Date(1980+(e.date>>9),((e.date>>5)&15)-1,e.date&31,e.time>>11,(e.time>>5)&63,(e.time&31)*2).getTime()}));
+  if(!all.length)throw new Error('No pictures or clips found in this ZIP.');
+  const d=beatsNow(),n=d?d.beats.length:0,named=all.every(e=>sceneNo(e.base)!==null);
+  let chosen,extra=0;
+  if(named){const by=new Map();for(const e of all.sort((x,y)=>x.base.length-y.base.length||x.base.localeCompare(y.base,undefined,{numeric:true}))){const k=sceneNo(e.base);if(!by.has(k))by.set(k,e);else extra++}
+   chosen=[...by.entries()].sort((x,y)=>x[0]-y[0]).map(([k,e])=>({e,scene:k-1}));
+   if(chosen[0].scene<0)for(const x of chosen)x.scene++}
+  else{all.sort((x,y)=>x.when-y.when||x.base.localeCompare(y.base,undefined,{numeric:true}));chosen=all.map((e,i)=>({e,scene:all.length<=n?i:undefined}))}
+  const made=[];let k=0;
+  for(const x of chosen){k++;say2('Opening picture '+k+' of '+chosen.length+'…');const blob=await zipRead(file,x.e),ext=x.e.base.split('.').pop().toLowerCase();
+   made.push({file:new File([blob],x.e.base,{type:TYPES[ext]||blob.type}),scene:x.scene!=null&&x.scene>=0&&(!n||x.scene<n)?x.scene:undefined})}
+  for(const it of items)URL.revokeObjectURL(it.url);
+  items=made.map(m=>({file:m.file,url:URL.createObjectURL(m.file),clip:isClip(m.file),start:0,scene:m.scene}));items.sort((x,y)=>(x.scene??999)-(y.scene??999));
+  list();renderScenes();
+  const placed=items.filter(x=>x.scene!=null).length;
+  say2(placed+' of '+items.length+' pictures placed on scenes'+(named?' by the number in the file name':'')+'.'+(extra?' '+extra+' extra version(s) were skipped.':'')+(!named?' File names had no scene numbers, so they were placed in the order they were created. Check each scene.':'')+(n&&placed<n?' '+(n-placed)+' scene(s) are still empty.':''));
+ }catch(e){say2(e.message||'Could not read this ZIP.')}};

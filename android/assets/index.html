@@ -1,10 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>You Never Knew Studio</title>
 <meta name="claude:search" content="A phone-friendly Shorts video maker. Write or generate a Hindi script, add photos and a voice recording, and create a vertical video with captions. Also works as a simple reel or slideshow maker.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
-:root{--bg:#f6f4ef;--card:#fff;--ink:#1d1b19;--mut:#6b655c;--acc:#c4122f;--line:#e4dfd6;--soft:#ddd7cb;--tint:#fbe7ea;--ok:#1e6b43;--okbg:#e4f3ea;--warn:#8a4f00;--warnbg:#fff1d6}
-@media (prefers-color-scheme:dark){:root{--bg:#121114;--card:#1d1b20;--ink:#f2f0f5;--mut:#a5a1ad;--acc:#ff4d63;--line:#34313a;--soft:#3a3740;--tint:#3a1d24;--ok:#7fd6a3;--okbg:#17301f;--warn:#ffc15e;--warnbg:#3a2c10}}
+:root{color-scheme:light;--bg:#f6f4ef;--card:#fff;--ink:#1d1b19;--mut:#6b655c;--acc:#c4122f;--line:#e4dfd6;--soft:#ddd7cb;--tint:#fbe7ea;--ok:#1e6b43;--okbg:#e4f3ea;--warn:#8a4f00;--warnbg:#fff1d6}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,"Noto Sans Devanagari",sans-serif}
 main{max-width:520px;margin:auto;padding:0 16px 28px}main.hasbar{padding-bottom:140px}
 header{display:flex;gap:10px;align-items:center;min-height:60px}h1{margin:0;font-size:20px;font-weight:700;flex:1;min-width:0}
@@ -123,6 +122,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}summary::af
 <section data-page="visuals" hidden><div class="vrow"><b id="vcount">No scenes yet</b><span class="d" id="vstat"></span></div><div class="pbar big"><i id="vfill"></i></div>
 <div class="grid2"><button type="button" id="va"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>Copy all prompts</button>
 <label class="btnl"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add many files<input type="file" id="bulk" accept="image/*,video/*" multiple hidden></label></div>
+<label class="btnl" style="margin-top:10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Upload Flow ZIP (all images)<input type="file" id="zip" hidden></label>
 <button type="button" id="vp" hidden>Show scene cards</button><p id="vpm"></p><p id="bm">Number the files 1, 2, 3… or they are placed in download order. Check the list and fix with ↑ ↓.</p></section>
 <div id="scenes" data-page="visuals" hidden></div>
 <section data-page="visuals" hidden><details><summary>More tools</summary>
@@ -353,7 +353,7 @@ $('bulk').onchange=()=>{if(busy)return;const files=[...$('bulk').files];if(!file
  $('bm').textContent=files.length+' files added in '+(numbered?'number':'download')+' order'+(n?' for '+n+' scenes':'')+'. Check the list under Photos / video clips.'+(items.filter(x=>x.clip).length>12?' More than 12 video clips may fail on a phone.':'')};
 $('va').onclick=()=>{const d=info(),beats=(d&&d.beats||[]).filter(b=>b.scene);
  if(!beats.length){$('vpm').textContent='First paste the JSON in the script box.';return}
- const all='Create these '+beats.length+' scenes one by one, in order, each as a separate '+(isLong()?'horizontal 16:9':'vertical 9:16')+' result. Never combine scenes into one picture. Art style for every scene: '+styleText()+'.'+(story()[3]?' '+story()[3]:'')+noText()+' Keep the same people and places consistent.\n\n'+(d.character_look?'Same main character in every scene: '+d.character_look+'.\n\n':'')+beats.map((b,i)=>'Scene '+(i+1)+': '+b.scene).join('\n');
+ const all='Create these '+beats.length+' scenes one by one, in order, each as a separate '+(isLong()?'horizontal 16:9':'vertical 9:16')+' result. Never combine scenes into one picture. Art style for every scene: '+styleText()+'.'+(story()[3]?' '+story()[3]:'')+noText()+' Keep the same people and places consistent. Name each image file by its scene number with two digits: scene 01, scene 02, scene 03 and so on, so the files stay in order.\n\n'+(d.character_look?'Same main character in every scene: '+d.character_look+'.\n\n':'')+beats.map((b,i)=>'Scene '+(i+1)+': '+b.scene).join('\n');
  $('vpm').textContent=App.copy(all)?'All '+beats.length+' prompts copied.':'Copy failed'};
 function byScene(media,beats){if(!beats||!items.some(x=>x.scene!=null))return media;
  const spare=media.filter((m,i)=>items[i].scene==null);let last=media[0];

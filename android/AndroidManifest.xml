@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="in.ynk.studio" android:versionCode="25" android:versionName="4.0">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="in.ynk.studio" android:versionCode="26" android:versionName="4.1">
   <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="34"/>
   <uses-permission android:name="android.permission.INTERNET"/>
   <queries><intent><action android:name="android.intent.action.TTS_SERVICE"/></intent></queries>
-  <application android:label="YNK Studio" android:icon="@drawable/icon" android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
+  <application android:label="YNK Studio" android:icon="@drawable/icon" android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar">
     <activity android:name=".Main" android:exported="true" android:configChanges="orientation|screenSize|uiMode|keyboardHidden|screenLayout|smallestScreenSize">
       <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
     </activity>
