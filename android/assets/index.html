@@ -492,7 +492,7 @@ async function make(force){
   rec.stop();if(b&&!ending)b.stop();await done;document.removeEventListener('visibilitychange',vis);
   c.hidden=true;
   if(hidden){say('Stopped because you left the screen. Tap Make video again.')}
-  else{ext=type.includes('mp4')?'mp4':'webm';blob=new Blob(data,{type:type.split(';')[0]});$('out').src=URL.createObjectURL(blob);$('out').hidden=false;$('save').hidden=false;say('Your video is ready.'+note);await $('save').onclick();if(note)say($('status').textContent+note);if(!isLong()&&total>180)say('Saved, but it is '+Math.round(total)+' seconds. Over 180, YouTube will not treat it as a Short.')}
+  else{ext=type.includes('mp4')?'mp4':'webm';blob=new Blob(data,{type:type.split(';')[0]});if(ext==='mp4'&&window.fixMp4){try{const f=await fixMp4(blob);if(f&&f.seconds>=total-2)blob=f.blob;else console.log('ERR fixMp4 short '+(f&&f.seconds))}catch(e){console.log('ERR fixMp4 '+e.message)}}$('out').src=URL.createObjectURL(blob);$('out').hidden=false;$('save').hidden=false;say('Your video is ready.'+note);await $('save').onclick();if(note)say($('status').textContent+note);if(!isLong()&&total>180)say('Saved, but it is '+Math.round(total)+' seconds. Over 180, YouTube will not treat it as a Short.')}
  }catch(e){console.log('ERR '+e.stack);c.hidden=true;say(e.message==='voice'?'Hindi voice is not available. Install Hindi in Text-to-speech settings, or choose a recording.':'Could not make the video. Try JPG photos, MP4 clips and an MP3 or M4A recording.')}
  for(const m of media.concat(outro||[]))if(m.pause){m.onended=null;m.pause()}
  ac.close();busy=false;$('make').disabled=false;return !!blob}
@@ -672,4 +672,4 @@ $('ps').onclick=()=>{const name=$('preset').value;if(!name){$('pm').textContent=
 try{applyPreset(localStorage.getItem('preset')||'')}catch(e){}
 for(const k of ['niche','lang','model']){try{const v=localStorage.getItem(k);if(v!==null)$(k).value=v}catch(e){}$(k).onchange=()=>{try{localStorage.setItem(k,$(k).value)}catch(e){}if(k==='niche'&&PRESETS[$(k).value])applyPreset($(k).value)}}
 renderScenes();
-</script><script src="pro.js"></script><script src="ui.js"></script></body></html>
+</script><script src="mp4.js"></script><script src="pro.js"></script><script src="ui.js"></script></body></html>
