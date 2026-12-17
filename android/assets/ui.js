@@ -2,7 +2,7 @@
 const SVG=(path,size,stroke)=>'<svg width="'+(size||20)+'" height="'+(size||20)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(stroke||2)+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+path+'</svg>';
 const I_CHECK='<path d="M5 12.5l4.5 4.5L19 7.5"/>',I_BANG='<path d="M12 6v8M12 18h.01"/>',I_PLUS='<path d="M12 5v14M5 12h14"/>';
 const STEPS={quick:[1,'Idea'],script:[2,'Script'],style:[3,'Style'],visuals:[4,'Scenes'],make:[5,'Make']};
-const TITLES={home:'YNK Studio',quick:'New idea',script:'Script',style:'Visual style',visuals:'Scenes',make:'Ready to make',thumb:'Thumbnail',history:'My videos'};
+const TITLES={home:'YNK Studio',quick:'New idea',script:'Script',style:'Visual style',visuals:'Scenes',make:'Ready to make',thumb:'Thumbnail',history:'My videos',projects:'My projects'};
 const styleName=()=>(STYLE_GROUPS.flatMap(x=>x[1]).find(x=>x[0]===$('vstyle').value)||STYLE_GROUPS[0][1][0])[1];
 const sceneCount=()=>{const d=beatsNow();if(!d)return{d:null,n:items.length,got:items.length};return{d,n:d.beats.length,got:d.beats.filter((b,i)=>items.some(x=>x.scene===i)).length}};
 let sayText='',lastSig='',lastChk='';
@@ -61,7 +61,7 @@ function paintSummary(){const {d,n}=sceneCount(),first=items.find(x=>!x.clip);
  const src=first?first.url:'demo/'+$('vstyle').value+'.jpg';if($('msimg').getAttribute('src')!==src)$('msimg').src=src}
 
 // ---- home
-function paintHome(){const {d,n,got}=sceneCount(),has=d||items.length;$('curwrap').hidden=!has;if(!has)return;
+function paintHome(){if(window.paintProjects)paintProjects();const {d,n,got}=sceneCount(),has=d||items.length;$('curwrap').hidden=!has;if(!has)return;
  $('curt').textContent=(d&&(d.title||d.yt_title))||$('atopic').value.trim()||$('topic').value.trim()||'Current project';
  $('curm').textContent=(isLong()?'Long':'Short')+' · '+styleName()+(d?' · '+got+' of '+n+' scenes':' · '+items.length+' clips');
  $('curp').style.width=(n?Math.min(100,got/n*100):0)+'%';

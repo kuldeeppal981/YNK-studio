@@ -63,6 +63,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}summary::af
 #bst{display:flex;justify-content:center;align-items:center;gap:6px;font-size:13px;font-weight:600;line-height:18px;margin-bottom:8px;color:var(--mut);text-align:center}#bst:empty{display:none}#bst.warn{color:var(--warn)}#bst.ok{color:var(--ok)}
 #done{border:1px solid var(--ok);background:var(--okbg);border-radius:14px;padding:12px;margin-top:12px}#done b{color:var(--ok);font-size:16px}#done p{margin:4px 0 8px;color:var(--ink)}#done .grid2 button,#done>button{margin-top:0}#done>button{margin-top:8px}
 #bgo{height:52px;margin:0;border-radius:14px;font-size:16px}
+.pjrow{display:flex;gap:8px;align-items:flex-start}.pjrow .proj{flex:1;width:auto}.pjx{width:48px;min-height:60px;margin:0 0 12px;padding:0;border-radius:16px;background:var(--card);border:1px solid var(--line);color:var(--mut)}
 .row{display:flex;gap:6px;align-items:center;border-top:1px solid var(--line);padding:6px 0}.row img,.row video{width:44px;height:78px;margin:0;object-fit:cover;border-radius:6px}
 .row span{flex:1;min-width:0;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.row button{width:40px;margin:0;padding:8px}.row input{width:70px}
 .card{border-top:2px solid var(--line);margin-top:14px;padding-top:10px}#tc{aspect-ratio:auto}#cimg{max-width:120px;border-radius:10px;display:block}
@@ -84,8 +85,9 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}summary::af
 <button type="button" id="cur" class="proj"><img id="curimg" class="pth" alt=""><span class="tx"><b id="curt"></b><span class="d" id="curm"></span><span class="pbar"><i id="curp"></i></span></span></button></div>
 <button type="button" class="rowl" data-go="history"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4-2.5z"/></svg><b>Saved videos</b><span class="d" id="hcount"></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
 <button type="button" class="rowl" data-go="thumb"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg><b>Thumbnail</b><span class="d">Image with big text</span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-<button type="button" class="rowl" id="newp"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><b>New project</b><span class="d">Clears the current work. It is saved automatically.</span></button>
-<p class="d" style="text-align:center;margin:18px 0 0;color:#8a857a;font-size:13px">Version 4.5</p>
+<button type="button" class="rowl" data-go="projects"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><b>My projects</b><span class="d" id="pjcount"></span><svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+<button type="button" class="rowl" id="newp"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><b>New project</b><span class="d">Saves this one and starts a fresh one.</span></button>
+<p class="d" style="text-align:center;margin:18px 0 0;color:#8a857a;font-size:13px">Version 4.6</p>
 </div>
 
 <section data-page="quick" hidden><h2>Topic</h2>
@@ -181,6 +183,7 @@ summary{list-style:none}summary::-webkit-details-marker{display:none}summary::af
 <section data-page="thumb" hidden><h2>Thumbnail</h2><button id="tp" type="button">Copy AI background prompt</button>
 <label>Background photo (empty = first visual)<input type="file" id="tf" accept="image/*"></label><label>Text<input id="tt" placeholder="Empty = thumbnail text from JSON"></label>
 <button id="tg" type="button" class="pri">Create thumbnail</button><p class="msg" id="tm" role="status"></p><canvas id="tc" hidden></canvas><button id="ts" type="button" hidden>Save to gallery</button></section>
+<section data-page="projects" hidden><h2>My projects</h2><p id="pjm"></p><div id="pjl"></div></section>
 <section data-page="history" hidden><h2>My videos</h2><p id="hm">No saved videos yet.</p><div id="hist"></div></section>
 </main>
 <div id="bar" hidden><div id="bari"><div id="bst" role="status"></div><button id="bgo" type="button" class="pri">Next</button></div></div><script>
@@ -440,7 +443,7 @@ let page='home',trail=[],remake=false;
 function go(to,back){if(busy&&to!=='make')return;
  if(to==='home'){trail=[];remake=false}else if(!back&&page!==to)trail.push(page);
  page=to;for(const s of document.querySelectorAll('[data-page]'))s.hidden=!s.dataset.page.split(' ').includes(to);
- if(to==='visuals')renderScenes();if(to==='history')showHistory();
+ if(to==='visuals')renderScenes();if(to==='history')showHistory();if(to==='projects'&&window.projectsPage)projectsPage();
  if(window.onPage)onPage(to);window.scrollTo(0,0)}
 window.goBack=()=>{if(page==='home')return false;if(!busy)go(trail.pop()||'home',true);return true};
 for(const b of document.querySelectorAll('[data-go]'))b.onclick=()=>{const t=b.dataset.go;if(t==='idea'||t==='remake'){remake=t==='remake';go('quick')}else go(t)};
@@ -677,4 +680,4 @@ $('ps').onclick=()=>{const name=$('preset').value;if(!name){$('pm').textContent=
 try{applyPreset(localStorage.getItem('preset')||'')}catch(e){}
 for(const k of ['niche','lang','model']){try{const v=localStorage.getItem(k);if(v!==null)$(k).value=v}catch(e){}$(k).onchange=()=>{try{localStorage.setItem(k,$(k).value)}catch(e){}if(k==='niche'&&PRESETS[$(k).value])applyPreset($(k).value)}}
 renderScenes();
-</script><script src="mp4.js"></script><script src="pro.js"></script><script src="ui.js"></script></body></html>
+</script><script src="mp4.js"></script><script src="pro.js"></script><script src="ui.js"></script><script src="projects.js"></script></body></html>

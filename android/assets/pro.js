@@ -141,7 +141,8 @@ async function writeProject(){const list_=[];for(const it of items)list_.push({.
  const project={items:list_,voice:picked.voice?await keep(picked.voice):null,music:picked.music?await keep(picked.music):null};
  await idb('readwrite',s=>s.put(project,'project'));
  const used_=new Set(['project',...list_.map(x=>x.key),project.voice&&project.voice.key,project.music&&project.music.key]);
- for(const k of await idb('readonly',s=>s.getAllKeys()))if(!used_.has(k)&&!String(k).startsWith('demo_'))await idb('readwrite',s=>s.delete(k))}
+ for(const k of (window.snapKeys?await snapKeys():[]))used_.add(k);
+ for(const k of await idb('readonly',s=>s.getAllKeys()))if(!used_.has(k)&&!String(k).startsWith('demo_')&&!String(k).startsWith('proj_'))await idb('readwrite',s=>s.delete(k))}
 function saveProject(){if(!restored)return;clearTimeout(later);later=setTimeout(()=>{saving=saving.then(writeProject).catch(e=>{console.log('save: '+(e&&e.message));$('bm').textContent='Could not auto-save the files. Check free space.'})},400)}
 function showPicked(){$('vn').textContent=picked.voice?'Recording: '+picked.voice.name:'';$('mn').textContent=picked.music?'Music: '+picked.music.name:'';$('vx').hidden=!picked.voice;$('mx').hidden=!picked.music}
 for(const [input,kind,remove] of [['voice','voice','vx'],['music','music','mx']]){
